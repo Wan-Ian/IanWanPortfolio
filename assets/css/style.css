@@ -1,3 +1,4 @@
+/* Type scale: 12 labels and captions | 14 small text and meta | 16 body | 18 lead | 20-22 subheads | 28 section heads. */
 /* Ian Wan Portfolio — shared styles
    Earthy minimal palette: white background, terracotta accent, tan borders */
 
@@ -241,7 +242,7 @@ html.iw-gear-cursor * { cursor: none !important; }
 }
 
 .iw-nav-link {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -302,7 +303,7 @@ html.iw-gear-cursor * { cursor: none !important; }
   border-radius: 10px;
   font-family: 'Fraunces', Georgia, serif;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--ink);
   transition: background 130ms ease, color 130ms ease;
 }
@@ -381,7 +382,7 @@ html.iw-gear-cursor * { cursor: none !important; }
    leaves them just wide enough to break onto three separate rows, so trim it
    a little earlier and they pair up two-and-one instead. */
 @media (max-width: 560px) {
-  .iw-btn { padding: 13px 20px; font-size: 13px; gap: 8px; }
+  .iw-btn { padding: 13px 20px; font-size: 14px; gap: 8px; }
 }
 
 /* ---------- Project title hover glow ---------- */
@@ -497,7 +498,7 @@ html.iw-gear-cursor * { cursor: none !important; }
 }
 
 .iw-caption {
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--muted);
   margin-top: 12px;
@@ -516,7 +517,7 @@ html.iw-gear-cursor * { cursor: none !important; }
 }
 
 .iw-skill-chip {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: #7A5A3F;
   border: 1px solid var(--border);
@@ -549,7 +550,7 @@ html.iw-gear-cursor * { cursor: none !important; }
 }
 
 .iw-footer-note {
-  font-size: 13px;
+  font-size: 14px;
   color: #7A6A55; /* 5.22:1 on white */
 }
 
@@ -580,7 +581,7 @@ html.iw-gear-cursor * { cursor: none !important; }
   display: flex;
   align-items: center;
   gap: 9px;
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--muted);
 }
@@ -723,14 +724,14 @@ html.iw-gear-cursor * { cursor: none !important; }
   display: inline-block;
   margin: 6px 0 0 0;
   font-weight: 600;
-  font-size: 21px;
+  font-size: 22px;
   line-height: 1.25;
   color: var(--ink);
 }
 
 .iw-home-sum {
   margin: 8px 0 0 0;
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.6;
   max-width: 660px;
 }

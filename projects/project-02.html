@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware — Ian Wan</title>
-<meta name="description" content="The embedded feedback controller for an oscillating-wing power generator: seven architectures screened, a two-state switching controller with no tuned gains, and a 200 Hz real-time loop on an Arduino.">
+<meta name="description" content="The embedded feedback controller for an oscillating-wing power generator: seven architectures screened, a two-state switching controller with no gains to tune, and a 200 Hz real-time loop on an Arduino.">
 <link rel="canonical" href="https://wan-ian.github.io/IanWanPortfolio/projects/project-02.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -80,7 +80,7 @@
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Technical Approach</h2>
       <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px 0;">Architecture screening, real-time loop, bench and field validation</p>
-      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">Seven candidate architectures were classified and rejected on stated grounds. The real-time loop reads a shaft-mounted quadrature encoder (a sensor that tracks a shaft's position and direction) at 200 Hz.</p>
+      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">I compared seven candidate control approaches and recorded why each lost. For example, model predictive control needed more computing power than the microcontroller has and a model of the machine that did not exist, and learning-based control needs many trial runs and makes decisions no one can inspect. The real-time loop reads a shaft-mounted quadrature encoder (a sensor that tracks a shaft's position and direction) 200 times a second.</p>
 
       <figure style="margin: 0 0 20px 0;">
         <div class="iw-media iw-media-cover">
@@ -93,20 +93,20 @@
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Outcomes</h2>
       <ul class="iw-dash-list">
-        <li>Shipped a two-state switching controller with no tuned gains, which deletes the tuning surface entirely.</li>
-        <li>Firmware went from 301 lines with four gains and two loops, to 155 lines in one loop with one gain, then to a switching scheme with no gains at 281 lines.</li>
+        <li>Shipped a two-state switching controller with no gains to tune. A gain is a multiplier that sets how hard a controller reacts; with none, there is nothing to retune in the field.</li>
+        <li>Cut the firmware from 301 lines with four gains and two control loops to 155 lines with one gain, then replaced it with a 281-line switching version with none. Most of those 281 lines are logging, serial commands, and bookkeeping, not control logic.</li>
         <li>Two parameters settable over the serial link let a seven-run sweep execute in about eight minutes, with no recompile.</li>
         <li>Raised the telemetry baud rate and logged at about 50 Hz, cutting serial line use from roughly 78% to 9%, so a full transmit buffer no longer slows the control loop.</li>
         <li>Built the data logger in Python. It reconnects after a cable drop and resumes trial numbering from the existing file.</li>
         <li>Cut the wind speed the mechanism needs to keep oscillating by about 25%, from roughly 3.6 m/s under manual control to 2.7 m/s with the closed-loop controller. The handheld anemometer is accurate to about 5%, so the change is roughly five times its error band. This is one campaign, and both figures are hypotheses to re-check on the first instrumented run.</li>
-        <li>With a clamp-only failsafe, the survival envelope is entirely mechanical, and no software stop remains.</li>
+        <li>The cost of that simplicity, recorded in the same document: the only failsafe is a mechanical clamp, and no software stop remains.</li>
       </ul>
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Challenges</h2>
       <ul class="iw-dash-list">
         <li>I lost weeks to a blocker I first attributed to a faulty encoder channel. The cause was a gain set low enough that my commands fell below the servo's mechanical deadband (a small range of commands the motor does not respond to), so changing the gain restored motion with no hardware replacement.</li>
         <li>Every gain I deleted was defensible on its own. I never stepped back to ask what removing all of them together had done to the design until a later pivot forced the question.</li>
-        <li>I argued against one control architecture before it was adopted, on low-wind starting authority, and the field data did not support me. I recorded my advisor's rebuttal beside my objection and closed the entry out against the result.</li>
+        <li>I argued against one control approach before it was adopted, expecting it to struggle to start the machine in light wind, and the field data did not support me. I recorded my advisor's rebuttal beside my objection and closed the entry out against the result.</li>
       </ul>
 
     </div>

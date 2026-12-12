@@ -79,7 +79,7 @@
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Technical Approach</h2>
       <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px 0;">Comparative design, simulation, and physical validation</p>
-      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">We modeled and simulated in Autodesk Fusion against a rigid control, printed in TPU and PLA to check the simulations against real material behavior, and applied t-procedures to the statistics. The three mechanisms cover a range of loads: a reconstruction of a lunar module landing-gear down-lock, an everyday hole puncher, and a negative-stiffness honeycomb at 10 kN. For the hole punchers, average hole diameter and cycle time were selected as the comparison metrics in advance, keeping the statistical plan tied to the stated engineering criteria.</p>
+      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">We modeled and simulated in Autodesk Fusion against a rigid control, printed in TPU and PLA to check the simulations against real material behavior, and used t-tests (statistical tests of whether a difference is real or chance) on the physical results. The three mechanisms cover a range of loads: a reconstruction of a lunar module landing-gear down-lock, an everyday hole puncher, and a negative-stiffness honeycomb simulated at 15, 10, and 7.5 kN, with 10 kN as the main comparison. For the hole punchers, average hole diameter and cycle time were selected as the comparison metrics in advance, keeping the statistical plan tied to the stated engineering criteria.</p>
 
       <figure style="margin: 0 0 20px 0;">
         <div class="iw-media iw-media-cover">
@@ -93,9 +93,11 @@
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Outcomes</h2>
       <ul class="iw-dash-list">
         <li>Simulated both down-lock versions in Titanium Grade 2: the compliant design more than halved peak von Mises stress (2.04 MPa against 4.783 MPa) and cut displacement to 0.108 mm from 0.277 mm. Both versions returned invalid factor-of-safety output, so no down-lock factor-of-safety comparison is claimed.</li>
-        <li>In the matched 20 N two-hole comparison, the compliant puncher had 5.3 times the minimum factor of safety of the rigid one (2.828 against 0.525) and peak stress of 3.8 MPa against 667.0 MPa. The trade-off was displacement of 10.001 mm against 2.839 mm.</li>
+        <li>In the matched 20 N two-hole comparison, the compliant puncher had 5.3 times the minimum factor of safety of the rigid one (2.828 against 0.525) and peak stress of 3.8 MPa against 667.0 MPa. The rigid design concentrates its load at pinned joints, while the compliant one spreads it through bending sections. A factor of safety below 1, like the rigid puncher's, means the part is predicted to yield. The trade-off was displacement of 10.001 mm against 2.839 mm.</li>
+        <li>A one-sample t-test showed the compliant puncher's holes were larger than the 7 mm of conventional punchers (p &lt; 0.05).</li>
         <li>Measured the compliant hole puncher's cycle-time penalty at 0.414 to 0.460 s per punch against a rigid baseline, bounded with a two-sample 95% confidence interval.</li>
         <li>Ran the honeycomb against criteria I had fixed before modeling it and reported the negative result: about 43x the displacement, 12x the peak stress, and a tenth the factor of safety at 10 kN.</li>
+        <li>Advanced from the Alameda County fair to the California State Science Fair and earned Honorable Mention, Senior Division, Mechanics and Structures.</li>
       </ul>
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Challenges</h2>

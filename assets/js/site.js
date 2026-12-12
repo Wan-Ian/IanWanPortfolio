@@ -211,7 +211,7 @@
 
   function init() {
     initProjectsDropdown();
-    cursor.start();
+    // Gear cursor disabled: the native pointer is kept (see the note above).
   }
 
   if (document.readyState === "loading") {

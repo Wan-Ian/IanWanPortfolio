@@ -35,19 +35,20 @@
             <a class="iw-dropdown-all" href="../projects.html">All projects</a>
             <div class="iw-dropdown-divider"></div>
             <a class="iw-dropdown-project" href="project-01.html">Oscillating-Wing Power Generator: Mechanism</a>
-            <a class="iw-dropdown-gallery" href="gallery-01.html">Photo Gallery</a>
+            <a class="iw-dropdown-gallery" href="gallery-01.html">Photos: Oscillating-Wing Generator</a>
             <div class="iw-dropdown-divider"></div>
             <a class="iw-dropdown-project" href="project-02.html">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
             <div class="iw-dropdown-divider"></div>
             <a class="iw-dropdown-project" href="project-03.html">Formula SAE Steering Wheel</a>
-            <a class="iw-dropdown-gallery" href="gallery-03.html">Photo Gallery</a>
+            <a class="iw-dropdown-gallery" href="gallery-03.html">Photos: Formula SAE Steering Wheel</a>
             <div class="iw-dropdown-divider"></div>
             <a class="iw-dropdown-project" href="project-04.html">Applications of Compliant Mechanisms Study</a>
-            <a class="iw-dropdown-gallery" href="gallery-04.html">Photo Gallery</a>
+            <a class="iw-dropdown-gallery" href="gallery-04.html">Photos: Compliant Mechanisms Study</a>
           </div>
         </div>
         <a class="iw-nav-link" href="../about.html">About</a>
         <a class="iw-nav-link" href="../contact.html">Contact</a>
+            <a class="iw-nav-link" href="../assets/resume.pdf" download>Resume</a>
       </div>
     </nav>
   </header>
@@ -77,7 +78,7 @@
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Technical Approach</h2>
       <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px 0;">Architecture screening, real-time loop, bench and field validation</p>
-      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">Seven candidate architectures were classified and rejected on stated grounds. The real-time loop reads a shaft-mounted quadrature encoder at 200 Hz.</p>
+      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">Seven candidate architectures were classified and rejected on stated grounds. The real-time loop reads a shaft-mounted quadrature encoder (a sensor that tracks a shaft's position and direction) at 200 Hz.</p>
 
       <figure style="margin: 0 0 20px 0;">
         <div class="iw-media iw-media-cover">
@@ -98,8 +99,7 @@
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Challenges</h2>
       <ul class="iw-dash-list">
-        <li>I lost weeks to a blocker I first attributed to a faulty encoder channel. The cause was a gain set low enough that my commands fell below the servo's mechanical deadband, so changing the gain restored motion with no hardware replacement.</li>
-        <li>I scrapped a machine-generated controller with fifteen parameters because the team could not check it line by line. I rewrote it to a brief the team could verify.</li>
+        <li>I lost weeks to a blocker I first attributed to a faulty encoder channel. The cause was a gain set low enough that my commands fell below the servo's mechanical deadband (a small range of commands the motor does not respond to), so changing the gain restored motion with no hardware replacement.</li>
         <li>Every gain I deleted was defensible on its own. I never stepped back to ask what removing all of them together had done to the design until a later pivot forced the question.</li>
         <li>I argued against one control architecture before it was adopted, on low-wind starting authority, and the field data did not support me. I recorded my advisor's rebuttal beside my objection and closed the entry out against the result.</li>
       </ul>

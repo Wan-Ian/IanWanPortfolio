@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oscillating-Wing Power Generator: Mechanism — Ian Wan</title>
-<meta name="description" content="Mechanism design for a bird-friendly oscillating-wing wind generator: Fusion 360 and Creo modeling, printed hardware, an adjustable travel limiter, and field validation chosen over CFD.">
+<meta name="description" content="Mechanism design for a bird-friendly oscillating-wing wind generator: Fusion 360 and Creo modeling, printed hardware, an adjustable travel limiter, and physical prototyping chosen over CFD.">
 <link rel="canonical" href="https://wan-ian.github.io/IanWanPortfolio/projects/project-01.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
             <div class="iw-dropdown-divider"></div>
             <a class="iw-dropdown-project" href="project-02.html">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
             <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-03.html">Formula SAE Cockpit Subsystem</a>
+            <a class="iw-dropdown-project" href="project-03.html">Formula SAE Steering Wheel</a>
             <a class="iw-dropdown-gallery" href="gallery-03.html">Photo Gallery</a>
             <div class="iw-dropdown-divider"></div>
             <a class="iw-dropdown-project" href="project-04.html">Applications of Compliant Mechanisms Study</a>
@@ -73,17 +73,17 @@
     <div style="max-width: 760px;">
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Overview</h2>
-      <p style="margin: 0 0 40px 0; font-size: 16px; line-height: 1.75;">Developing a wind power generator that harvests energy by oscillating wings rather than spinning rotor blades, a bird-friendly, lower-noise alternative to wind turbines. My side of it encompasses every design decision except aerodynamic calculations and airfoil geometry optimization. I own the mount, the printed hardware, the travel limiter, and the decisions about what gets fabricated and when.</p>
+      <p style="margin: 0 0 40px 0; font-size: 16px; line-height: 1.75;">Developing a wind power generator that harvests energy by oscillating wings rather than spinning rotor blades, a bird-friendly, lower noise alternative to wind turbines. I own the mechanical build, including the mount, the printed hardware, and the travel limiter, and I carry test execution end to end.</p>
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Technical Approach</h2>
       <p style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px 0;">Modeling, prototyping, and field validation</p>
-      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">Modeled in Fusion 360 and Creo Parametric. Physical prototyping was chosen over CFD on expertise grounds, so every revision was built and field-tested rather than simulated. The drive shaft was dimensioned to the bearings already in the machine rather than the reverse, and the mechanical travel stop's limiter arc is slotted so oscillation amplitude is adjustable on the rig instead of costing a reprint every time the target moves.</p>
+      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">Modeled in Fusion 360 and Creo Parametric. Physical prototyping was chosen over CFD on expertise and parameter-confidence grounds. The drive shaft was dimensioned to the bearings already in the machine rather than the reverse, and the mechanical travel stop's limiter arc is slotted so oscillation amplitude is adjustable on the rig instead of costing a reprint every time the target moves.</p>
 
       <figure style="margin: 0 0 20px 0;">
         <div class="iw-media iw-media-cover">
-          <img src="../assets/img/project-01-cover.jpg" alt="Side view of an early prototype of the oscillating-wing mechanism on a workshop floor, with two wings on a horizontal roll axis facing a large fan housing" width="1600" height="1200" loading="lazy" decoding="async">
+          <img src="../assets/img/project-01-cover.jpg" alt="Side view of an early prototype of the oscillating-wing mechanism on a workshop floor, with a wing on a horizontal shaft facing a large fan housing" width="1600" height="1200" loading="lazy" decoding="async">
         </div>
-        <figcaption class="iw-caption">Side view of an early prototype of the mechanism. The wings pitch about a black roll axis constrained by two bearings.</figcaption>
+        <figcaption class="iw-caption">Side view of an early prototype of the mechanism. The wing is constrained to a single rotational degree of freedom by two bearings.</figcaption>
       </figure>
 
       <p style="margin: 0 0 40px 0;"><a href="gallery-01.html" style="font-size: 14px; font-weight: 600; color: var(--accent);">View full photo gallery <span aria-hidden="true">&rarr;</span></a></p>
@@ -97,10 +97,10 @@
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Challenges</h2>
       <ul class="iw-dash-list">
-        <li>I spent two days trying to make a 3D-printed wing work before accepting that the servo linkage was beyond what I could fabricate. Abandoning my own part and writing purchase criteria for a bought one took me longer than it should have.</li>
-        <li>Proposing my own limiter design against my advisor's was harder than designing it. He is a distinguished professor emeritus and I was a first-year, so the case had to rest on packaging and efficiency, because nothing else I had would carry it.</li>
-        <li>Two rulings on that limiter contradicted each other: one kept it an untouched failsafe, a later one asked it to return energy at the extremes of travel. Holding the part out of fabrication until that resolved cost schedule I did not have.</li>
-        <li>The last field campaign ran against a fixed departure date and the printed parts never arrived, so I improvised the rig back onto the previous drive shaft. It worked, and I recorded in the same document that the configuration is not reproducible.</li>
+        <li>I spent two days trying to make a 3D-printed wing work before accepting that the servo-to-control-surface linkage was the fatal difficulty. I then abandoned my own part and wrote purchase criteria for a pre-built replacement.</li>
+        <li>Proposing my own limiter design against my advisor's, I had to rest the case on packaging and efficiency.</li>
+        <li>Two rulings on that limiter contradicted each other: one kept it an untouched failsafe, a later one asked it to return energy at the extremes of travel. I held the part out of fabrication until a single instruction governed it.</li>
+        <li>The last field campaign ran against a fixed departure date and the printed parts never arrived, so I improvised the rig back onto the previous drive shaft. I recorded in the same document that the resulting configuration is not reproducible.</li>
       </ul>
 
     </div>

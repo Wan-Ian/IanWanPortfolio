@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Applications of Compliant Mechanisms Study — Ian Wan</title>
-<meta name="description" content="A controlled rigid-against-compliant study across aerospace, crash safety and household mechanisms: where compliant designs work, and where they fail.">
+<meta name="description" content="A controlled rigid-against-compliant study across everyday, high-load structural, and niche aerospace mechanisms: where compliant designs work, and where they fail.">
 <link rel="canonical" href="https://wan-ian.github.io/IanWanPortfolio/projects/project-04.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,7 +39,7 @@
             <div class="iw-dropdown-divider"></div>
             <a class="iw-dropdown-project" href="project-02.html">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
             <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-03.html">Formula SAE Cockpit Subsystem</a>
+            <a class="iw-dropdown-project" href="project-03.html">Formula SAE Steering Wheel</a>
             <a class="iw-dropdown-gallery" href="gallery-03.html">Photo Gallery</a>
             <div class="iw-dropdown-divider"></div>
             <a class="iw-dropdown-project" href="project-04.html">Applications of Compliant Mechanisms Study</a>
@@ -64,7 +64,7 @@
       <li class="iw-skill-chip">Compliant Mechanisms</li>
       <li class="iw-skill-chip">Fusion 360</li>
       <li class="iw-skill-chip">Finite Element Analysis</li>
-      <li class="iw-skill-chip">Design of Experiments</li>
+      <li class="iw-skill-chip">Statistical Analysis</li>
       <li class="iw-skill-chip">Hypothesis Testing</li>
       <li class="iw-skill-chip">3D Printing</li>
     </ul>
@@ -72,34 +72,34 @@
     <div style="max-width: 760px;">
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Overview</h2>
-      <p style="margin: 0 0 40px 0; font-size: 16px; line-height: 1.75;">Studied the effectiveness of compliant mechanisms in three applications: aerospace, crash safety, and common household items. I shared the design iteration, the finite element analysis, and the statistical validation with two other student researchers. Every article was designed twice, once compliant and once as a rigid baseline, and run under identical loads. Displacement, von Mises stress, and minimum factor of safety were fixed as the criteria before any design existed.</p>
+      <p style="margin: 0 0 40px 0; font-size: 16px; line-height: 1.75;">Studied the effectiveness of compliant mechanisms across three load regimes: an everyday hole puncher, a high-load negative-stiffness honeycomb, and a niche aerospace landing-gear down-lock. As one of three student researchers, I owned compliant design iteration, the finite element analysis, and the statistical validation of the hole puncher results. Every compliant design was benchmarked against a rigid control, and displacement, von Mises stress, and minimum factor of safety were fixed as the criteria before any design existed.</p>
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Technical Approach</h2>
-      <p style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px 0;">Design of experiments, simulation, and physical validation</p>
-      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">We modeled and simulated in Autodesk Fusion against a rigid control, printed in TPU and PLA, load-tested, then checked the measured output with t-procedures. The three mechanisms bracket the useful range of compliance: a reconstruction of the down-lock mechanism of the Apollo Lunar Lander, an everyday hole puncher, and a negative-stiffness honeycomb at 10 kN. For the hole punchers I convinced the research team to add hole diameter and cycle time as comparison metrics, because they are the two things a buyer would notice: holes that fit a standard binder, and how long one punch takes when there is a stack of paper waiting.</p>
+      <p style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px 0;">Comparative design, simulation, and physical validation</p>
+      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">We modeled and simulated in Autodesk Fusion against a rigid control, printed in TPU and PLA to check the simulations against real material behavior, and applied t-procedures to the statistics. The three mechanisms cover a range of loads: a reconstruction of a lunar module landing-gear down-lock, an everyday hole puncher, and a negative-stiffness honeycomb at 10 kN. For the hole punchers, average hole diameter and cycle time were selected as the comparison metrics in advance, keeping the statistical plan tied to the stated engineering criteria.</p>
 
       <figure style="margin: 0 0 20px 0;">
         <div class="iw-media iw-media-cover">
           <img src="../assets/img/project-04-cover.jpg" alt="Science fair tri-fold display board showing simulation results, methods and discussion panels for the compliant mechanisms study" width="1600" height="1200" loading="lazy" decoding="async">
         </div>
-        <figcaption class="iw-caption">Each test article designed twice, once rigid and once compliant, then run under identical loading. The award won was Honorable Mention: Mechanics and Structures, California State Science Fair.</figcaption>
+        <figcaption class="iw-caption">Each test article was designed twice, once rigid and once compliant, and compared under the study's loading criteria. The award won was Honorable Mention: Mechanics and Structures, California State Science Fair.</figcaption>
       </figure>
 
       <p style="margin: 0 0 40px 0;"><a href="gallery-04.html" style="font-size: 14px; font-weight: 600; color: var(--accent);">View full photo gallery <span aria-hidden="true">&rarr;</span></a></p>
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Outcomes</h2>
       <ul class="iw-dash-list">
-        <li>Derived a 25,000 N design load for the down-lock from the Apollo gear's own test data and simulated both versions in Titanium Grade 2, where the compliant design halved peak von Mises stress (2.04 MPa against 4.783 MPa) and cut displacement to 0.108 mm from 0.277 mm.</li>
-        <li>My FEA put the compliant puncher at 3.8 MPa peak stress against 667.0 MPa for the rigid one under a matched 20 N load, and the same runs priced what that costs: 10.001 mm of travel against 2.839 mm.</li>
-        <li>Ran the honeycomb against criteria I had fixed before modeling it and reported it as a failure: 43x the displacement, 12x the stress, a tenth the factor of safety at 10 kN.</li>
+        <li>Simulated both down-lock versions in Titanium Grade 2: the compliant design more than halved peak von Mises stress (2.04 MPa against 4.783 MPa) and cut displacement to 0.108 mm from 0.277 mm. Both versions returned invalid factor-of-safety output, so no down-lock factor-of-safety comparison is claimed.</li>
+        <li>In the matched 20 N two-hole comparison, the compliant puncher had 5.3 times the minimum factor of safety of the rigid one (2.828 against 0.525) and peak stress of 3.8 MPa against 667.0 MPa. The trade-off was displacement of 10.001 mm against 2.839 mm.</li>
+        <li>Ran the honeycomb against criteria I had fixed before modeling it and reported the negative result: about 43x the displacement, 12x the peak stress, and a tenth the factor of safety at 10 kN.</li>
       </ul>
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Challenges</h2>
       <ul class="iw-dash-list">
         <li>The rigid single-hole puncher has a lever advantage, so loading both versions identically would have flattered one of them. Working out what a fair comparison meant, and running that pair at unequal loads while the two-hole pair ran matched, is the decision the whole study rests on.</li>
-        <li>The down-lock solver returned invalid factor-of-safety output on both versions and kept returning it through every geometry version I tried. Establishing that the fault sat in the study rather than in my part took most of the analysis time, and I reported it unresolved.</li>
-        <li>The printed honeycomb held more than 90 times its own weight, which my simulation said it should not. We also tested that using a weight made out of textbooks, instead of securing the test subject to a rig placed under a hydraulic press.</li>
-        <li>Reproducing the Apollo Lunar Lander down-lock mechanism in CAD required sifting through old NASA archives with very limited blueprints and reference images showing the mechanism in detail.</li>
+        <li>The down-lock solver returned invalid factor-of-safety output for both versions across multiple geometry revisions. I did not present an unsupported number, and I reported the result as unresolved pending professional review.</li>
+        <li>The honeycomb simulations were unambiguously worse than the positive-stiffness baseline. The test equipment limited how deeply the printed parts could be compressed, so I specified the hydraulic press needed to extend compression testing rather than overstating the physical evidence.</li>
+        <li>Modeling the lunar module landing-gear down-lock started from NASA's Lunar Module Structures Handout (LM-5, 1969) and lunar module reference imagery, with the mechanism's geometry traced from those references.</li>
       </ul>
 
     </div>

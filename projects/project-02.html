@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oscillating-Wing Power Generator: Closed-Loop Control & Firmware — Ian Wan</title>
+<title>Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware — Ian Wan</title>
 <meta name="description" content="The embedded feedback controller for an oscillating-wing power generator: seven architectures screened, a two-state switching controller with no tuned gains, and a 200 Hz real-time loop on an Arduino.">
 <link rel="canonical" href="https://wan-ian.github.io/IanWanPortfolio/projects/project-02.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -39,7 +39,7 @@
             <div class="iw-dropdown-divider"></div>
             <a class="iw-dropdown-project" href="project-02.html">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
             <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-03.html">Formula SAE Cockpit Subsystem</a>
+            <a class="iw-dropdown-project" href="project-03.html">Formula SAE Steering Wheel</a>
             <a class="iw-dropdown-gallery" href="gallery-03.html">Photo Gallery</a>
             <div class="iw-dropdown-divider"></div>
             <a class="iw-dropdown-project" href="project-04.html">Applications of Compliant Mechanisms Study</a>
@@ -73,11 +73,11 @@
     <div style="max-width: 760px;">
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Overview</h2>
-      <p style="margin: 0 0 40px 0; font-size: 16px; line-height: 1.75;">The mechanism moves in wind but does not oscillate usefully on its own. A controller has to start it, sustain it, and keep it controllable in gusts nobody can predict, on hardware one person can debug at a remote site with no mains power. I co-own the embedded feedback controller and its firmware with a fellow researcher from the University of Washington: architecture choice, implementation, bench and field validation, and the telemetry the rest of the program analyzes.</p>
+      <p style="margin: 0 0 40px 0; font-size: 16px; line-height: 1.75;">The mechanism moves in wind but does not oscillate usefully on its own. A controller has to start it and sustain it, on hardware one person can debug at a remote site with no mains power. I built the embedded feedback controller and its firmware: architecture selection, implementation, and bench and field validation.</p>
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Technical Approach</h2>
       <p style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px 0;">Architecture screening, real-time loop, bench and field validation</p>
-      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">Seven candidate architectures were classified and rejected on stated grounds before one was written. The real-time loop reads a shaft-mounted quadrature encoder at 200 Hz. Every parameter that survived had to be one I could explain against observed motion on the bench, not one that merely made the machine run.</p>
+      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">Seven candidate architectures were classified and rejected on stated grounds. The real-time loop reads a shaft-mounted quadrature encoder at 200 Hz.</p>
 
       <figure style="margin: 0 0 20px 0;">
         <div class="iw-media iw-media-cover">
@@ -91,15 +91,15 @@
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Outcomes</h2>
       <ul class="iw-dash-list">
         <li>Shipped a two-state switching controller with no tuned gains, which deletes the tuning surface entirely.</li>
-        <li>Firmware went from 301 lines with four gains and two loops, to 155 in one loop with one gain, to none.</li>
+        <li>Firmware went from 301 lines with four gains and two loops, to 155 lines in one loop with one gain, then to a switching scheme with no gains at 281 lines.</li>
         <li>Two parameters settable over the serial link let a seven-run sweep execute in about eight minutes, with no recompile.</li>
-        <li>With a clamp-only failsafe, the survival envelope is hybrid mechanical and software.</li>
+        <li>With a clamp-only failsafe, the survival envelope is entirely mechanical, and no software stop remains.</li>
       </ul>
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Challenges</h2>
       <ul class="iw-dash-list">
-        <li>I lost weeks to a blocker I was certain was a dead encoder channel. It was a gain set low enough that my own commands fell below the servo's mechanical deadband. Nothing was broken. I had been reading a symptom as a fault.</li>
-        <li>I scrapped a controller that was overengineered. Fifteen tuning parameters, it ran, and I could not explain how any one of them contributed to the motion. The theory I studied to build the algorithm could not replace watching the machine on the bench and seeing what each parameter actually did to it. Rewriting it into something the team could check line by line cost weeks I had not planned for.</li>
+        <li>I lost weeks to a blocker I first attributed to a faulty encoder channel. The cause was a gain set low enough that my commands fell below the servo's mechanical deadband, so changing the gain restored motion with no hardware replacement.</li>
+        <li>I scrapped a machine-generated controller with fifteen parameters because the team could not check it line by line. I rewrote it to a brief the team could verify.</li>
         <li>Every gain I deleted was defensible on its own. I never stepped back to ask what removing all of them together had done to the design until a later pivot forced the question.</li>
         <li>I argued against one control architecture before it was adopted, on low-wind starting authority, and the field data did not support me. I recorded my advisor's rebuttal beside my objection and closed the entry out against the result.</li>
       </ul>

@@ -45,7 +45,7 @@
             <a class="iw-dropdown-project" href="project-04.html">Applications of Compliant Mechanisms Study</a>
             <a class="iw-dropdown-gallery" href="gallery-04.html">Photos: Compliant Mechanisms Study</a>
             <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="projects/project-05.html">Team Pulsaris: Conrad Challenge</a>
+            <a class="iw-dropdown-project" href="project-05.html">Team Pulsaris: Conrad Challenge</a>
           </div>
         </div>
         <a class="iw-nav-link" href="../about.html">About</a>
@@ -96,6 +96,9 @@
         <li>Shipped a two-state switching controller with no tuned gains, which deletes the tuning surface entirely.</li>
         <li>Firmware went from 301 lines with four gains and two loops, to 155 lines in one loop with one gain, then to a switching scheme with no gains at 281 lines.</li>
         <li>Two parameters settable over the serial link let a seven-run sweep execute in about eight minutes, with no recompile.</li>
+        <li>Raised the telemetry baud rate and logged at about 50 Hz, cutting serial line use from roughly 78% to 9%, so a full transmit buffer no longer slows the control loop.</li>
+        <li>Built the data logger in Python. It reconnects after a cable drop and resumes trial numbering from the existing file.</li>
+        <li>Cut the wind speed the mechanism needs to keep oscillating by about 25%, from roughly 3.6 m/s under manual control to 2.7 m/s with the closed-loop controller. The handheld anemometer is accurate to about 5%, so the change is roughly five times its error band. This is one campaign, and both figures are hypotheses to re-check on the first instrumented run.</li>
         <li>With a clamp-only failsafe, the survival envelope is entirely mechanical, and no software stop remains.</li>
       </ul>
 

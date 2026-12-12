@@ -304,7 +304,7 @@ html.iw-gear-cursor * { cursor: none !important; }
   font-weight: 600;
   font-size: 15px;
   color: var(--ink);
-  transition: background 150ms ease, color 150ms ease;
+  transition: background 130ms ease, color 130ms ease;
 }
 
 .iw-dropdown-project:hover {
@@ -357,7 +357,7 @@ html.iw-gear-cursor * { cursor: none !important; }
   border-radius: 999px;
   cursor: pointer;
   border: 1.5px solid transparent;
-  transition: box-shadow 200ms ease, transform 150ms ease;
+  transition: box-shadow 130ms ease, transform 130ms ease;
   max-width: 100%;
 }
 
@@ -387,7 +387,7 @@ html.iw-gear-cursor * { cursor: none !important; }
 /* ---------- Project title hover glow ---------- */
 
 .iw-project-title {
-  transition: text-shadow 200ms ease, color 200ms ease;
+  transition: text-shadow 130ms ease, color 130ms ease;
 }
 
 .iw-project-title:hover {
@@ -525,7 +525,7 @@ html.iw-gear-cursor * { cursor: none !important; }
 }
 
 .iw-badge {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;

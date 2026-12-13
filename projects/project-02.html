@@ -94,12 +94,12 @@
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Outcomes</h2>
       <ul class="iw-dash-list">
         <li>Shipped a two-state switching controller with no gains to tune. A gain is a multiplier that sets how hard a controller reacts; with none, there is nothing to retune in the field.</li>
-        <li>Cut the firmware from 301 lines with four gains and two control loops to 155 lines with one gain, then replaced it with a 281-line switching version with none. Most of those 281 lines are logging, serial commands, and bookkeeping, not control logic.</li>
+        <li>Cut the firmware from 301 lines with four gains and two control loops to 155 lines with one gain, then replaced it with a 281-line switching version with none. Most of those 281 lines are logging, serial commands, and the code that tracks which state the controller is in, not control logic.</li>
         <li>Two parameters settable over the serial link let a seven-run sweep execute in about eight minutes, with no recompile.</li>
         <li>Raised the telemetry baud rate and logged at about 50 Hz, cutting serial line use from roughly 78% to 9%, so a full transmit buffer no longer slows the control loop.</li>
         <li>Built the data logger in Python. It reconnects after a cable drop and resumes trial numbering from the existing file.</li>
         <li>Cut the wind speed the mechanism needs to keep oscillating by about 25%, from roughly 3.6 m/s under manual control to 2.7 m/s with the closed-loop controller. The handheld anemometer is accurate to about 5%, so the change is roughly five times its error band. This is one campaign, and both figures are hypotheses to re-check on the first instrumented run.</li>
-        <li>The cost of that simplicity, recorded in the same document: the only failsafe is a mechanical clamp, and no software stop remains.</li>
+        <li>The cost of the simpler controller, recorded in the same document: the only failsafe is a mechanical clamp, and no software stop remains.</li>
       </ul>
 
       <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Challenges</h2>

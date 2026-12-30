@@ -961,7 +961,7 @@ main > .story:first-child { padding-top: var(--s-8); }
 .glance { margin-top: var(--s-5); max-width: 44rem; }
 .glance > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--s-4); align-items: baseline; padding: var(--s-3) 0; }
 .glance > div + div { border-top: 1px solid var(--rule); }
-.glance dt { font: 500 var(--t-h4)/var(--lh-head) var(--serif); letter-spacing: var(--tr-head); }
+.glance dt { font: 600 var(--t-h4)/var(--lh-head) var(--serif); letter-spacing: var(--tr-head); }
 .glance > div:last-child dt { color: var(--cobalt); }
 .glance dd { margin: 0; font: 400 var(--t-body)/var(--lh-text) var(--serif); text-wrap: pretty; }
 .glance + .dateline + .cap { margin-top: var(--s-3); max-width: var(--measure-s); }

@@ -190,13 +190,18 @@
           <span class="badge"><span class="hang" aria-hidden="true"></span>No.&nbsp;01</span>
           <h2 id="p01-h" class="story__h">Oscillating-Wing Power Generator: Mechanism</h2>
         </div>
-        <p class="stand">Developing a wind power generator that harvests energy by oscillating wings rather than spinning rotor blades, a bird-friendly, lower noise alternative to wind turbines. I designed the mount, the printed hardware and the travel limiter. My design for the travel stop was adopted over my advisor&rsquo;s concept. My co-researcher at the University of Washington now leads the project, and I am still part of it.</p>
+        <dl class="glance">
+            <div><dt>What</dt><dd>Our wind generator swings a wing back and forth, where a normal turbine spins its blades. We&rsquo;re hoping that makes it quieter and safer for birds, but we haven&rsquo;t tested either of those yet.</dd></div>
+            <div><dt>How</dt><dd>I designed the mount, the 3D-printed parts and the stop that keeps the wing from swinging too far, which my advisor picked over his own version. We&rsquo;ve taken the machine to the Altamont Pass wind farm four times, and after each of the first three trips we changed it to fix what went wrong.</dd></div>
+            <div><dt>Results</dt><dd>On the third trip we steered by hand and got the full &plusmn;60&deg; swing we wanted in gusty wind, until it got too strong for us to keep up. On the fourth, my controller did the steering, and the wing (a newer one) oscillated in all seven runs. We haven&rsquo;t measured any power from it yet.</dd></div>
+          </dl>
         <dl class="dateline">
           <div><dt>Date</dt><dd>Jun 2024 to present</dd></div>
           <div><dt>Role</dt><dd>Research Intern under Prof. Emeritus Max F. Platzer</dd></div>
           <div><dt>Where</dt><dd>AeroHydro Research and Technology Associates, Fremont, CA</dd></div>
           <div><dt>Tools</dt><dd>Creo Parametric, Fusion 360, 3D printing, field testing</dd></div>
         </dl>
+          <p class="cap">My co-researcher at the University of Washington now leads the project, and I am still part of it.</p>
       </header>
 
       <div class="spread">
@@ -235,12 +240,17 @@
             <span class="badge">No.&nbsp;02</span>
             <h2 id="p02-h" class="story__h">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</h2>
           </div>
-          <p class="stand">The controller that starts the wing swinging and steers it. In the fourth field test, the machine oscillated in all seven runs, in wind that dipped to about 2.7&nbsp;m/s, about 25% below the estimated lowest under manual control. The controller runs on hardware one person can debug at a remote site with no wall power. My co-researcher at the University of Washington now leads the project, and I am still part of it.</p>
+          <dl class="glance">
+            <div><dt>What</dt><dd>The wind moves the wing, but not into a useful swing on its own. An Arduino running my code gets the swing started and then keeps steering.</dd></div>
+            <div><dt>How</dt><dd>I compared seven ways to control the wing and wrote down why the main alternatives lost. It had to be simple enough for one person to debug out at the site, where there&rsquo;s no outlet. I wrote the code, and we tested it on the bench before we took it to Altamont Pass.</dd></div>
+            <div><dt>Results</dt><dd>When we steered by hand, the lowest wind it kept moving in was an estimated 3.6&nbsp;m/s, from a forecast app. With the controller it oscillated every time (seven runs) while the wind on a handheld meter averaged 3.6 and dipped to about 2.7. That dip is about 25% under our hand-steered estimate. I want to recheck both with better instruments.</dd></div>
+          </dl>
           <dl class="dateline">
             <div><dt>Date</dt><dd>Jun 2024 to present</dd></div>
             <div><dt>Role</dt><dd>Controls &amp; firmware: I built the embedded feedback controller and its firmware</dd></div>
             <div><dt>Tools</dt><dd>Embedded C++, Arduino, real-time loop design, telemetry</dd></div>
           </dl>
+          <p class="cap">My co-researcher at the University of Washington now leads the project, and I am still part of it.</p>
         </div>
         <div class="side">
           <figure class="fig fig--tall">
@@ -367,7 +377,11 @@
           <h2 id="p03-h" class="story__h story__h--xl">Formula SAE Steering Wheel</h2>
         </div>
         <div class="lede-row">
-          <p class="stand">For the 2026-27 car I lead the steering wheel and direct two new members. This season the wheel carries part of the driver electronics for the first time, so I led the design of a sealed, 3D-printed enclosure for its circuit board. The season before, I made part drawings to ASME Y14.5, did manual mill work on a Bridgeport, and designed a test jig (a fixture that holds parts for a test) so the next steering system lead would not have to repeat the column-sizing tests.</p>
+          <dl class="glance">
+            <div><dt>What</dt><dd>I&rsquo;m leading the design of the steering wheel for our 2026-27 electric race car. This is the first year that part of the driver electronics goes on the wheel, so it needs a sealed box to keep water out.</dd></div>
+            <div><dt>How</dt><dd>I modeled the box in Creo, and the suspension lead made some edits to it. A new member I taught Creo modeled the grips. I also worked with two other leads on a test jig that measured how hard drivers push, pull and twist the wheel.</dd></div>
+            <div><dt>Results</dt><dd>In our test, one driver&rsquo;s strongest sideways push was 27 pounds. That&rsquo;s 61% lower than the 70 we had from 2023, so I changed the load we design for. I also chose to print the box in-house because we expect a reprint the same week, while an outside vendor would take three. We haven&rsquo;t built the wheel or run the water test yet.</dd></div>
+          </dl>
           <dl class="dateline">
             <div><dt>Date</dt><dd>Aug 2025 to present</dd></div>
             <div><dt>Role</dt><dd>Steering Wheel Project Lead since July 2026; team member before that</dd></div>
@@ -406,7 +420,7 @@
 
       <div class="spread spread--jig">
         <div class="margin">
-          <p class="body">I modeled a U-joint thrust-force test jig in Creo Parametric. A U-joint (universal joint) lets the steering shaft turn a corner, and thrust is the push it puts along the shaft. I machined its smaller parts on the Bridgeport.</p>
+          <p class="body">The season before, I made part drawings to ASME Y14.5 and modeled a U-joint thrust-force test jig in Creo Parametric, so the next steering system lead would not have to repeat the column-sizing tests. A U-joint (universal joint) lets the steering shaft turn a corner, and thrust is the push it puts along the shaft. I machined the jig&rsquo;s smaller parts on the Bridgeport.</p>
           <p class="more"><a class="textlink" href="projects/project-03.html">Read the write-up<span class="sr">: Formula SAE Steering Wheel</span></a><a class="textlink" href="projects/organization-01.html">About the jig and my member year</a><a class="textlink" href="projects/gallery-03.html">Photos: Formula SAE Steering Wheel</a></p>
         </div>
         <div class="jig">
@@ -449,7 +463,11 @@
             <span class="badge">No.&nbsp;04</span>
             <h2 id="p04-h" class="story__h">Applications of Compliant Mechanisms Study</h2>
           </div>
-          <p class="stand">My two teammates and I asked whether parts that bend can replace parts with joints. We designed each test article twice, once rigid and once compliant (a single part that moves by bending flexible sections instead of using pinned joints), then ran both against criteria fixed before any design existed, at matched loads where the comparison allowed it. In a matched 20 N simulation, the two-hole compliant puncher, simulated in a different material, had more than five times the rigid one&rsquo;s minimum factor of safety (how many times a part can take its expected load before it fails).</p>
+          <dl class="glance">
+            <div><dt>What</dt><dd>My two teammates and I wanted to know what would happen if flexing pieces replaced traditional joints and hinges. The honeycomb block we studied has no hinges, but its curved cells (a negative-stiffness design) are meant to flex under a crushing load.</dd></div>
+            <div><dt>How</dt><dd>We made a rigid version and a compliant (flexing) version of everything we studied. Before any design existed, we had agreed to judge them on how far they moved, how stressed they got and how close they came to failing. We ran the simulations first, then 3D printed some of the parts to check them against real plastic.</dd></div>
+            <div><dt>Results</dt><dd>With the same 20 N on both in simulation, our two-hole puncher had over five times the factor of safety (strength divided by stress) of the rigid one. Some of that could be the material, since we didn&rsquo;t model them in the same one. The flexible puncher we timed was slower, at about half a second per punch compared to under a tenth. Our honeycomb failed its simulation at 10 kN.</dd></div>
+          </dl>
           <dl class="dateline">
             <div><dt>Date</dt><dd>Feb to Mar 2024</dd></div>
             <div><dt>Role</dt><dd>Researcher, with two other student researchers</dd></div>
@@ -518,7 +536,11 @@
             <span class="badge">No.&nbsp;05</span>
             <h2 id="p05-h" class="story__h">Redesigning a Landing-Gear Down-Lock as One Part</h2>
           </div>
-          <p class="stand">As Research and Development lead of a student aerospace team, I led the redesign of an Apollo Lunar Module landing-gear down-lock, an eight-component latch, as one 3D-printable compliant part (one that moves by bending instead of using joints).</p>
+          <dl class="glance">
+            <div><dt>What</dt><dd>On the Apollo Lunar Module, an eight-part latch held each landing leg in place once it was down. My team wanted to make that latch as one 3D-printed piece that bends, with no separate joints.</dd></div>
+            <div><dt>How</dt><dd>I led the three-person research and development group on our five-student team and did most of its CAD and simulation. I used NASA references to figure out how the original latch worked, then remodeled it as one part. Over at least seven revisions, I changed the geometry based on the most stressed areas in simulation, and we printed the major ones to check fit and motion.</dd></div>
+            <div><dt>Results</dt><dd>At 25,000 N in simulation, our version&rsquo;s peak stress was about half the original&rsquo;s, and it deformed 61% less. We entered it in the Conrad Challenge, a student innovation competition, and the judges named us a Conrad Innovator, which is one step below Finalist.</dd></div>
+          </dl>
           <dl class="dateline">
             <div><dt>Date</dt><dd>Sept 2022 to Mar 2024</dd></div>
             <div><dt>Role</dt><dd>Research and development lead</dd></div>

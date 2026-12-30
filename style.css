@@ -957,6 +957,16 @@ main > .story:first-child { padding-top: var(--s-8); }
   max-width: var(--measure-s);
 }
 
+/* What, How, Results: the same three rows open every project on the front page */
+.glance { margin-top: var(--s-5); max-width: 44rem; }
+.glance > div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); column-gap: var(--s-4); align-items: baseline; padding: var(--s-3) 0; }
+.glance > div + div { border-top: 1px solid var(--rule); }
+.glance dt { font: 500 var(--t-h4)/var(--lh-head) var(--serif); letter-spacing: var(--tr-head); }
+.glance > div:last-child dt { color: var(--cobalt); }
+.glance dd { margin: 0; font: 400 var(--t-body)/var(--lh-text) var(--serif); text-wrap: pretty; }
+.glance + .dateline + .cap { margin-top: var(--s-3); max-width: var(--measure-s); }
+@media (max-width: 640px) { .glance > div { grid-template-columns: 1fr; row-gap: var(--s-1); } }
+
 /* no fact sits alone on a row: three go 3 across from 480px of room, else stacked; four go 4 across from 640px, else 2 by 2 */
 .dateline {
   display: grid;
@@ -1405,8 +1415,8 @@ main > .story:first-child { padding-top: var(--s-8); }
   column-gap: var(--gap);
   align-items: end;
 }
-.lede-row .stand { grid-column: 1 / 6; }
-.lede-row .dateline { grid-column: 7 / 13; margin-top: var(--s-4); }
+.lede-row .glance { grid-column: 1 / 8; }
+.lede-row .dateline { grid-column: 8 / 13; margin-top: var(--s-4); }
 
 .document {
   display: grid;
@@ -1668,7 +1678,7 @@ main > .story:first-child { padding-top: var(--s-8); }
   .spread--r > .side > .fig { grid-column: 1 / 4; }
   .story--04 .spread--r > .side > .fig { grid-column: 1 / -1; }
   .spread--r > .side > .mastbox { grid-column: 1 / 4; } /* about: same column as the portrait under it */ /* inner pages: the Photos link under the figure spans the row */
-  .lede-row .stand, .lede-row .dateline { grid-column: 1 / -1; }
+  .lede-row .glance, .lede-row .dateline { grid-column: 1 / -1; }
   .document__sheet, .document__note { grid-column: 1 / -1; }
   .build > .cap, .build__stage, .build__steps { grid-column: 1 / -1; }
   .shots { grid-template-columns: .75fr 1.3333fr; }

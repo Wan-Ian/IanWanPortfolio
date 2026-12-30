@@ -1,5 +1,5 @@
-# Ian Wan — Portfolio Site
+# Ian Wan's Portfolio Site
 
-Static site for GitHub Pages (repo: `github.com/wan-ian/IanWanPortfolio`), built from the "Ian Wan Portfolio — Concept" Design canvas mockup. Plain HTML/CSS/JS, no build step.
+Static site for GitHub Pages (repo: `github.com/wan-ian/IanWanPortfolio`). Plain HTML/CSS/JS, no build step.
 
-Live URL once Pages is enabled: `https://wan-ian.github.io/IanWanPortfolio/`
+Live site: `https://wan-ian.github.io/IanWanPortfolio/`

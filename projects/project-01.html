@@ -3,139 +3,475 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oscillating-Wing Power Generator: Mechanism — Ian Wan</title>
-<meta name="description" content="Mechanism design for a bird-friendly oscillating-wing wind generator: Fusion 360 and Creo modeling, printed hardware, an adjustable travel limiter, and physical prototyping chosen over CFD.">
+<title>Oscillating-Wing Power Generator: Mechanism | Ian Wan</title>
+<meta name="description" content="Mechanism design for a bird-friendly oscillating-wing wind generator: Fusion 360 and Creo modeling, printed hardware, an adjustable travel limiter, and field validation chosen over CFD.">
 <link rel="canonical" href="https://wan-ian.github.io/IanWanPortfolio/projects/project-01.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oscillating-Wing Power Generator: Mechanism | Ian Wan">
+<meta property="og:description" content="Mechanism design for a bird-friendly oscillating-wing wind generator: Fusion 360 and Creo modeling, printed hardware, an adjustable travel limiter, and field validation chosen over CFD.">
+<meta property="og:url" content="https://wan-ian.github.io/IanWanPortfolio/projects/project-01.html">
+<meta property="og:image" content="https://wan-ian.github.io/IanWanPortfolio/assets/img/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ian Wan, Mechanical Design and Test Engineering, beside a black-and-white portrait of him in a welding jacket and safety glasses">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="../assets/css/style.css">
-<noscript><style>#site-loader{display:none}</style></noscript>
+<meta name="theme-color" content="#333333">
+<link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<a class="iw-skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<div id="site-loader" aria-hidden="true">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-    <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
-    <path d="M19.4 13.5c.06-.49.1-.99.1-1.5s-.04-1.01-.1-1.5l1.9-1.48a.76.76 0 0 0 .18-.96l-1.8-3.12a.76.76 0 0 0-.92-.33l-2.24.9a7.4 7.4 0 0 0-1.3-.75l-.34-2.38A.75.75 0 0 0 14.1 2h-3.6a.75.75 0 0 0-.74.65l-.34 2.38c-.47.2-.9.45-1.3.75l-2.24-.9a.76.76 0 0 0-.92.33L2.86 8.33a.76.76 0 0 0 .18.96L4.94 10.77c-.06.49-.1.99-.1 1.5s.04 1.01.1 1.5l-1.9 1.48a.76.76 0 0 0-.18.96l1.8 3.12c.19.33.59.47.92.33l2.24-.9c.4.3.83.55 1.3.75l.34 2.38c.06.36.37.65.74.65h3.6c.37 0 .68-.29.74-.65l.34-2.38c.47-.2.9-.45 1.3-.75l2.24.9c.33.14.73 0 .92-.33l1.8-3.12a.76.76 0 0 0-.18-.96L19.4 13.5Z"></path>
-  </svg>
-</div>
-
-<div id="top">
-  <header>
-    <nav class="iw-nav" aria-label="Main">
-      <a class="iw-logo" href="../index.html">IAN WAN</a>
-      <div class="iw-nav-links">
-        <div class="iw-nav-item">
-          <button class="iw-nav-link" data-projects-trigger aria-expanded="false" aria-controls="projects-menu" aria-current="page">Projects</button>
-          <div class="iw-dropdown" id="projects-menu" data-projects-dropdown>
-            <a class="iw-dropdown-all" href="../projects.html">All projects</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-01.html">Oscillating-Wing Power Generator: Mechanism</a>
-            <a class="iw-dropdown-gallery" href="gallery-01.html">Photos: Oscillating-Wing Generator</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-02.html">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-03.html">Formula SAE Steering Wheel</a>
-            <a class="iw-dropdown-gallery" href="gallery-03.html">Photos: Formula SAE Steering Wheel</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-04.html">Applications of Compliant Mechanisms Study</a>
-            <a class="iw-dropdown-gallery" href="gallery-04.html">Photos: Compliant Mechanisms Study</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-05.html">Team Pulsaris: Conrad Challenge</a>
+<header class="masthead" id="top">
+  <div class="wrap masthead__in">
+    <div class="folioline">
+      <p class="folioline__tag"><a class="folioline__home" href="../index.html">Ian Wan</a> <span class="folioline__more"><span aria-hidden="true">&middot;</span> Portfolio <span aria-hidden="true">&middot;</span> Open to Summer 2027 internships</span></p>
+      <nav class="mastnav" aria-label="Main">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="projects-panel">Projects<svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown" id="projects-panel" data-projects-dropdown>
+            <a class="dropdown__all" href="../projects.html">All projects</a>
+            <a class="dropdown__proj" href="project-01.html" aria-current="page"><span class="num">01</span>Oscillating-Wing Power Generator: Mechanism</a>
+            <a class="dropdown__gal" href="gallery-01.html">Photos: Oscillating-Wing Generator</a>
+            <a class="dropdown__proj" href="project-02.html"><span class="num">02</span>Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
+            <a class="dropdown__proj" href="project-03.html"><span class="num">03</span>Formula SAE Steering Wheel</a>
+            <a class="dropdown__gal" href="gallery-03.html">Photos: Formula SAE Steering Wheel</a>
+            <a class="dropdown__proj" href="project-04.html"><span class="num">04</span>Applications of Compliant Mechanisms Study</a>
+            <a class="dropdown__gal" href="gallery-04.html">Photos: Compliant Mechanisms Study</a>
+            <a class="dropdown__proj" href="project-05.html"><span class="num">05</span>Redesigning a Landing-Gear Down-Lock as One Part</a>
           </div>
         </div>
-        <a class="iw-nav-link" href="../about.html">About</a>
-        <a class="iw-nav-link" href="../contact.html">Contact</a>
-            <a class="iw-nav-link" href="../assets/resume.pdf" download>Resume</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main" class="iw-page" style="padding-top: 24px; padding-bottom: 60px;">
-
-    <a href="../projects.html" style="font-size: 14px; font-weight: 600; color: var(--muted);"><span aria-hidden="true">&larr;</span> Back to Projects</a>
-
-    <p style="margin: 32px 0 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.05em; color: var(--muted);">01 / 05 &middot; AeroHydro Research and Technology Associates &middot; Ongoing</p>
-
-    <h1 class="serif iw-h1" style="--h1max: 52px; margin: 16px 0 28px 0; font-weight: 600; line-height: 1.15; color: var(--ink); max-width: 820px;">Oscillating-Wing Power Generator: <em>Mechanism</em></h1>
-
-    <ul style="display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 48px 0; padding: 0; list-style: none;">
-      <li class="iw-skill-chip">Mechanism Design</li>
-      <li class="iw-skill-chip">Creo Parametric</li>
-      <li class="iw-skill-chip">Fusion 360</li>
-      <li class="iw-skill-chip">3D Printing</li>
-      <li class="iw-skill-chip">Design for Fabrication</li>
-      <li class="iw-skill-chip">Field Testing</li>
-      <li class="iw-skill-chip">Trade Studies</li>
-    </ul>
-
-    <div style="max-width: 760px;">
-
-      <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Overview</h2>
-      <p style="margin: 0 0 40px 0; font-size: 16px; line-height: 1.75;">Developing a wind power generator that harvests energy by oscillating wings rather than spinning rotor blades, a bird-friendly, lower noise alternative to wind turbines. I own the mechanical build, including the mount, the printed hardware, and the travel limiter, and I carry test execution end to end.</p>
-
-      <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Technical Approach</h2>
-      <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px 0;">Modeling, prototyping, and field validation</p>
-      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">Modeled in Fusion 360 and Creo Parametric. We chose building and testing over CFD (computational fluid dynamics, simulating airflow on a computer), because the team had neither the simulation expertise nor input values it could trust, so a simulation's answer would have been hard to believe. The machine was field-tested across four campaigns at Altamont Pass, a major U.S. wind farm, reaching controlled &plusmn;60&deg; oscillation in gusty wind that cannot be commanded.</p>
-
-      <figure style="margin: 0 0 20px 0;">
-        <div class="iw-media iw-media-cover">
-          <img src="../assets/img/project-01-cover.webp" alt="Side view of an early prototype of the oscillating-wing mechanism in a parking garage, with a wing on a horizontal shaft facing a large fan housing" width="1600" height="1200" loading="lazy" decoding="async">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="coursework-panel"><span>Coursework<span class="folioline__more"> Projects</span></span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="coursework-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="coursework-01.html">Reverse-Engineering a Children&rsquo;s Telescope</a>
+            <a class="dropdown__proj" href="coursework-02.html">Diesel or Electric Trucks for a Lithium Mine</a>
+          </div>
         </div>
-        <figcaption class="iw-caption">Side view of an early prototype of the mechanism. Two spaced bearings let the wing turn about a single axis only, which keeps sideways loads out of the motion.</figcaption>
-      </figure>
-
-      <p style="margin: 0 0 40px 0;"><a href="gallery-01.html" style="font-size: 14px; font-weight: 600; color: var(--accent);">View full photo gallery <span aria-hidden="true">&rarr;</span></a></p>
-
-      <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Outcomes</h2>
-      <ul class="iw-dash-list">
-        <li>Sized the new aluminum drive shaft to fit the bearings already in the machine, so the upgrade needed no new bearings.</li>
-        <li>Designed the mechanism's travel stop (a hard limit on how far the wing can swing), winning adoption over the advisor's competing concept on packaging and efficiency grounds.</li>
-        <li>Slotted the limiter arc so oscillation amplitude is adjustable on the rig instead of costing a reprint every time the target moves.</li>
-        <li>Built an open-return wind tunnel from wood and plexiglass against seven written design constraints and a $500 cap. It gave the team a controlled test bed, with first tests in July 2024.</li>
-        <li>Organized 71 source records into the program's first engineering record: 101 numbered decisions and trade studies, each with the options considered, the criteria applied, the outcome, and what was given up.</li>
-        <li>Ranked the criteria behind those decisions. Parts availability, schedule, team comprehension, and energy budget outranked every aerodynamic criterion, which redirected sourcing and planning.</li>
-        <li>Owned the component budget, which the firm reimburses purchase by purchase. After three consecutive stockouts, I split the bill of materials by component category.</li>
-      </ul>
-
-      <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Challenges</h2>
-      <ul class="iw-dash-list">
-        <li>I spent two days trying to make a 3D-printed wing work before accepting that the servo-to-control-surface linkage was the fatal difficulty. I then abandoned my own part and wrote purchase criteria for a pre-built replacement.</li>
-        <li>Proposing my own limiter design against my advisor's, I had to make the case on packaging and efficiency alone.</li>
-        <li>Two rulings on that limiter contradicted each other: one kept it an untouched failsafe, a later one asked it to return energy at the extremes of travel. I held the part out of fabrication until a single instruction governed it.</li>
-        <li>The last field campaign ran against a fixed departure date and the printed parts never arrived, so I improvised the rig back onto the previous drive shaft. I recorded in the same document that the resulting configuration is not reproducible.</li>
-      </ul>
-
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="organizations-panel"><span>Org<span class="mastnav__rest">anization</span>s</span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="organizations-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="organization-01.html">Formula SAE Team Member, 2025-26</a>
+          </div>
+        </div>
+        <a class="mastnav__link" href="../about.html">About</a>
+        <a class="mastnav__link" href="../contact.html">Contact</a>
+        <a class="mastnav__link" href="../assets/resume.pdf">Resume <span class="pdf">PDF</span></a>
+      </nav>
     </div>
+  </div>
+</header>
 
-    <dl class="iw-meta-strip" style="border-top: 1px solid var(--border); padding-top: 32px; margin: 0;">
-      <div>
-        <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);">Status</dt>
-        <dd style="font-size: 16px; font-weight: 600; color: var(--ink); margin: 6px 0 0 0;">Ongoing</dd>
-      </div>
-      <div>
-        <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);">Role</dt>
-        <dd style="font-size: 16px; font-weight: 600; color: var(--ink); margin: 6px 0 0 0;">Mechanism Design</dd>
-      </div>
-      <div>
-        <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);">Platform</dt>
-        <dd style="font-size: 16px; font-weight: 600; color: var(--ink); margin: 6px 0 0 0;">Fusion 360 / Creo</dd>
-      </div>
-      <div>
-        <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);">Timeline</dt>
-        <dd style="font-size: 16px; font-weight: 600; color: var(--ink); margin: 6px 0 0 0;">Jun 2024 &ndash; present</dd>
-      </div>
-    </dl>
+<main id="main">
 
-    <a href="#top" class="iw-back-to-top"><span aria-hidden="true">&uarr;</span> Back to top</a>
+  <!-- ============ OPENING: title, picture, facts, overview ============ -->
+  <article class="story" aria-labelledby="p01-h">
+    <div class="wrap lead">
+      <div class="lead__head">
+        <p><a class="textlink" href="../projects.html"><span aria-hidden="true">&larr;</span> Back to Projects</a></p>
+        <header class="opener">
+          <h1 id="p01-h" class="story__h">Oscillating-Wing Power Generator: Mechanism</h1>
+          <p class="cl__proj"><span class="num">01 / 05</span> &middot; AeroHydro Research and Technology Associates</p>
+        </header>
+      </div>
+      <div class="lead__fig">
+        <figure class="fig">
+          <a class="fig__zoom" href="../img/mount-1200.jpg"><picture>
+            <source type="image/avif" srcset="../img/mount-800.avif 800w, ../img/mount-1200.avif 1200w" sizes="(max-width: 1023px) 46vw, min(38vw, 540px)">
+            <source type="image/webp" srcset="../img/mount-800.webp 800w, ../img/mount-1200.webp 1200w" sizes="(max-width: 1023px) 46vw, min(38vw, 540px)">
+            <img src="../img/mount-1200.jpg" srcset="../img/mount-800.jpg 800w, ../img/mount-1200.jpg 1200w" sizes="(max-width: 1023px) 46vw, min(38vw, 540px)" width="1200" height="900" fetchpriority="high" decoding="async" alt="Side view of a prototype of the oscillating-wing mechanism in a parking garage, with a wing on a horizontal shaft facing a large fan housing">
+          </picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap"><span class="fig__n">Fig. 1</span> Side view of a prototype of the mechanism. Two bearings hold the black shaft and allow a single rotational degree of freedom.</figcaption>
+        </figure>
+        <p class="more"><a class="textlink" href="gallery-01.html">Photos: Oscillating-Wing Generator <span aria-hidden="true">&rarr;</span></a></p>
+      </div>
+      <div class="lead__text">
+        <dl class="dateline">
+          <div><dt>Status</dt><dd>Ongoing</dd></div>
+          <div><dt>Role</dt><dd>Mechanism Design</dd></div>
+          <div><dt>Platform</dt><dd>Fusion 360 / Creo</dd></div>
+          <div><dt>Timeline</dt><dd>Jun 2024 &ndash; present</dd></div>
+        </dl>
+        <h2 id="overview-h" class="band__h">Overview</h2>
+        <p class="body">Developing a wind power generator that harvests energy by oscillating wings rather than spinning rotor blades, a bird-friendly, lower noise alternative to wind turbines. The mechanism moves in wind but does not oscillate usefully on its own. In our first outdoor field test, we could not control it. In the third, we reached the full swing, steering by hand. In the fourth, with a controller steering, a later version oscillated in all seven runs.</p>
+        <p class="body">The research team is three people: Professor Max F. Platzer, who advises us, a co-researcher at the University of Washington in Seattle, and me. Until I returned to university in August 2026, I owned the mechanical build, including the mount, the printed hardware, and the travel limiter (the stop that limits how far the wing can swing), and ran the tests with the team. My co-researcher now leads the project, and I am still part of it.</p>
+        <p class="body">Power output has not been measured yet. Bird safety and lower noise are design aims, not test results.</p>
+        <ol class="tags" aria-label="Skills">
+          <li>Mechanism Design</li>
+          <li>Creo Parametric</li>
+          <li>Fusion 360</li>
+          <li>3D Printing</li>
+          <li>Design for Fabrication</li>
+          <li>Field Testing</li>
+          <li>Trade Studies</li>
+        </ol>
+      </div>
+    </div>
+  </article>
 
-  </main>
-</div>
+  <!-- ============ TECHNICAL APPROACH ============ -->
+  <section class="band band--text" aria-labelledby="approach-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="approach-h" class="band__h">Technical approach <span>Modeling, prototyping, and field validation</span></h2>
+        <div class="spread spread--r">
+          <div class="main">
+            <p class="body">Modeled in Fusion 360 and Creo Parametric. We chose building and testing over CFD (computational fluid dynamics, simulating airflow on a computer), because the team had neither the simulation expertise nor input values it could trust. We field-tested three kinds of machine across four campaigns at Altamont Pass, a major U.S. wind farm. The third campaign reached controlled &plusmn;60&deg; oscillation, the full swing we were aiming for, in gusty wind that cannot be commanded.</p>
+          </div>
+          <div class="side">
+            <figure class="fig">
+              <div class="sheet">
+                <div class="sheet__in">
+                  <a class="fig__zoom" href="../img/sketch-1200.jpg"><picture>
+                    <source type="image/avif" srcset="../img/sketch-800.avif 800w, ../img/sketch-1200.avif 1200w" sizes="(max-width: 1023px) 92vw, min(45vw, 640px)">
+                    <source type="image/webp" srcset="../img/sketch-800.webp 800w, ../img/sketch-1200.webp 1200w" sizes="(max-width: 1023px) 92vw, min(45vw, 640px)">
+                    <img src="../img/sketch-1200.jpg" srcset="../img/sketch-800.jpg 800w, ../img/sketch-1200.jpg 1200w" sizes="(max-width: 1023px) 92vw, min(45vw, 640px)" width="1200" height="928" loading="lazy" decoding="async" alt="Hand-drawn sketch of a wing travel limiter, showing a rod and stopper above a table and a platelet resting on a wooden block">
+                  </picture><span class="sr"> (open full size)</span></a>
+                  <svg class="pen" viewBox="0 0 1200 928" aria-hidden="true" focusable="false"><path class="pen__circle" pathLength="1" d="M520 122 C 548 98, 612 106, 618 146 C 624 184, 570 196, 534 186 C 500 176, 490 150, 508 130 C 516 121, 530 115, 552 112"/></svg>
+                </div>
+              </div>
+              <figcaption class="cap"><span class="fig__n">Fig. 2</span> Dr. Platzer&rsquo;s 2026 sketch of a wing travel limiter. <svg class="pen-key" viewBox="0 0 16 12" aria-hidden="true" focusable="false"><ellipse cx="8" cy="6" rx="6.5" ry="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>Circled: the stop that limits how far the wing swings. For an earlier design of the mechanism, I replaced his plate-and-spring concept with a better, more compact limiter of my own. He kept using my limiter design in this sketch, in a new form for a newer mechanism: small plates clamped to the rod turn with it and strike a fixed block at the end of the swing. The stop keeps the wing from flipping over, and the plates take the impact so the wing itself does not. It sits close to the bearings, which keeps the bending load on the rod low.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<script src="../assets/js/site.js"></script>
+  <!-- ============ TIMELINE: four field tests, then every step ============ -->
+  <section class="band band--text" id="timeline" aria-labelledby="timeline-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="timeline-h" class="band__h">Timeline <span>In order, 2024 to 2026</span></h2>
+        <div class="log">
+          <ol class="tries" aria-label="The four field tests">
+            <li class="try" data-try="1">
+              <svg viewBox="24 8 192 168" aria-hidden="true" focusable="false"><defs><g id="wing-side"><path d="M88 112L96 102H174L166 112Z"/><path d="M78 108H92M170 107L194 77"/></g></defs><path class="try__stand" d="M56 146V114H104V146M24 146H112Q126 146 146 172"/><g class="try__ghost"><use href="#wing-side" transform="rotate(-22 78 108)"/><use href="#wing-side" transform="rotate(18 78 108)"/></g><g class="try__wing"><use href="#wing-side"/><path d="M194 69H212V85H194Z"/></g><circle class="try__hub" cx="78" cy="108" r="5"/></svg>
+              <p class="try__name">Field test 1 of 4</p>
+              <p class="try__say">Moved, out of control</p>
+              <p class="cap">One wing out to the side of a box on a car roof, steered by a small wing behind it.</p>
+            </li>
+            <li class="try" data-try="2">
+              <svg viewBox="24 8 192 168" aria-hidden="true" focusable="false"><defs><path id="wing-hung" d="M116 46H124L126 138H114Z"/></defs><path class="try__stand" d="M120 36L62 170M120 36L178 170M40 170H200"/><g class="try__ghost"><use href="#wing-hung" transform="rotate(34 120 36)"/><use href="#wing-hung" transform="rotate(-26 120 36)"/><use href="#wing-hung" transform="rotate(12 120 36)"/></g><g class="try__wing"><use href="#wing-hung"/><path d="M104 144L148 126M142 118H154V140H142Z"/></g><circle class="try__hub" cx="120" cy="36" r="5"/></svg>
+              <p class="try__name">Field test 2 of 4</p>
+              <p class="try__say">Steered, then stopped</p>
+              <p class="cap">The wing hangs like a pendulum, with the small wing at its lower end.</p>
+            </li>
+            <li class="try" data-try="3">
+              <svg viewBox="24 8 192 168" aria-hidden="true" focusable="false"><defs><path id="wing-shape" d="M46 92Q84 84 120 86Q156 84 194 92Q156 97 120 98Q84 97 46 92Z"/></defs><path class="try__stand" d="M120 92V166M94 166H146V172H94Z"/><g class="try__ghost"><use href="#wing-shape" transform="rotate(-60 120 92)"/><use href="#wing-shape" transform="rotate(-22 120 92)"/><use href="#wing-shape" transform="rotate(22 120 92)"/></g><g class="try__wing"><use href="#wing-shape"/><path d="M66 89V94M84 87V96M102 86V97M138 86V97M156 87V96M174 89V94"/></g><circle class="try__hub" cx="120" cy="92" r="5"/></svg>
+              <p class="try__name">Field test 3 of 4</p>
+              <p class="try__say">Full swing, by hand</p>
+              <p class="cap">A wing from a model airplane kit, turning on a shaft, with control surfaces on the wing itself.</p>
+            </li>
+            <li class="try" data-try="4">
+              <svg viewBox="24 8 192 168" aria-hidden="true" focusable="false"><path class="try__stand" d="M120 92V166M94 166H146V172H94Z"/><g class="try__ghost"><use href="#wing-shape" transform="rotate(38 120 92)"/><use href="#wing-shape" transform="rotate(-13 120 92)"/><use href="#wing-shape" transform="rotate(13 120 92)"/></g><g class="try__wing"><use href="#wing-shape"/><path class="try__ties" d="M108 84V100M132 84V100"/></g><circle class="try__hub" cx="120" cy="92" r="5"/></svg>
+              <p class="try__name">Field test 4 of 4</p>
+              <p class="try__say">Oscillated in all seven runs</p>
+              <p class="cap">A new, pre-built wing, tied to the old shaft and steered by the controller.</p>
+            </li>
+          </ol>
+          <p class="cap">Three kinds of machine in four tests. The drawings show how each wing behaved. They are illustrations with simplified stands, not recordings.</p>
+          <ol class="log__steps">
+            <li class="log__step" id="step-1" data-name="Tunnel">
+              <div class="log__text">
+                <p class="cl__proj">Summer 2024 &middot; Wind tunnel</p>
+                <h3 class="build__h">Build something to test in</h3>
+                <p>I led the design of a wind tunnel, and my co-researcher and I built it from wood and plexiglass, against seven written constraints. I wrote those constraints, oversaw the build and bought the materials. The first test ran in July 2024. More in <a href="#stories">stories from the build</a>.</p>
+                <p class="log__who">With my co-researcher</p>
+              </div>
+              <p class="log__media log__big"><span class="log__num">$500</span> <span class="cap">the cap on what the tunnel could cost</span></p>
+            </li>
+            <li class="log__step" id="step-2" data-name="Fan limit">
+              <div class="log__text">
+                <p class="cl__proj">Winter 2024-25 &middot; Tunnel tests</p>
+                <h3 class="build__h">The tunnel runs out of wind</h3>
+                <p>We tested small versions of the machine in the tunnel that winter. The fan gave only about 11 mph, so by March we had set the tunnel aside and turned to a rig for outdoor tests. I also tested one model on my own. The small steering wing worked and the larger wing was the problem, and I took that to our advisor before we changed course.</p>
+                <p class="log__who">Team</p>
+              </div>
+              <p class="log__media log__big"><span class="log__num">11 of 20 mph</span> <span class="cap">what the fan gave, against what our advisor wanted</span></p>
+            </li>
+            <li class="log__step log__step--pair" id="step-3" data-name="Travel stop">
+              <div class="log__text">
+                <p class="cl__proj">2025 &middot; Travel stop</p>
+                <h3 class="build__h">My stop wins over the advisor&rsquo;s</h3>
+                <p>The wing needs a hard limit on how far it can swing. Our advisor proposed a plate and a spring. I argued that would be bulky and inefficient, and proposed a teeth-and-groove stop instead. I showed it in CAD. The team adopted mine.</p>
+                <p class="log__who">My own work</p>
+              </div>
+              <figure class="log__media"><div class="log__pair"><a class="fig__zoom" href="../assets/img/gallery-01-stopconcept.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-stopconcept-800.avif 800w, ../assets/img/gallery-01-stopconcept-1360.avif 1360w" sizes="(max-width: 1023px) 46vw, 350px"><source type="image/webp" srcset="../assets/img/gallery-01-stopconcept-800.webp 800w, ../assets/img/gallery-01-stopconcept-1360.webp 1360w" sizes="(max-width: 1023px) 46vw, 350px"><img src="../assets/img/gallery-01-stopconcept.jpg" width="1360" height="906" loading="lazy" decoding="async" alt="Hand-drawn sketch: two plates fixed to a rod swing up against springs under a stationary V-shaped counter plate"></picture><span class="sr"> (open full size)</span></a><a class="fig__zoom" href="../assets/img/gallery-01-stopcad.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-stopcad-800.avif 800w, ../assets/img/gallery-01-stopcad-950.avif 950w" sizes="(max-width: 1023px) 46vw, 350px"><source type="image/webp" srcset="../assets/img/gallery-01-stopcad-800.webp 800w, ../assets/img/gallery-01-stopcad-950.webp 950w" sizes="(max-width: 1023px) 46vw, 350px"><img src="../assets/img/gallery-01-stopcad.jpg" width="950" height="633" loading="lazy" decoding="async" alt="CAD end view: a sleeve with two teeth turns inside a gray housing, and the edges of the housing&rsquo;s grooves stop the teeth"></picture><span class="sr"> (open full size)</span></a></div><figcaption class="cap">Left: Dr. Platzer&rsquo;s concept, with plates that press against springs. Right: my CAD of the teeth-and-groove stop. We laid our two designs side by side, and after some discussion he chose mine over his own.</figcaption></figure>
+            </li>
+            <li class="log__step" id="step-4" data-name="Test 1" data-test="1">
+              <div class="log__text">
+                <p class="cl__proj">Field test 1 of 4 &middot; Altamont Pass</p>
+                <h3 class="build__h">It moves, but we can&rsquo;t control it</h3>
+                <p>The first outdoor rig held one wing out to the side of a box on a car roof. I modeled the rig in CAD, designed its printed parts and assembled most of it. The wing moved in the wind, but we could not control it. The control surface (a small, separate wing that steers the main one) swung far past the small angles we wanted, and a coupler snapped on the drive home. Afterward, I designed new couplers to be printed in a stronger plastic.</p>
+                <p class="log__who">Team</p>
+              </div>
+              <figure class="log__media"><a class="fig__zoom" href="../assets/img/gallery-01-coupler.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-coupler-800.avif 800w, ../assets/img/gallery-01-coupler-900.avif 900w" sizes="(max-width: 640px) 60vw, 300px"><source type="image/webp" srcset="../assets/img/gallery-01-coupler-800.webp 800w, ../assets/img/gallery-01-coupler-900.webp 900w" sizes="(max-width: 640px) 60vw, 300px"><img src="../assets/img/gallery-01-coupler.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="3D-printed wing coupler on a small digital scale"></picture><span class="sr"> (open full size)</span></a><figcaption class="cap">A 3D-printed wing coupler, one of the parts I modeled.</figcaption></figure>
+            </li>
+            <li class="log__step" id="step-5" data-name="Test 2" data-test="2">
+              <div class="log__text">
+                <p class="cl__proj">Field test 2 of 4 &middot; Altamont Pass</p>
+                <h3 class="build__h">We can steer it, but it stops</h3>
+                <p>We rebuilt the rig so that the wing hung like a pendulum, a simpler layout that needs no counterweight. I modeled this layout in CAD, designed the control surfaces and built the pipe frame. In about two hours we tried control surfaces of three lengths. The longest worked best, and we could steer the main wing&rsquo;s angle, but it did not keep oscillating.</p>
+                <p class="log__who">Team</p>
+              </div>
+              <figure class="log__media"><a class="fig__zoom" href="../assets/img/gallery-01-pendulum.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-pendulum-671.avif 671w" sizes="(max-width: 640px) 60vw, 300px"><source type="image/webp" srcset="../assets/img/gallery-01-pendulum-671.webp 671w" sizes="(max-width: 640px) 60vw, 300px"><img src="../assets/img/gallery-01-pendulum.jpg" width="671" height="1200" loading="lazy" decoding="async" alt="The rig set up outdoors with its wing hanging from a pipe, wired to a small circuit board, and a researcher steadying the frame"></picture><span class="sr"> (open full size)</span></a><figcaption class="cap">The rig with its wing hanging, set up for a field test at Altamont Pass.</figcaption></figure>
+            </li>
+            <li class="log__step" id="step-6" data-name="New wing">
+              <div class="log__text">
+                <p class="cl__proj">Fall 2025 &middot; New wing</p>
+                <h3 class="build__h">Buy an airplane, not more parts</h3>
+                <p>Instead of building another mechanism by hand, we decided to buy a model airplane, mount it on a shaft, and steer with control surfaces on the wing itself instead of a separate small wing. I found the airplane kit and ordered it.</p>
+                <p class="log__who">Team</p>
+              </div>
+              <figure class="log__media"><a class="fig__zoom" href="../assets/img/gallery-01-wingframe.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-wingframe-800.avif 800w, ../assets/img/gallery-01-wingframe-900.avif 900w" sizes="(max-width: 640px) 60vw, 300px"><source type="image/webp" srcset="../assets/img/gallery-01-wingframe-800.webp 800w, ../assets/img/gallery-01-wingframe-900.webp 900w" sizes="(max-width: 640px) 60vw, 300px"><img src="../assets/img/gallery-01-wingframe.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Balsa wing frame with two servos installed, lying across a workbench beside hand tools"></picture><span class="sr"> (open full size)</span></a><figcaption class="cap">The kit&rsquo;s wooden wing frame, before it was covered.</figcaption></figure>
+            </li>
+            <li class="log__step" id="step-7" data-name="Test 3" data-test="3">
+              <div class="log__text">
+                <p class="cl__proj">Field test 3 of 4 &middot; Altamont Pass</p>
+                <h3 class="build__h">The full swing, steered by hand</h3>
+                <p>The wing from the kit could turn only about its shaft. Steering it by hand, we reached the controlled &plusmn;60&deg; swing, but only in winds of roughly 3.6 to 5.8 m/s, going by a forecast app. Above that, we lost control. I traced it to steering by hand, which was too slow to keep up, and that is why we built a controller next.</p>
+                <p class="log__who">Team</p>
+              </div>
+              <p class="log__media log__big"><span class="log__num">&plusmn;60&deg;</span> <span class="cap">the full swing we were aiming for</span></p>
+            </li>
+            <li class="log__step" id="step-8" data-name="Brighton">
+              <div class="log__text">
+                <p class="cl__proj">Spring 2026 &middot; Outside check</p>
+                <h3 class="build__h">A second lab joins in</h3>
+                <p>Dr. Idil Fenercioglu&rsquo;s group at the University of Brighton agreed to test a rebuilt copy of our wing in its wind tunnel. My co-researcher and I supplied the dimensions and the test conditions, and I led the effort to agree on a joint test plan.</p>
+                <p class="log__who">With Dr. Fenercioglu&rsquo;s group</p>
+              </div>
+              <figure class="log__media"><a class="fig__zoom" href="../assets/img/gallery-01-windtunnel.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-windtunnel-800.avif 800w, ../assets/img/gallery-01-windtunnel-1600.avif 1600w" sizes="(max-width: 1023px) 92vw, 480px"><source type="image/webp" srcset="../assets/img/gallery-01-windtunnel-800.webp 800w, ../assets/img/gallery-01-windtunnel-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 480px"><img src="../assets/img/gallery-01-windtunnel.jpg" width="1700" height="1059" loading="lazy" decoding="async" alt="Wind tunnel test section with a test wing mounted inside and a laptop beside it"></picture><span class="sr"> (open full size)</span></a><figcaption class="cap">The University of Brighton wind tunnel. Photo: Marc Hinton, used with permission.</figcaption></figure>
+            </li>
+            <li class="log__step" id="step-9" data-name="155 lines">
+              <div class="log__text">
+                <p class="cl__proj">July 2026 &middot; Controller</p>
+                <h3 class="build__h">Half the code, one setting to tune</h3>
+                <p>Steering by hand was too slow, so we were building a controller to do it. We cut its firmware from 301 lines with four gains (settings to tune) to 155 lines with one. My co-researcher and I specified the cuts together, so that we could check the code line by line.</p>
+                <p class="log__who">With my co-researcher</p>
+              </div>
+              <p class="log__media log__big"><span class="log__num">301 to 155</span> <span class="cap">lines of firmware, and four gains down to one</span></p>
+            </li>
+            <li class="log__step" id="step-10" data-name="Wrong suspect">
+              <div class="log__text">
+                <p class="cl__proj">July 2026 &middot; Controller</p>
+                <h3 class="build__h">The sensor was not broken</h3>
+                <p>For weeks, the machine would not oscillate under the controller, and we suspected a sensor. I traced it to a gain set so low that my commands were too small to move the motors. Raising it fixed the problem, with no new parts. I then made it a standing check: before blaming a part, confirm that the test command is large enough to move the motor.</p>
+                <p class="log__who">My own work</p>
+              </div>
+              <figure class="log__media"><a class="fig__zoom" href="../img/bench-732.jpg"><picture><source type="image/avif" srcset="../img/bench-480.avif 480w, ../img/bench-732.avif 732w" sizes="(max-width: 640px) 60vw, 300px"><source type="image/webp" srcset="../img/bench-480.webp 480w, ../img/bench-732.webp 732w" sizes="(max-width: 640px) 60vw, 300px"><img src="../img/bench-732.jpg" width="732" height="976" loading="lazy" decoding="async" alt="Bench setup with two servos, a breadboard, an Arduino and a battery pack wired together"></picture><span class="sr"> (open full size)</span></a><figcaption class="cap">A bench build of the controller, with a set of test servos.</figcaption></figure>
+            </li>
+            <li class="log__step" id="step-11" data-name="Switching">
+              <div class="log__text">
+                <p class="cl__proj">Summer 2026 &middot; Controller</p>
+                <h3 class="build__h">A controller with nothing to tune</h3>
+                <p>I wrote a new controller that switches between two states, so there are no gains to retune at a test site. It passed its bench test first. Before we adopted it, I had argued against this design, because I doubted it would start in light wind. More in <a href="project-02.html">Project 02</a>.</p>
+                <p class="log__who">My own work</p>
+              </div>
+              <p class="log__media log__big"><span class="log__num">0</span> <span class="cap">gains left to tune, down from four</span></p>
+            </li>
+            <li class="log__step" id="step-12" data-name="Test 4" data-test="4">
+              <div class="log__text">
+                <p class="cl__proj">Field test 4 of 4 &middot; Altamont Pass</p>
+                <h3 class="build__h">It oscillates in every run</h3>
+                <p>With the controller steering, the machine oscillated in all seven runs, in wind that averaged 3.6 m/s and dipped to about 2.7, read on a handheld meter. That dip is about 25% below the estimated lowest speed that worked by hand. I had argued against a controller that only switches between two states, doubting it would start in light wind, and this test did not support my objection. I made the controller&rsquo;s settings adjustable from a laptop, so we could change them between runs without reloading the code. The rig carried a new, pre-built wing, tied to the old shaft because the printed parts had not arrived. We have video of this campaign, but no data logged over time.</p>
+                <p class="log__who">With my co-researcher</p>
+              </div>
+              <p class="log__media log__big"><span class="log__num">7 of 7</span> <span class="cap">runs in which the machine oscillated</span></p>
+            </li>
+            <li class="log__step" id="step-13" data-name="Handoff">
+              <div class="log__text">
+                <p class="cl__proj">End of summer 2026 &middot; Handoff</p>
+                <h3 class="build__h">Two years of decisions in one record</h3>
+                <p>Before I went back to university, we turned 71 source records and an addendum into 101 numbered decisions, and my co-researcher took over as head of the project. I am still part of it. I also gathered all nine of the project&rsquo;s Arduino programs into a dated archive, noting where each came from.</p>
+                <p class="log__who">With my co-researcher</p>
+              </div>
+              <p class="log__media log__big"><span class="log__num">101</span> <span class="cap">numbered decisions and trade studies</span></p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STORIES: three sections ============ -->
+  <section class="band band--text" id="stories" aria-labelledby="stories-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="stories-h" class="band__h">Building the wind tunnel <span>Stories from the build, 1 of 3</span></h2>
+        <p class="body">Before the four outdoor field tests, we tried several small versions of the machine in a wind tunnel we built. These stories come from our internal reports and project notes, mistakes included.</p>
+        <figure class="tunnel">
+          <div class="tunnel__in">
+            <svg viewBox="0 0 1000 350" role="img" aria-label="Line drawing of the wind tunnel from the side. Air enters a wide contraction cone, passes a test chamber with an opening about one foot square, then a longer diffuser. The chamber has one window in the side and one in the top, and the bearing board is screwed to the chamber&rsquo;s side. The fan sits on a board hinged along the top edge of the diffuser&rsquo;s end. Springs hold the sections together, and all three stand on legs. Numbers 1 to 5 mark where each story below happened.">
+              <path d="M90 42L282 117V223L90 298Z M288 117H480V223H288Z M486 117L870 102V238L486 223Z"/><path d="M304 138H464V202H304Z M304 117V123H464V117"/><path d="M60 332H940"/><path d="M12 170H74M62 162L74 170L62 178"/>
+              <g class="tunnel__p1"><path d="M264 127h9l3-6 6 12 6-12 6 12 3-6h9 M264 213h9l3-6 6 12 6-12 6 12 3-6h9 M462 127h9l3-6 6 12 6-12 6 12 3-6h9 M462 213h9l3-6 6 12 6-12 6 12 3-6h9"/></g>
+              <g class="tunnel__p2"><path transform="rotate(-20 872 102)" d="M872 102H882V238H872ZM872 142H852V198H872"/></g>
+              <g class="tunnel__p3"><path stroke-dasharray="5 4" d="M342 146H426V194H342Z"/><path d="M376 170a8 8 0 1 0 16 0a8 8 0 1 0-16 0M348 152h1M419 152h1M348 188h1M419 188h1"/></g>
+              <g class="tunnel__p4"><path d="M264 110L282 117H300M264 230L282 223H300"/></g>
+              <g class="tunnel__p5"><path d="M130 282V332M245 237V332M320 223V332M448 223V332M520 224V332M835 237V332"/></g>
+              <path class="tunnel__lead" d="M483 60V118M276 60V111M384 260V197M938 98L894 148M564 290H523"/>
+            </svg>
+            <span class="tunnel__label" style="left:4.3%;top:42%" aria-hidden="true">Air</span>
+            <span class="tunnel__label" style="left:38%;top:28%" aria-hidden="true">Test chamber</span>
+            <span class="tunnel__n tunnel__n1" style="left:48.3%;top:12.6%" aria-hidden="true">1</span>
+            <span class="tunnel__n tunnel__n2" style="left:95.0%;top:24.6%" aria-hidden="true">2</span>
+            <span class="tunnel__n tunnel__n3" style="left:38.4%;top:78.9%" aria-hidden="true">3</span>
+            <span class="tunnel__n tunnel__n4" style="left:27.6%;top:12.6%" aria-hidden="true">4</span>
+            <span class="tunnel__n tunnel__n5" style="left:58.0%;top:82.9%" aria-hidden="true">5</span>
+          </div>
+          <figcaption class="cap">Illustration of the wind tunnel.</figcaption>
+        </figure>
+        <ol class="stories">
+          <li><b>A tunnel that comes apart.</b> The wind tunnel had to fit in a storage room, so we built it in three sections. I chose nine hooked springs, an idea from a tutorial we followed, to pull the sections together, with rubber seals at the joints. We could still take it apart for storage.</li>
+          <li><b>A fan that comes out.</b> I suggested mounting the fan&rsquo;s board on a hinge. It opens like a door, so the fan can be lifted out and replaced easily.</li>
+          <li><b>Where to put the bearing.</b> The plan was a test chamber with four plexiglass walls, one of them holding the wing&rsquo;s bearing. Drilling plexiglass for a bearing would have been difficult, so I cut the order to two panels, which also saved money, and we built the chamber from wood with two windows. Later I came up with putting the bearing in a separate board that unscrews, so we could adjust the mechanism outside the one-foot chamber without cutting a large hole in its wall.</li>
+          <li><b>Allowing for board thickness.</b> When I planned the tunnel, I did not allow properly for the thickness of the boards where two panels meet at an angle. Some panels came out slightly short, so we rearranged them to keep the opening close to one foot square. Our report names it as planning I should have done more thoroughly.</li>
+          <li><b>Legs that stand level.</b> The wind tunnel&rsquo;s end sections have sloped walls, which made the legs hard to line up. We hung a weighted string as a plumb line to mark where to cut each leg, then trimmed them until they all stood on the ground.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--text" id="stories-tunnel" aria-labelledby="stories-tunnel-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="stories-tunnel-h" class="band__h">Testing in the wind tunnel <span>Stories from the build, 2 of 3</span></h2>
+        <div class="spread spread--stories">
+          <div class="side">
+            <figure class="fig">
+              <a class="fig__zoom" href="../assets/img/gallery-01-pitot.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-pitot-654.avif 654w" sizes="(max-width: 1023px) 92vw, min(38vw, 540px)"><source type="image/webp" srcset="../assets/img/gallery-01-pitot-654.webp 654w" sizes="(max-width: 1023px) 92vw, min(38vw, 540px)"><img src="../assets/img/gallery-01-pitot.jpg" width="654" height="563" loading="lazy" decoding="async" alt="A steel pitot tube held in one hand, joined by two clear hoses to a U-shaped manometer held in the other"></picture><span class="sr"> (open full size)</span></a>
+              <figcaption class="cap">The pitot tube and U-tube manometer we bought to measure wind speed in our tunnel.</figcaption>
+            </figure>
+          </div>
+          <div class="main">
+            <ol class="stories stories--two">
+              <li><b>Leaving room for the air.</b> One tutorial warned that the tunnel&rsquo;s walls can disturb the airflow around a model wider than about 80% of the test chamber. With the parts that held it, a wing our advisor gave us for the tunnel was too long for that, so with his permission we cut it from 150 mm to 80 mm.</li>
+              <li><b>Prove one thing first.</b> Our tunnel models used a small wing to steer a larger one. Dr. Platzer&rsquo;s idea was to test the small wing by itself in the wind tunnel first, to check that its motor could turn it before we added the rest. The small wing turned through the &plusmn;60&deg; we wanted, once we corrected its neutral position.</li>
+              <li><b>Balancing against the wiring.</b> One of our wind tunnel models would not hold its neutral position, because its wires pulled on it. Adding weight to the underside of its platform did not help. I suggested hanging the counterweight below the platform instead, and it balanced. On a later model, the hanging weight swung and upset the balance, so we replaced it.</li>
+              <li><b>A key for every wire.</b> Reconnecting the wiring was slow, especially when my co-researcher was away. I made a color key that shows where each wire goes and added it to our circuit diagram.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--text" id="stories-outdoors" aria-labelledby="stories-outdoors-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="stories-outdoors-h" class="band__h">Moving outdoors <span>Stories from the build, 3 of 3</span></h2>
+        <div class="spread spread--stories">
+          <div class="side">
+            <figure class="fig">
+              <video controls muted playsinline preload="none" width="890" height="700" poster="../assets/img/gallery-01-tunnelcad.jpg" aria-label="CAD model of the outdoor rig&rsquo;s wing swinging up and down in the wind tunnel" aria-describedby="tunnelfit-cap">
+                <source src="../assets/video/tunnel-fit-check.mp4" type="video/mp4">
+              </video>
+              <figcaption class="cap" id="tunnelfit-cap">Video, 8 seconds, no sound. My CAD check of the outdoor rig in the wind tunnel: the wing swings out through the top of the test chamber. It did not fit no matter how much we tried downsizing it, so we moved our testing outdoors to Altamont Pass, despite the variable wind speeds there. The tunnel model is my concept design; the one we built differs a little.</figcaption>
+            </figure>
+          </div>
+          <div class="main">
+            <ol class="stories stories--two">
+              <li><b>Check the fit on screen first.</b> Our advisor suggested testing the new outdoor rig in the tunnel once more. Before cutting an opening for it, I put my CAD models of the rig and the tunnel together and moved the wing through its swing. However much of the wing sat inside, the swing was too big for the chamber. The rig was tested outdoors instead.</li>
+              <li><b>Two causes of one lean.</b> In the third field test, the wing tended to fall to one side when nobody was steering it. We think two things caused it: a wing that was not well balanced, and one of its two control surfaces, which we had installed upside down and which had less effect. Our report lists both to correct in the next version.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OUTCOMES ============ -->
+  <section class="band band--text" aria-labelledby="outcomes-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="outcomes-h" class="band__h">Outcomes</h2>
+        <p class="lead-line">With the team, field-tested the machine in four campaigns at Altamont Pass, one of the largest U.S. wind farms, and achieved controlled &plusmn;60&deg; oscillation in gusty wind.</p>
+        <ol class="flash">
+          <li><div class="flash__card flash--cobalt">
+            <div class="flash__text"><h3>Wind tunnel</h3><p>Led the design of an open-return wind tunnel (one that draws air from the room and lets it back out), and built it with my co-researcher from wood and plexiglass in two months, against seven written design constraints and a $500 cap. To shorten the build, I proposed adapting existing tunnel designs instead of starting from scratch, and the team agreed. It gave the team a controlled test bed for prototype wings, with first tests in July 2024. The seven constraints included moving it to the available power outlets, storing it in a parking-garage room, and windows for seeing the airflow.</p></div>
+            <p class="flash__big" aria-hidden="true"><b>7</b><span>written design constraints</span></p>
+          </div></li>
+          <li><div class="flash__card flash--white">
+            <div class="flash__text"><h3>Travel stop</h3><p>Designed the mechanism&rsquo;s travel stop (a hard limit on how far the wing can swing) as a set of teeth that meet the grooves around them, and modeled its parts for 3D printing.</p></div>
+            <figure class="flash__fig"><a class="fig__zoom" href="../assets/img/gallery-01-cura.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-cura-550.avif 550w" sizes="300px"><source type="image/webp" srcset="../assets/img/gallery-01-cura-550.webp 550w" sizes="300px"><img src="../assets/img/gallery-01-cura.jpg" width="550" height="552" loading="lazy" decoding="async" alt="Parts laid out flat for 3D printing: a large housing with a two-toothed ring inside it, and three smaller parts below"></picture><span class="sr"> (open full size)</span></a>
+            <figcaption class="cap">Parts I modeled, laid out for 3D printing. The large one holds the teeth-and-groove travel stop: the teeth on the inner ring meet the edges of the grooves around it.</figcaption></figure>
+          </div></li>
+          <li><div class="flash__card flash--night">
+            <div class="flash__text"><h3>University of Brighton</h3><p>Supplied, with my co-researcher, the wing&rsquo;s dimensions and test conditions to Dr. Idil Fenercioglu&rsquo;s group at the University of Brighton, so they could rebuild the wing for a wind tunnel test at controlled speeds.</p></div>
+            <p class="flash__big flash__big--words" aria-hidden="true"><b>Controlled speeds</b><span>for a wind tunnel test of our wing</span></p>
+          </div></li>
+          <li><div class="flash__card flash--stone">
+            <div class="flash__text"><h3>Component budget</h3><p>Owned the component budget, which the firm reimburses purchase by purchase. After three consecutive stockouts, I split the bill of materials (the parts list) by component category.</p></div>
+            <p class="flash__big" aria-hidden="true"><b>3</b><span>consecutive stockouts</span></p>
+          </div></li>
+          <li><div class="flash__card flash--cobalt">
+            <div class="flash__text"><h3>Travel stop, redesigned</h3><p>Redesigned the travel stop (the hard limit on how far the wing can swing) to mount close to the bearings, to minimize bending loads, for a few dollars in hardware. I specified a slotted arc, so the swing can be adjusted without a reprint. It had not been fitted at the fourth field campaign.</p></div>
+            <p class="flash__big flash__big--words" aria-hidden="true"><b>A few dollars</b><span>in hardware</span></p>
+          </div></li>
+          <li><div class="flash__card flash--white">
+            <div class="flash__text"><h3>Drive shaft</h3><p>Specified a new aluminum drive shaft to fit the bearings already in the machine, so the upgrade would need no new ones. It had not been fitted at the fourth field campaign.</p></div>
+            <p class="flash__big flash__big--words" aria-hidden="true"><b>No new bearings</b><span>for the upgrade</span></p>
+          </div></li>
+          <li><div class="flash__card flash--night">
+            <div class="flash__text"><h3>Engineering record</h3><p>Organized, with my co-researcher, 71 source records and a dated addendum into the program&rsquo;s first engineering record: 101 numbered decisions and trade studies (side-by-side comparisons of options), each with the options considered, the criteria applied, the outcome, and what was given up.</p></div>
+            <p class="flash__big" aria-hidden="true"><b>71</b><span>source records behind one engineering record</span></p>
+          </div></li>
+          <li><div class="flash__card flash--stone">
+            <div class="flash__text"><h3>Criteria</h3><p>Ranked, with my co-researcher, the criteria behind the decisions and trade studies in our engineering record. Parts availability, schedule, team comprehension, and energy budget outranked every aerodynamic criterion, which redirected sourcing and planning.</p></div>
+            <p class="flash__list" aria-hidden="true"><span>Parts availability</span><span>Schedule</span><span>Team comprehension</span><span>Energy budget</span><span>Every aerodynamic criterion</span></p>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHALLENGES ============ -->
+  <section class="band band--text" aria-labelledby="challenges-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="challenges-h" class="band__h">Challenges</h2>
+        <ol class="results results--open">
+          <li>Before the fourth field test, I wanted the new wing to be 3D-printed, for control over its details. After my co-researcher&rsquo;s two-day attempt, the servo-to-control-surface linkage proved to be the fatal difficulty. I gave up the idea, and the team set purchase criteria for a pre-built replacement.</li>
+          <li>The fourth field campaign ran against a fixed departure date and the printed parts had not arrived, so I improvised the rig back onto the previous drive shaft. I recorded that the resulting configuration is not reproducible.</li>
+          <li>After the fourth field test, a new ruling on the wing&rsquo;s travel stop contradicted an earlier one: the first kept it an untouched failsafe, and the new one asked it to return energy at the extremes of travel. I held the part out of fabrication until a single instruction governs it.</li>
+        </ol>
+        <a class="nextup" href="project-02.html"><picture><source type="image/avif" srcset="../img/bench-480.avif 480w, ../img/bench-732.avif 732w" sizes="(max-width: 520px) 92vw, 440px"><source type="image/webp" srcset="../img/bench-480.webp 480w, ../img/bench-732.webp 732w" sizes="(max-width: 520px) 92vw, 440px"><img src="../img/bench-732.jpg" srcset="../img/bench-480.jpg 480w, ../img/bench-732.jpg 732w" sizes="(max-width: 520px) 92vw, 440px" width="732" height="976" loading="lazy" decoding="async" alt=""></picture><span class="nextup__text"><span class="nextup__label">Next project</span><span class="nextup__title">02 Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</span><span class="nextup__org">AeroHydro Research and Technology Associates</span><span class="nextup__arrow" aria-hidden="true">&rarr;</span></span></a>
+        <p class="more"><a class="textlink" href="gallery-01.html">Photos: Oscillating-Wing Generator</a></p>
+        <p class="more"><a class="textlink" href="#top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / COLOPHON ============ -->
+  <section class="colophon" id="contact" aria-labelledby="contact-h">
+    <div class="wrap colophon__grid">
+      <div class="colophon__main">
+        <h2 id="contact-h" class="colophon__h">I&rsquo;m looking for a Summer 2027 internship in mechanical design, manufacturing or test.</h2>
+        <p class="colophon__mail"><a href="mailto:ianwan082@gmail.com">ianwan082@gmail.com</a></p>
+        <p class="colophon__links">
+          <a href="https://www.linkedin.com/in/wan-ian">LinkedIn: in/wan-ian</a>
+          <a href="../assets/resume.pdf">Resume (PDF)</a>
+          <a href="../contact.html">Contact page</a>
+          <a href="../about.html">About me</a>
+        </p>
+      </div>
+      <aside class="contributor" aria-label="About the author">
+        <img src="../img/headshot-208.jpg" width="104" height="104" loading="lazy" decoding="async" alt="Ian Wan, head and shoulders, in a checked collared shirt against a plain light background">
+        <dl class="creds">
+          <div><dt>Status</dt><dd>US Citizen</dd></div>
+        </dl>
+      </aside>
+      <p class="colophon__foot"><span>Ian Wan · Mechanical Design &amp; Test Engineering</span><span class="colophon__note">Photographs and drawings from my projects.</span></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="../site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

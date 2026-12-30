@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reverse-Engineering a Telescope | Ian Wan</title>
+<meta name="description" content="Coursework project: a team of four took apart a children&rsquo;s telescope and rebuilt it in Fusion 360. I modeled and drew 8 of the 32 custom parts and handled the 3D print of the main joint.">
+<link rel="canonical" href="https://wan-ian.github.io/IanWanPortfolio/projects/coursework-01.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Reverse-Engineering a Telescope | Ian Wan">
+<meta property="og:description" content="Coursework project: a team of four took apart a children&rsquo;s telescope and rebuilt it in Fusion 360. I modeled and drew 8 of the 32 custom parts and handled the 3D print of the main joint.">
+<meta property="og:url" content="https://wan-ian.github.io/IanWanPortfolio/projects/coursework-01.html">
+<meta property="og:image" content="https://wan-ian.github.io/IanWanPortfolio/assets/img/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ian Wan, Mechanical Design and Test Engineering, beside a black-and-white portrait of him in a welding jacket and safety glasses">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#333333">
+<link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead" id="top">
+  <div class="wrap masthead__in">
+    <div class="folioline">
+      <p class="folioline__tag"><a class="folioline__home" href="../index.html">Ian Wan</a> <span class="folioline__more"><span aria-hidden="true">&middot;</span> Portfolio <span aria-hidden="true">&middot;</span> Open to Summer 2027 internships</span></p>
+      <nav class="mastnav" aria-label="Main">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="projects-panel">Projects<svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown" id="projects-panel" data-projects-dropdown>
+            <a class="dropdown__all" href="../projects.html">All projects</a>
+            <a class="dropdown__proj" href="project-01.html"><span class="num">01</span>Oscillating-Wing Power Generator: Mechanism</a>
+            <a class="dropdown__gal" href="gallery-01.html">Photos: Oscillating-Wing Generator</a>
+            <a class="dropdown__proj" href="project-02.html"><span class="num">02</span>Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
+            <a class="dropdown__proj" href="project-03.html"><span class="num">03</span>Formula SAE Steering Wheel</a>
+            <a class="dropdown__gal" href="gallery-03.html">Photos: Formula SAE Steering Wheel</a>
+            <a class="dropdown__proj" href="project-04.html"><span class="num">04</span>Applications of Compliant Mechanisms Study</a>
+            <a class="dropdown__gal" href="gallery-04.html">Photos: Compliant Mechanisms Study</a>
+            <a class="dropdown__proj" href="project-05.html"><span class="num">05</span>Redesigning a Landing-Gear Down-Lock as One Part</a>
+          </div>
+        </div>
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="coursework-panel"><span>Coursework<span class="folioline__more"> Projects</span></span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="coursework-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="coursework-01.html" aria-current="page">Reverse-Engineering a Children&rsquo;s Telescope</a>
+            <a class="dropdown__proj" href="coursework-02.html">Diesel or Electric Trucks for a Lithium Mine</a>
+          </div>
+        </div>
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="organizations-panel"><span>Org<span class="mastnav__rest">anization</span>s</span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="organizations-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="organization-01.html">Formula SAE Team Member, 2025-26</a>
+          </div>
+        </div>
+        <a class="mastnav__link" href="../about.html">About</a>
+        <a class="mastnav__link" href="../contact.html">Contact</a>
+        <a class="mastnav__link" href="../assets/resume.pdf">Resume <span class="pdf">PDF</span></a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="story" aria-labelledby="cw-h">
+    <div class="wrap">
+      <p><a class="textlink" href="../projects.html#coursework"><span aria-hidden="true">&larr;</span> Back to Coursework Projects</a></p>
+      <header class="opener">
+        <h1 id="cw-h" class="story__h">Reverse-Engineering a Children&rsquo;s Telescope</h1>
+        <p class="cl__proj">Coursework project &middot; Engineering Graphics &amp; Design (SE 101)</p>
+        <p class="stand">I modeled the part that carries the telescope, drew it, and handled its 3D print, which we checked against the original.</p>
+        <ol class="tags" aria-label="Skills">
+          <li>Fusion 360</li>
+          <li>Reverse Engineering</li>
+          <li>2D Drawings</li>
+          <li>Tolerancing</li>
+          <li>3D Printing</li>
+          <li>Technical Writing</li>
+        </ol>
+        <dl class="dateline">
+          <div><dt>Status</dt><dd>Complete</dd></div>
+          <div><dt>Role</dt><dd>Part modeling, drawings, 3D print, report, schedule</dd></div>
+          <div><dt>Platform</dt><dd>Autodesk Fusion</dd></div>
+          <div><dt>Timeline</dt><dd>Feb 2026 &ndash; May 2026</dd></div>
+        </dl>
+      </header>
+    </div>
+  </section>
+
+  <section class="band band--text" aria-labelledby="overview-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="overview-h" class="band__h">Overview</h2>
+        <div class="spread spread--r">
+          <div class="main">
+            <p class="body">In place of a final exam, my engineering graphics class had each team buy a product, take it apart, and rebuild it as a digital model. Our team of four worked on a children&rsquo;s tabletop telescope. We took it apart in 13 recorded steps, measured the parts, modeled them in Fusion 360 (Autodesk&rsquo;s computer-aided design software), and joined them into one digital assembly.</p>
+            <p class="body">I modeled 8 of the team&rsquo;s 32 custom parts, made 9 of its 38 drawings, and handled the 3D print. I also co-wrote the report with Ethan Chetverikov, sent the deadline reminders, and checked every file against the project guidelines before we turned it in. Chase Boester built the assembly, and Bobby Shi ran the stress analysis.</p>
+          </div>
+          <div class="side">
+            <figure class="fig">
+              <a class="fig__zoom" href="../assets/img/coursework-01-telescope.jpg"><picture><source type="image/avif" srcset="../assets/img/coursework-01-telescope-800.avif 800w, ../assets/img/coursework-01-telescope-1600.avif 1600w" sizes="(max-width: 1023px) 92vw, min(38vw, 540px)"><source type="image/webp" srcset="../assets/img/coursework-01-telescope-800.webp 800w, ../assets/img/coursework-01-telescope-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, min(38vw, 540px)"><img src="../assets/img/coursework-01-telescope.jpg" width="1600" height="1200" fetchpriority="high" decoding="async" alt="Computer render of a small blue and black tabletop telescope on a three-legged stand"></picture><span class="sr"> (open full size)</span></a>
+              <figcaption class="cap"><span class="fig__n">Fig. 1</span> The finished digital assembly. I modeled 8 of the team&rsquo;s 32 custom parts, including the black joint where the three legs meet. Render by Chase Boester and Ethan Chetverikov.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--text" aria-labelledby="approach-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="approach-h" class="band__h">Technical approach <span>Measure it, model it, draw it, then print it</span></h2>
+        <div class="spread spread--r">
+          <div class="main">
+            <p class="body">My main part was the one the report calls the middle attacher. It works like a hip: all three legs hinge on it, and the telescope sits and turns on top of it. It has three curved lobes, holes for the pins that hold the legs, inner ribs, and a threaded hole for the knob that locks the telescope in place. My other parts were the three eyepiece heads (20x, 32x, and 67x) and their shared body, the moon filter, the locking knob, and the center piece of the leg brace.</p>
+            <p class="body">I drew the middle attacher on two sheets with three section views, which cut the part open on paper to show what the outside hides. I also set the allowed size ranges for the leg joint. The pin may measure 4.44 to 4.47 mm and its hole 4.45 to 4.46 mm, so the two are never more than 0.02 mm loose or 0.02 mm tight. Too loose and the legs wobble; too tight and they barely move.</p>
+          </div>
+          <div class="side">
+            <figure class="fig fig--white">
+              <a class="fig__zoom" href="../assets/img/coursework-01-drawing.jpg"><picture><source type="image/avif" srcset="../assets/img/coursework-01-drawing-800.avif 800w, ../assets/img/coursework-01-drawing-1600.avif 1600w" sizes="(max-width: 1023px) 92vw, min(38vw, 540px)"><source type="image/webp" srcset="../assets/img/coursework-01-drawing-800.webp 800w, ../assets/img/coursework-01-drawing-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, min(38vw, 540px)"><img src="../assets/img/coursework-01-drawing.jpg" width="2400" height="1854" loading="lazy" decoding="async" alt="Engineering drawing of the middle attacher with front, bottom, section and 3D views, dimensions in millimeters, and Ian Wan in the title block"></picture><span class="sr"> (open full size)</span></a>
+              <figcaption class="cap"><span class="fig__n">Fig. 2</span> Sheet 1 of 2 of my middle attacher drawing. The leg-pin hole and its tolerance (how much a size may vary and still fit) are called out at the top.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--text" aria-labelledby="drawings-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="drawings-h" class="band__h">Drawings <span>Four of the nine I made</span></h2>
+        <p class="body">Most of my parts hide threads or holes inside, so six of my drawings cut the part open in a section view.</p>
+        <div>
+          <div class="pair gallery">
+            <figure class="fig fig--white">
+              <a class="fig__zoom" href="../assets/img/coursework-01-attacher-2.jpg"><picture><source type="image/avif" srcset="../assets/img/coursework-01-attacher-2-800.avif 800w, ../assets/img/coursework-01-attacher-2-1600.avif 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 650px"><source type="image/webp" srcset="../assets/img/coursework-01-attacher-2-800.webp 800w, ../assets/img/coursework-01-attacher-2-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 650px"><img src="../assets/img/coursework-01-attacher-2.jpg" width="2400" height="1854" loading="lazy" decoding="async" alt="Second sheet of the middle attacher drawing, with top and side views, sections B-B and C-C, a threaded hole callout, and two 3D views"></picture><span class="sr"> (open full size)</span></a>
+              <figcaption class="cap"><span class="fig__n">Fig. 3</span> Middle attacher, sheet 2 of 2. The lower section (C-C) shows the threaded hole for the locking knob.</figcaption>
+            </figure>
+            <figure class="fig fig--white">
+              <a class="fig__zoom" href="../assets/img/coursework-01-knob.jpg"><picture><source type="image/avif" srcset="../assets/img/coursework-01-knob-800.avif 800w, ../assets/img/coursework-01-knob-1600.avif 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 650px"><source type="image/webp" srcset="../assets/img/coursework-01-knob-800.webp 800w, ../assets/img/coursework-01-knob-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 650px"><img src="../assets/img/coursework-01-knob.jpg" width="2400" height="1854" loading="lazy" decoding="async" alt="Engineering drawing of a three-armed locking knob with a threaded stud, shown from the top, front and side and in 3D"></picture><span class="sr"> (open full size)</span></a>
+              <figcaption class="cap"><span class="fig__n">Fig. 4</span> The locking knob that stops the telescope from turning.</figcaption>
+            </figure>
+            <figure class="fig fig--white">
+              <a class="fig__zoom" href="../assets/img/coursework-01-brace.jpg"><picture><source type="image/avif" srcset="../assets/img/coursework-01-brace-800.avif 800w, ../assets/img/coursework-01-brace-1600.avif 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 650px"><source type="image/webp" srcset="../assets/img/coursework-01-brace-800.webp 800w, ../assets/img/coursework-01-brace-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 650px"><img src="../assets/img/coursework-01-brace.jpg" width="2400" height="1854" loading="lazy" decoding="async" alt="Engineering drawing of the three-armed center piece of the leg brace, with three views and a 3D view"></picture><span class="sr"> (open full size)</span></a>
+              <figcaption class="cap"><span class="fig__n">Fig. 5</span> The center piece of the leg brace, which the three folding arms clip into.</figcaption>
+            </figure>
+            <figure class="fig fig--white">
+              <a class="fig__zoom" href="../assets/img/coursework-01-eyepiece.jpg"><picture><source type="image/avif" srcset="../assets/img/coursework-01-eyepiece-800.avif 800w, ../assets/img/coursework-01-eyepiece-1600.avif 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 650px"><source type="image/webp" srcset="../assets/img/coursework-01-eyepiece-800.webp 800w, ../assets/img/coursework-01-eyepiece-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 650px"><img src="../assets/img/coursework-01-eyepiece.jpg" width="2400" height="1854" loading="lazy" decoding="async" alt="Engineering drawing of the 6 mm eyepiece head with a section view through its bore, two thread callouts and a 3D view"></picture><span class="sr"> (open full size)</span></a>
+              <figcaption class="cap"><span class="fig__n">Fig. 6</span> The 6 mm eyepiece head, the strongest of three. The section shows the stepped hole and the small thread around the outside of the center post.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--text" aria-labelledby="outcomes-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="outcomes-h" class="band__h">Outcomes</h2>
+        <p class="lead-line">We set a 3D print of my part beside the original, found a few small errors, and corrected the digital model.</p>
+        <div class="spread spread--r">
+          <div class="main">
+            <ol class="results">
+              <li>Delivered the full digital telescope with my team: 32 custom part models, 38 drawings, a 3D print, a stress analysis, an animation, and a written report.</li>
+              <li>I handled the 3D print of the middle attacher. One of the errors it showed was a sloped edge on the dome that was too shallow.</li>
+              <li>Bobby Shi&rsquo;s stress analysis loaded my part with the telescope&rsquo;s own weight, 9.85 N (about 2.2 lb). In both plastic and aluminum every point stayed in the software&rsquo;s top safety band, with more than four times the strength needed. Estimated peak stress was 0.727 MPa in plastic and 0.55 MPa in aluminum.</li>
+              <li>We recommended keeping the part in plastic. Aluminum would make it almost three times as heavy (59.4 g against 20.9 g) and cost more, with no real gain for the user.</li>
+              <li>We also recommended a sturdier stand, with thicker legs that open wider.</li>
+            </ol>
+          </div>
+          <div class="side">
+            <figure class="fig">
+              <a class="fig__zoom" href="../img/telescope-print-1600.jpg"><picture><source type="image/avif" srcset="../img/telescope-print-800.avif 800w, ../img/telescope-print-1600.avif 1600w" sizes="(max-width: 1023px) 92vw, min(38vw, 540px)"><source type="image/webp" srcset="../img/telescope-print-800.webp 800w, ../img/telescope-print-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, min(38vw, 540px)"><img src="../img/telescope-print-1600.jpg" srcset="../img/telescope-print-800.jpg 800w, ../img/telescope-print-1600.jpg 1600w" sizes="(max-width: 1023px) 92vw, min(38vw, 540px)" width="1600" height="642" loading="lazy" decoding="async" alt="Two dome-shaped parts side by side on a table: a light 3D print with visible layer lines and the smooth black original"></picture><span class="sr"> (open full size)</span></a>
+              <figcaption class="cap"><span class="fig__n">Fig. 7</span> The 3D print of my part (left) beside the original part (right).</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--text" aria-labelledby="challenges-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="challenges-h" class="band__h">Challenges</h2>
+        <ol class="results">
+          <li>The curved lobes took three tries. Shaping one freely over a photo was too imprecise, and cutting all three from a sphere meant guessing where its center sat. I ended up drawing two outlines, blending a surface between them, and repeating that lobe three times around the part.</li>
+          <li>Our digital telescope weighs about 1.3 kg and the real one weighs 0.99 kg, so the model is 31% too heavy. We modeled the front of the main tube as solid when it is hollow, and set the legs as steel when the manual lists aluminum.</li>
+          <li>The stress result for plastic never settled as the simulation was refined: it was still changing by 34.5% against a 20% target. The report treats both peak stresses as estimates for that reason.</li>
+          <li>The analysis covers only the telescope&rsquo;s own weight. It does not show how the part holds up to a child bumping or dropping it.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--text" aria-labelledby="docs-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="docs-h" class="band__h">Report and slides <span>From the whole team</span></h2>
+        <ol class="contents__list docs">
+          <li><a href="../assets/docs/telescope-report.pdf"><span class="cl__line">Final report</span><span class="cap">The full write-up, the stress analysis and all 38 drawings, without the manufacturer&rsquo;s manual and the task sheet. I co-wrote it with Ethan Chetverikov.</span><span class="cl__proj">PDF, 31 pages, 21 MB</span></a></li>
+          <li><a href="../assets/docs/telescope-slides.pdf"><span class="cl__line">Presentation slides</span><span class="cap">Our final presentation, from the product background to our recommendations. Bobby Shi made the slides.</span><span class="cl__proj">PDF, 25 slides, 1.7 MB</span></a></li>
+        </ol>
+        <a class="nextup nextup--white" href="coursework-02.html"><picture><img src="../assets/img/coursework-02-cost.svg" width="800" height="600" loading="lazy" decoding="async" alt=""></picture><span class="nextup__text"><span class="nextup__label">Next project</span><span class="nextup__title">Diesel or Electric Trucks for a Lithium Mine</span><span class="nextup__org">Business Side of Engineering (SE 261)</span><span class="nextup__arrow" aria-hidden="true">&rarr;</span></span></a>
+        <p class="more"><a class="textlink" href="#top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / COLOPHON ============ -->
+  <section class="colophon" id="contact" aria-labelledby="contact-h">
+    <div class="wrap colophon__grid">
+      <div class="colophon__main">
+        <h2 id="contact-h" class="colophon__h">I&rsquo;m looking for a Summer 2027 internship in mechanical design, manufacturing or test.</h2>
+        <p class="colophon__mail"><a href="mailto:ianwan082@gmail.com">ianwan082@gmail.com</a></p>
+        <p class="colophon__links">
+          <a href="https://www.linkedin.com/in/wan-ian">LinkedIn: in/wan-ian</a>
+          <a href="../assets/resume.pdf">Resume (PDF)</a>
+          <a href="../contact.html">Contact page</a>
+          <a href="../about.html">About me</a>
+        </p>
+      </div>
+      <aside class="contributor" aria-label="About the author">
+        <img src="../img/headshot-208.jpg" width="104" height="104" loading="lazy" decoding="async" alt="Ian Wan, head and shoulders, in a checked collared shirt against a plain light background">
+        <dl class="creds">
+          <div><dt>Status</dt><dd>US Citizen</dd></div>
+        </dl>
+      </aside>
+      <p class="colophon__foot"><span>Ian Wan · Mechanical Design &amp; Test Engineering</span><span class="colophon__note">Photographs and drawings from my projects.</span></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="../site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

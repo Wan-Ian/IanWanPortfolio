@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600"><title>Modeled cost per vehicle per year</title><style>text{font-family:Arial,Helvetica,sans-serif;fill:#151515;font-size:30px}.t,.g,.v{font-weight:700}.g{fill:#57544E}</style><rect width="800" height="600" fill="#fff"/>
+<text x="30" y="50" class="t">Modeled cost per vehicle, per year</text>
+<path d="M30 70h740" stroke="#151515" stroke-width="2"/>
+<text x="30" y="120" class="g">Wheel dozer</text>
+<text x="30" y="168" class="l">Diesel</text><path d="M170 136h444a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-444z" fill="#8E8A82"/><text x="632" y="169" class="v">$1.43M</text>
+<text x="30" y="214" class="l">Electric</text><path d="M170 182h334a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-334z" fill="#17469E"/><text x="522" y="215" class="v">$1.08M</text>
+<path d="M170 128v106" stroke="#151515" stroke-width="2"/>
+<text x="30" y="282" class="g">100-ton haul truck</text>
+<text x="30" y="330" class="l">Diesel</text><path d="M170 298h428a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-428z" fill="#8E8A82"/><text x="616" y="331" class="v">$1.38M</text>
+<text x="30" y="376" class="l">Electric</text><path d="M170 344h353a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-353z" fill="#17469E"/><text x="541" y="377" class="v">$1.14M</text>
+<path d="M170 290v106" stroke="#151515" stroke-width="2"/>
+<text x="30" y="444" class="g">40-ton articulated truck</text>
+<text x="30" y="492" class="l">Diesel</text><path d="M170 460h247a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-247z" fill="#8E8A82"/><text x="435" y="493" class="v">$0.80M</text>
+<text x="30" y="538" class="l">Electric</text><path d="M170 506h350a4 4 0 0 1 4 4v36a4 4 0 0 1-4 4h-350z" fill="#17469E"/><text x="538" y="539" class="v">$1.13M</text>
+<path d="M170 452v106" stroke="#151515" stroke-width="2"/>
+</svg>

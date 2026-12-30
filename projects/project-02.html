@@ -3,138 +3,254 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware — Ian Wan</title>
-<meta name="description" content="The embedded feedback controller for an oscillating-wing power generator: seven architectures screened, a two-state switching controller with no gains to tune, and a 200 Hz real-time loop on an Arduino.">
+<title>Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware | Ian Wan</title>
+<meta name="description" content="The embedded feedback controller for an oscillating-wing power generator: seven architectures screened, a two-state switching controller with no tuned gains, and a 200 Hz real-time loop on an Arduino.">
 <link rel="canonical" href="https://wan-ian.github.io/IanWanPortfolio/projects/project-02.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware | Ian Wan">
+<meta property="og:description" content="The embedded feedback controller for an oscillating-wing power generator: seven architectures screened, a two-state switching controller with no tuned gains, and a 200 Hz real-time loop on an Arduino.">
+<meta property="og:url" content="https://wan-ian.github.io/IanWanPortfolio/projects/project-02.html">
+<meta property="og:image" content="https://wan-ian.github.io/IanWanPortfolio/assets/img/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ian Wan, Mechanical Design and Test Engineering, beside a black-and-white portrait of him in a welding jacket and safety glasses">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="../assets/css/style.css">
-<noscript><style>#site-loader{display:none}</style></noscript>
+<meta name="theme-color" content="#333333">
+<link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<a class="iw-skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<div id="site-loader" aria-hidden="true">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-    <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
-    <path d="M19.4 13.5c.06-.49.1-.99.1-1.5s-.04-1.01-.1-1.5l1.9-1.48a.76.76 0 0 0 .18-.96l-1.8-3.12a.76.76 0 0 0-.92-.33l-2.24.9a7.4 7.4 0 0 0-1.3-.75l-.34-2.38A.75.75 0 0 0 14.1 2h-3.6a.75.75 0 0 0-.74.65l-.34 2.38c-.47.2-.9.45-1.3.75l-2.24-.9a.76.76 0 0 0-.92.33L2.86 8.33a.76.76 0 0 0 .18.96L4.94 10.77c-.06.49-.1.99-.1 1.5s.04 1.01.1 1.5l-1.9 1.48a.76.76 0 0 0-.18.96l1.8 3.12c.19.33.59.47.92.33l2.24-.9c.4.3.83.55 1.3.75l.34 2.38c.06.36.37.65.74.65h3.6c.37 0 .68-.29.74-.65l.34-2.38c.47-.2.9-.45 1.3-.75l2.24.9c.33.14.73 0 .92-.33l1.8-3.12a.76.76 0 0 0-.18-.96L19.4 13.5Z"></path>
-  </svg>
-</div>
-
-<div id="top">
-  <header>
-    <nav class="iw-nav" aria-label="Main">
-      <a class="iw-logo" href="../index.html">IAN WAN</a>
-      <div class="iw-nav-links">
-        <div class="iw-nav-item">
-          <button class="iw-nav-link" data-projects-trigger aria-expanded="false" aria-controls="projects-menu" aria-current="page">Projects</button>
-          <div class="iw-dropdown" id="projects-menu" data-projects-dropdown>
-            <a class="iw-dropdown-all" href="../projects.html">All projects</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-01.html">Oscillating-Wing Power Generator: Mechanism</a>
-            <a class="iw-dropdown-gallery" href="gallery-01.html">Photos: Oscillating-Wing Generator</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-02.html">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-03.html">Formula SAE Steering Wheel</a>
-            <a class="iw-dropdown-gallery" href="gallery-03.html">Photos: Formula SAE Steering Wheel</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-04.html">Applications of Compliant Mechanisms Study</a>
-            <a class="iw-dropdown-gallery" href="gallery-04.html">Photos: Compliant Mechanisms Study</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-05.html">Team Pulsaris: Conrad Challenge</a>
+<header class="masthead" id="top">
+  <div class="wrap masthead__in">
+    <div class="folioline">
+      <p class="folioline__tag"><a class="folioline__home" href="../index.html">Ian Wan</a> <span class="folioline__more"><span aria-hidden="true">&middot;</span> Portfolio <span aria-hidden="true">&middot;</span> Open to Summer 2027 internships</span></p>
+      <nav class="mastnav" aria-label="Main">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="projects-panel">Projects<svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown" id="projects-panel" data-projects-dropdown>
+            <a class="dropdown__all" href="../projects.html">All projects</a>
+            <a class="dropdown__proj" href="project-01.html"><span class="num">01</span>Oscillating-Wing Power Generator: Mechanism</a>
+            <a class="dropdown__gal" href="gallery-01.html">Photos: Oscillating-Wing Generator</a>
+            <a class="dropdown__proj" href="project-02.html" aria-current="page"><span class="num">02</span>Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
+            <a class="dropdown__proj" href="project-03.html"><span class="num">03</span>Formula SAE Steering Wheel</a>
+            <a class="dropdown__gal" href="gallery-03.html">Photos: Formula SAE Steering Wheel</a>
+            <a class="dropdown__proj" href="project-04.html"><span class="num">04</span>Applications of Compliant Mechanisms Study</a>
+            <a class="dropdown__gal" href="gallery-04.html">Photos: Compliant Mechanisms Study</a>
+            <a class="dropdown__proj" href="project-05.html"><span class="num">05</span>Redesigning a Landing-Gear Down-Lock as One Part</a>
           </div>
         </div>
-        <a class="iw-nav-link" href="../about.html">About</a>
-        <a class="iw-nav-link" href="../contact.html">Contact</a>
-            <a class="iw-nav-link" href="../assets/resume.pdf" download>Resume</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main" class="iw-page" style="padding-top: 24px; padding-bottom: 60px;">
-
-    <a href="../projects.html" style="font-size: 14px; font-weight: 600; color: var(--muted);"><span aria-hidden="true">&larr;</span> Back to Projects</a>
-
-    <p style="margin: 32px 0 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.05em; color: var(--muted);">02 / 05 &middot; AeroHydro Research and Technology Associates &middot; Ongoing</p>
-
-    <h1 class="serif iw-h1" style="--h1max: 52px; margin: 16px 0 28px 0; font-weight: 600; line-height: 1.15; color: var(--ink); max-width: 820px;">Oscillating-Wing Power Generator: <em>Closed-Loop Control &amp; Firmware</em></h1>
-
-    <ul style="display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 48px 0; padding: 0; list-style: none;">
-      <li class="iw-skill-chip">Control Architecture Selection</li>
-      <li class="iw-skill-chip">Embedded C++</li>
-      <li class="iw-skill-chip">Arduino</li>
-      <li class="iw-skill-chip">Quadrature Encoding</li>
-      <li class="iw-skill-chip">Real-Time Loop Design</li>
-      <li class="iw-skill-chip">Telemetry</li>
-      <li class="iw-skill-chip">Field Debugging</li>
-    </ul>
-
-    <div style="max-width: 760px;">
-
-      <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Overview</h2>
-      <p style="margin: 0 0 40px 0; font-size: 16px; line-height: 1.75;">The mechanism moves in wind but does not oscillate usefully on its own. A controller has to start it and sustain it, on hardware one person can debug at a remote site with no mains power. I built the embedded feedback controller and its firmware: architecture selection, implementation, and bench and field validation.</p>
-
-      <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Technical Approach</h2>
-      <p style="font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px 0;">Architecture screening, real-time loop, bench and field validation</p>
-      <p style="margin: 0 0 32px 0; font-size: 16px; line-height: 1.75;">I compared seven candidate control approaches and recorded why each lost. For example, model predictive control needed more computing power than the microcontroller has and a model of the machine that did not exist, and learning-based control needs many trial runs and makes decisions no one can inspect. The real-time loop reads a shaft-mounted quadrature encoder (a sensor that tracks a shaft's position and direction) 200 times a second.</p>
-
-      <figure style="margin: 0 0 20px 0;">
-        <div class="iw-media iw-media-cover">
-          <img src="../assets/img/project-02-cover.webp" alt="Bench test setup with two servos, a breadboard, an Arduino and battery packs wired together on a patterned cloth" width="732" height="1300" loading="lazy" decoding="async">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="coursework-panel"><span>Coursework<span class="folioline__more"> Projects</span></span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="coursework-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="coursework-01.html">Reverse-Engineering a Children&rsquo;s Telescope</a>
+            <a class="dropdown__proj" href="coursework-02.html">Diesel or Electric Trucks for a Lithium Mine</a>
+          </div>
         </div>
-        <figcaption class="iw-caption">Bench build test using a set of test servos before configuration on a separate set of on-wing servos. Two supply rails are used, one dedicated to the servos and one for the microcontroller and encoder.</figcaption>
-      </figure>
-
-      <p class="iw-note" style="margin: 0 0 40px 0;">Photo coverage for this project is limited to the bench build above; the mechanism it drives is documented in <a href="project-01.html" style="color: var(--accent);">Project 01</a>.</p>
-
-      <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Outcomes</h2>
-      <ul class="iw-dash-list">
-        <li>Shipped a two-state switching controller with no gains to tune. A gain is a multiplier that sets how hard a controller reacts; with none, there is nothing to retune in the field.</li>
-        <li>Cut the firmware from 301 lines with four gains and two control loops to 155 lines with one gain, then replaced it with a 281-line switching version with none. Most of those 281 lines are logging, serial commands, and the code that tracks which state the controller is in, not control logic.</li>
-        <li>Two parameters settable over the serial link let a seven-run sweep execute in about eight minutes, with no recompile.</li>
-        <li>Raised the telemetry baud rate and logged at about 50 Hz, cutting serial line use from roughly 78% to 9%, so a full transmit buffer no longer slows the control loop.</li>
-        <li>Built the data logger in Python. It reconnects after a cable drop and resumes trial numbering from the existing file.</li>
-        <li>Cut the wind speed the mechanism needs to keep oscillating by about 25%, from roughly 3.6 m/s under manual control to 2.7 m/s with the closed-loop controller. The handheld anemometer is accurate to about 5%, so the change is roughly five times its error band. This is one campaign, and both figures are hypotheses to re-check on the first instrumented run.</li>
-        <li>The cost of the simpler controller, recorded in the same document: the only failsafe is a mechanical clamp, and no software stop remains.</li>
-      </ul>
-
-      <h2 class="serif iw-section-head" style="margin-bottom: 14px;">Challenges</h2>
-      <ul class="iw-dash-list">
-        <li>I lost weeks to a blocker I first attributed to a faulty encoder channel. The cause was a gain set low enough that my commands fell below the servo's mechanical deadband (a small range of commands the motor does not respond to), so changing the gain restored motion with no hardware replacement.</li>
-        <li>Every gain I deleted was defensible on its own. I never stepped back to ask what removing all of them together had done to the design until a later pivot forced the question.</li>
-        <li>I argued against one control approach before it was adopted, expecting it to struggle to start the machine in light wind, and the field data did not support me. I recorded my advisor's rebuttal beside my objection and closed the entry out against the result.</li>
-      </ul>
-
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="organizations-panel"><span>Org<span class="mastnav__rest">anization</span>s</span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="organizations-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="organization-01.html">Formula SAE Team Member, 2025-26</a>
+          </div>
+        </div>
+        <a class="mastnav__link" href="../about.html">About</a>
+        <a class="mastnav__link" href="../contact.html">Contact</a>
+        <a class="mastnav__link" href="../assets/resume.pdf">Resume <span class="pdf">PDF</span></a>
+      </nav>
     </div>
+  </div>
+</header>
 
-    <dl class="iw-meta-strip" style="border-top: 1px solid var(--border); padding-top: 32px; margin: 0;">
-      <div>
-        <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);">Status</dt>
-        <dd style="font-size: 16px; font-weight: 600; color: var(--ink); margin: 6px 0 0 0;">Ongoing</dd>
-      </div>
-      <div>
-        <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);">Role</dt>
-        <dd style="font-size: 16px; font-weight: 600; color: var(--ink); margin: 6px 0 0 0;">Controls &amp; Firmware</dd>
-      </div>
-      <div>
-        <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);">Platform</dt>
-        <dd style="font-size: 16px; font-weight: 600; color: var(--ink); margin: 6px 0 0 0;">Arduino / Embedded C++</dd>
-      </div>
-      <div>
-        <dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);">Timeline</dt>
-        <dd style="font-size: 16px; font-weight: 600; color: var(--ink); margin: 6px 0 0 0;">Jun 2024 &ndash; present</dd>
-      </div>
-    </dl>
+<main id="main">
 
-    <a href="#top" class="iw-back-to-top"><span aria-hidden="true">&uarr;</span> Back to top</a>
+  <!-- ============ OPENING: title, picture, facts, overview ============ -->
+  <article class="story" aria-labelledby="p02-h">
+    <div class="wrap lead">
+      <div class="lead__head">
+        <p><a class="textlink" href="../projects.html"><span aria-hidden="true">&larr;</span> Back to Projects</a></p>
+        <header class="opener">
+          <h1 id="p02-h" class="story__h">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</h1>
+          <p class="cl__proj"><span class="num">02 / 05</span> &middot; AeroHydro Research and Technology Associates</p>
+        </header>
+      </div>
+      <div class="lead__fig">
+        <figure class="fig fig--portrait">
+          <a class="fig__zoom" href="../img/bench-732.jpg"><picture>
+            <source type="image/avif" srcset="../img/bench-480.avif 480w, ../img/bench-732.avif 732w" sizes="(max-width: 640px) 92vw, 480px">
+            <source type="image/webp" srcset="../img/bench-480.webp 480w, ../img/bench-732.webp 732w" sizes="(max-width: 640px) 92vw, 480px">
+            <img src="../img/bench-732.jpg" srcset="../img/bench-480.jpg 480w, ../img/bench-732.jpg 732w" sizes="(max-width: 640px) 92vw, 480px" width="732" height="976" fetchpriority="high" decoding="async" alt="Bench test setup with two servos, a breadboard, an Arduino and a battery pack wired together on a patterned cloth">
+          </picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap"><span class="fig__n">Fig. 1</span> Bench build test using a set of test servos before configuration on a separate set of on-wing servos. Two supply rails are used, one dedicated to the servos and one for the microcontroller and encoder.</figcaption>
+        </figure>
+        <p class="cap"><a href="project-01.html">Project 01</a> shows the mechanism this controller drives.</p>
+      </div>
+      <div class="lead__text">
+        <dl class="dateline">
+          <div><dt>Status</dt><dd>Ongoing</dd></div>
+          <div><dt>Role</dt><dd>Controls &amp; Firmware</dd></div>
+          <div><dt>Platform</dt><dd>Arduino / Embedded C++</dd></div>
+          <div><dt>Timeline</dt><dd>Jun 2024 &ndash; present</dd></div>
+        </dl>
+        <h2 id="overview-h" class="band__h">Overview</h2>
+        <p class="body">The mechanism moves in wind but does not oscillate usefully on its own. A controller has to start it and sustain it, on hardware one person can debug at a remote site with no mains power. I built the embedded feedback controller and its firmware: architecture selection (choosing the control approach), implementation, and bench and field validation with the team. With it, the estimated lowest wind speed the mechanism has kept moving in fell by about 25%, in one campaign. My co-researcher at the University of Washington now leads the project, and I am still part of it.</p>
+        <ol class="tags" aria-label="Skills">
+          <li>Control Architecture Selection</li>
+          <li>Embedded C++</li>
+          <li>Arduino</li>
+          <li>Quadrature Encoding</li>
+          <li>Real-Time Loop Design</li>
+          <li>Telemetry</li>
+          <li>Field Debugging</li>
+        </ol>
+      </div>
+    </div>
+  </article>
 
-  </main>
-</div>
+  <!-- ============ TECHNICAL APPROACH ============ -->
+  <section class="band band--text" aria-labelledby="approach-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="approach-h" class="band__h">Technical approach <span>Architecture screening, real-time loop, bench and field validation</span></h2>
+        <div class="loop-text">
+          <p class="body">I compared seven candidate control approaches and recorded why the main alternatives lost. For example, model predictive control needed more computing power than the microcontroller has and a model of the machine that did not exist, and learning-based control needs many trial runs and makes decisions no one can inspect.</p>
+          <p class="body">The real-time loop reads a shaft-mounted quadrature encoder (a sensor that tracks a shaft&rsquo;s position and direction) 200 times a second. The <a href="project-01.html#timeline">project timeline</a> shows where the controller fits among the field tests.</p>
+          <p class="body">I gave the servos their own power supply, separate from the encoder&rsquo;s, and joined the grounds at a single point. Servos draw a surge of current when they reverse, and through a shared ground that surge could make the encoder count movement that never happened.</p>
+          <p class="body">With my co-researcher, I planned the controller&rsquo;s tests in three stages: a bench fan, then steady wind, then the gusty field site. Adding gusts last helps show whether a problem comes from the controller or the wind.</p>
+        </div>
+        <figure class="loop-fig">
+          <div class="loop" role="img" aria-label="Block diagram of the control loop. The encoder on the shaft, read 200 times a second, feeds the Arduino, which drives the servos, which move the control surfaces, which act on the wing. The wing's shaft turns the encoder. Wind acts on the wing. The Arduino sends readings to a laptop, about 50 a second, and two settings and a stop command come back.">
+            <div class="loop__box loop__laptop">Laptop</div>
+            <div class="loop__bus"></div>
+            <div class="loop__link"><span class="loop__up">Readings, about 50 a second</span><span class="loop__down">Two settings and a stop command</span></div>
+            <div class="loop__box loop__wind">Wind</div>
+            <div class="loop__arrow loop__gust"></div>
+            <div class="loop__box loop__enc">Encoder<small>on the shaft, read 200 times a second</small></div>
+            <div class="loop__arrow"></div>
+            <div class="loop__box loop__mcu">Arduino</div>
+            <div class="loop__arrow"></div>
+            <div class="loop__box">Servos</div>
+            <div class="loop__arrow"></div>
+            <div class="loop__box">Control surfaces</div>
+            <div class="loop__arrow"></div>
+            <div class="loop__box loop__wing">Wing</div>
+            <div class="loop__back"></div>
+            <div class="loop__turns">The wing&rsquo;s shaft turns the encoder</div>
+          </div>
+          <figcaption class="cap">Illustration: the real-time loop</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-<script src="../assets/js/site.js"></script>
+  <!-- ============ OUTCOMES ============ -->
+  <section class="band band--text folds" aria-labelledby="outcomes-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="outcomes-h" class="band__h">Outcomes</h2>
+        <p class="lead-line">The closed-loop controller cut the estimated lowest wind speed the mechanism has kept moving in by about 25%, <span>in one campaign.</span></p>
+        <div class="folds__rows">
+          <details class="fold">
+            <summary><h3>Firmware cut from 301 to 155 lines</h3></summary>
+            <div class="fold__in">
+              <div class="fold__text">
+                <p>With my co-researcher, cut the firmware from 301 lines with four gains and two control loops to 155 lines with one gain. A gain is a multiplier that sets how hard a controller reacts.</p>
+                <p>The simpler 155-line version had a cost, which I recorded at the time: its only failsafe was a limit in the code on how far the control surfaces could be told to move, and it had no software stop.</p>
+              </div>
+            </div>
+          </details>
+          <details class="fold">
+            <summary><h3>Faster telemetry and a data logger</h3></summary>
+            <div class="fold__in">
+              <div class="fold__text">
+                <p>Sped up the telemetry link (the data connection between the controller and the laptop) and cut logging to about 50 readings a second, which took the link&rsquo;s calculated load from roughly 78% to 9%, so logging is less likely to delay the controller.</p>
+                <p>Built the data logger in Python. It reconnects after a cable drop and resumes trial numbering from the existing file.</p>
+              </div>
+            </div>
+          </details>
+          <details class="fold">
+            <summary><h3>A controller with no gains to tune</h3></summary>
+            <div class="fold__in">
+              <div class="fold__text">
+                <p>Shipped a two-state switching controller with no gains (settings that control how hard it reacts) to tune, so there is nothing to retune in the field. It also added a stop command, which the 155-line version lacked. The code includes an automatic cutoff for when the wing swings too far, but it shipped switched off, and turning it on is an open item in our engineering record. Its limit has to be set to match the travel stop. The printed parts for that stop were delayed and had not arrived by the fourth field test, so that test ran with no stop fitted. The cutoff was also still off. Most of its 281 lines are logging, serial commands, and the code that tracks which state the controller is in, not control logic.</p>
+              </div>
+            </div>
+          </details>
+          <details class="fold">
+            <summary><h3>Oscillated in all seven runs</h3></summary>
+            <div class="fold__in">
+              <div class="fold__text">
+                <p>Two parameters settable over the serial link let a seven-run sweep execute in about eight minutes, with no recompile. The machine oscillated in all seven runs, which I recorded with my co-researcher and which covered five settings of the controller&rsquo;s two switching parameters.</p>
+              </div>
+            </div>
+          </details>
+          <details class="fold">
+            <summary><h3>How the wind speeds were measured</h3></summary>
+            <div class="fold__in">
+              <div class="fold__text">
+                <p>Cut the estimated lowest wind speed the mechanism has kept moving in by about 25%, from roughly 3.6&nbsp;m/s under manual control to 2.7&nbsp;m/s with the closed-loop controller. The older figure came from a forecast app. The newer one was read on a handheld anemometer (a wind speed meter), in wind that averaged 3.6&nbsp;m/s. This is one campaign, and both figures are hypotheses to re-check on the first instrumented run.</p>
+              </div>
+            </div>
+          </details>
+        </div>
+        <table class="ledger">
+        <caption>The firmware by revision</caption>
+        <thead><tr><th scope="col">Revision</th><th scope="col">Lines</th><th scope="col">Control loops</th><th scope="col">Gains to tune</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Start of reduction</th><td>301</td><td>2</td><td>4</td></tr>
+          <tr><th scope="row">After reduction</th><td>155</td><td>1</td><td>1</td></tr>
+          <tr class="ledger__ship"><th scope="row">Shipped</th><td>281</td><td>two-state switching</td><td>0</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHALLENGES ============ -->
+  <section class="band band--text" aria-labelledby="challenges-h">
+    <div class="wrap">
+      <div class="band__in">
+        <h2 id="challenges-h" class="band__h">Challenges</h2>
+        <ol class="results results--open">
+          <li>For weeks, the machine would not oscillate under the controller. We suspected a broken sensor: one channel of the encoder, which tracks the shaft&rsquo;s position and direction. I traced the problem to the controller instead. In that earlier version, a gain was set so low that my own commands were too small for the motors to respond to, a range called the deadband. Raising the gain got the machine oscillating again, with no new parts. The team now checks that its test commands are large enough to move the motors before blaming hardware.</li>
+          <li>Every gain we deleted was defensible on its own. I never stepped back to ask what removing all of them together had done to the design until a later pivot forced the question.</li>
+          <li>I argued against the two-state switching controller before we adopted it, expecting it to struggle to start the machine in light wind, and recorded my advisor&rsquo;s rebuttal beside my objection. I then wrote that controller. In the fourth field test, at Altamont Pass, the machine oscillated in all seven runs, in wind that averaged 3.6 m/s and dipped to about 2.7. The field data did not support my objection, and I closed the entry out against the result.</li>
+        </ol>
+        <a class="nextup" href="project-03.html"><picture><source type="image/avif" srcset="../assets/img/project-03-cover-800.avif 800w, ../assets/img/project-03-cover-1346.avif 1346w" sizes="(max-width: 520px) 92vw, 440px"><source type="image/webp" srcset="../assets/img/project-03-cover-800.webp 800w, ../assets/img/project-03-cover-1346.webp 1346w" sizes="(max-width: 520px) 92vw, 440px"><img src="../assets/img/project-03-cover.jpg" width="1346" height="1010" loading="lazy" decoding="async" alt=""></picture><span class="nextup__text"><span class="nextup__label">Next project</span><span class="nextup__title">03 Formula SAE Steering Wheel</span><span class="nextup__org">Illini Electric Motorsports, Formula SAE Electric (picture: computer render; the wheel is not built yet, and a new member modeled the grips)</span><span class="nextup__arrow" aria-hidden="true">&rarr;</span></span></a>
+        <p class="more"><a class="textlink" href="#top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / COLOPHON ============ -->
+  <section class="colophon" id="contact" aria-labelledby="contact-h">
+    <div class="wrap colophon__grid">
+      <div class="colophon__main">
+        <h2 id="contact-h" class="colophon__h">I&rsquo;m looking for a Summer 2027 internship in mechanical design, manufacturing or test.</h2>
+        <p class="colophon__mail"><a href="mailto:ianwan082@gmail.com">ianwan082@gmail.com</a></p>
+        <p class="colophon__links">
+          <a href="https://www.linkedin.com/in/wan-ian">LinkedIn: in/wan-ian</a>
+          <a href="../assets/resume.pdf">Resume (PDF)</a>
+          <a href="../contact.html">Contact page</a>
+          <a href="../about.html">About me</a>
+        </p>
+      </div>
+      <aside class="contributor" aria-label="About the author">
+        <img src="../img/headshot-208.jpg" width="104" height="104" loading="lazy" decoding="async" alt="Ian Wan, head and shoulders, in a checked collared shirt against a plain light background">
+        <dl class="creds">
+          <div><dt>Status</dt><dd>US Citizen</dd></div>
+        </dl>
+      </aside>
+      <p class="colophon__foot"><span>Ian Wan · Mechanical Design &amp; Test Engineering</span><span class="colophon__note">Photographs and drawings from my projects.</span></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="../site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

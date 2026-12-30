@@ -3,123 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photos — Oscillating-Wing Power Generator: Mechanism — Ian Wan</title>
-<meta name="description" content="Photo gallery for the oscillating-wing power generator mechanism: limiter sketches, slicer and CAD screenshots, balsa test wings, printed couplers, and field and wind tunnel testing.">
+<title>Photos: Oscillating-Wing Generator | Ian Wan</title>
+<meta name="description" content="Photo gallery for the oscillating-wing power generator mechanism: a limiter sketch, slicer and CAD screenshots, a balsa test wing, a printed coupler, and field and wind tunnel testing.">
 <link rel="canonical" href="https://wan-ian.github.io/IanWanPortfolio/projects/gallery-01.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Photos: Oscillating-Wing Generator | Ian Wan">
+<meta property="og:description" content="Photo gallery for the oscillating-wing power generator mechanism: a limiter sketch, slicer and CAD screenshots, a balsa test wing, a printed coupler, and field and wind tunnel testing.">
+<meta property="og:url" content="https://wan-ian.github.io/IanWanPortfolio/projects/gallery-01.html">
+<meta property="og:image" content="https://wan-ian.github.io/IanWanPortfolio/assets/img/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ian Wan, Mechanical Design and Test Engineering, beside a black-and-white portrait of him in a welding jacket and safety glasses">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="../assets/css/style.css">
-<noscript><style>#site-loader{display:none}</style></noscript>
+<meta name="theme-color" content="#333333">
+<link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<a class="iw-skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<div id="site-loader" aria-hidden="true">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-    <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
-    <path d="M19.4 13.5c.06-.49.1-.99.1-1.5s-.04-1.01-.1-1.5l1.9-1.48a.76.76 0 0 0 .18-.96l-1.8-3.12a.76.76 0 0 0-.92-.33l-2.24.9a7.4 7.4 0 0 0-1.3-.75l-.34-2.38A.75.75 0 0 0 14.1 2h-3.6a.75.75 0 0 0-.74.65l-.34 2.38c-.47.2-.9.45-1.3.75l-2.24-.9a.76.76 0 0 0-.92.33L2.86 8.33a.76.76 0 0 0 .18.96L4.94 10.77c-.06.49-.1.99-.1 1.5s.04 1.01.1 1.5l-1.9 1.48a.76.76 0 0 0-.18.96l1.8 3.12c.19.33.59.47.92.33l2.24-.9c.4.3.83.55 1.3.75l.34 2.38c.06.36.37.65.74.65h3.6c.37 0 .68-.29.74-.65l.34-2.38c.47-.2.9-.45 1.3-.75l2.24.9c.33.14.73 0 .92-.33l1.8-3.12a.76.76 0 0 0-.18-.96L19.4 13.5Z"></path>
-  </svg>
-</div>
-
-<div id="top">
-  <header>
-    <nav class="iw-nav" aria-label="Main">
-      <a class="iw-logo" href="../index.html">IAN WAN</a>
-      <div class="iw-nav-links">
-        <div class="iw-nav-item">
-          <button class="iw-nav-link" data-projects-trigger aria-expanded="false" aria-controls="projects-menu" aria-current="page">Projects</button>
-          <div class="iw-dropdown" id="projects-menu" data-projects-dropdown>
-            <a class="iw-dropdown-all" href="../projects.html">All projects</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-01.html">Oscillating-Wing Power Generator: Mechanism</a>
-            <a class="iw-dropdown-gallery" href="gallery-01.html">Photos: Oscillating-Wing Generator</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-02.html">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-03.html">Formula SAE Steering Wheel</a>
-            <a class="iw-dropdown-gallery" href="gallery-03.html">Photos: Formula SAE Steering Wheel</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-04.html">Applications of Compliant Mechanisms Study</a>
-            <a class="iw-dropdown-gallery" href="gallery-04.html">Photos: Compliant Mechanisms Study</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-05.html">Team Pulsaris: Conrad Challenge</a>
+<header class="masthead" id="top">
+  <div class="wrap masthead__in">
+    <div class="folioline">
+      <p class="folioline__tag"><a class="folioline__home" href="../index.html">Ian Wan</a> <span class="folioline__more"><span aria-hidden="true">&middot;</span> Portfolio <span aria-hidden="true">&middot;</span> Open to Summer 2027 internships</span></p>
+      <nav class="mastnav" aria-label="Main">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="projects-panel">Projects<svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown" id="projects-panel" data-projects-dropdown>
+            <a class="dropdown__all" href="../projects.html">All projects</a>
+            <a class="dropdown__proj" href="project-01.html"><span class="num">01</span>Oscillating-Wing Power Generator: Mechanism</a>
+            <a class="dropdown__gal" href="gallery-01.html" aria-current="page">Photos: Oscillating-Wing Generator</a>
+            <a class="dropdown__proj" href="project-02.html"><span class="num">02</span>Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
+            <a class="dropdown__proj" href="project-03.html"><span class="num">03</span>Formula SAE Steering Wheel</a>
+            <a class="dropdown__gal" href="gallery-03.html">Photos: Formula SAE Steering Wheel</a>
+            <a class="dropdown__proj" href="project-04.html"><span class="num">04</span>Applications of Compliant Mechanisms Study</a>
+            <a class="dropdown__gal" href="gallery-04.html">Photos: Compliant Mechanisms Study</a>
+            <a class="dropdown__proj" href="project-05.html"><span class="num">05</span>Redesigning a Landing-Gear Down-Lock as One Part</a>
           </div>
         </div>
-        <a class="iw-nav-link" href="../about.html">About</a>
-        <a class="iw-nav-link" href="../contact.html">Contact</a>
-            <a class="iw-nav-link" href="../assets/resume.pdf" download>Resume</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main" class="iw-page" style="padding-top: 24px; padding-bottom: 60px;">
-
-    <a href="project-01.html" style="font-size: 14px; font-weight: 600; color: var(--muted);"><span aria-hidden="true">&larr;</span> Back to Oscillating-Wing Power Generator: Mechanism</a>
-
-    <p style="margin: 24px 0 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.05em; color: var(--muted);">01 / 05 &middot; AeroHydro Research and Technology Associates</p>
-    <h1 class="serif iw-h1" style="--h1max: 44px; margin: 14px 0 44px 0; font-weight: 600; color: var(--ink);">Photos</h1>
-
-    <div class="iw-grid-gallery">
-
-      <figure style="margin: 0;">
-        <div class="iw-media">
-          <img src="../assets/img/gallery-01-sketch.webp" alt="Hand-drawn sketch of a wing travel limiter, showing a rod and stopper above a table and a platelet resting on a wooden block" width="1200" height="928" loading="lazy" decoding="async">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="coursework-panel"><span>Coursework<span class="folioline__more"> Projects</span></span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="coursework-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="coursework-01.html">Reverse-Engineering a Children&rsquo;s Telescope</a>
+            <a class="dropdown__proj" href="coursework-02.html">Diesel or Electric Trucks for a Lithium Mine</a>
+          </div>
         </div>
-        <figcaption class="iw-caption">Sketch work of a wing travel limiter implementation.</figcaption>
-      </figure>
-
-      <figure style="margin: 0;">
-        <div class="iw-media">
-          <img src="../assets/img/gallery-01-cura.webp" alt="Printed mount components arranged on the build plate in the UltiMaker Cura slicer" width="550" height="552" loading="lazy" decoding="async">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="organizations-panel"><span>Org<span class="mastnav__rest">anization</span>s</span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="organizations-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="organization-01.html">Formula SAE Team Member, 2025-26</a>
+          </div>
         </div>
-        <figcaption class="iw-caption">3D printed components laid out in the UltiMaker Cura slicer (software that turns a 3D model into printer instructions).</figcaption>
-      </figure>
-
-      <figure style="margin: 0;">
-        <div class="iw-media">
-          <img src="../assets/img/gallery-01-pendulum.webp" alt="Pendulum-configuration oscillator rig set up outdoors on gravel, with a researcher steadying the frame" width="671" height="1200" loading="lazy" decoding="async">
-        </div>
-        <figcaption class="iw-caption">Pendulum configuration oscillator testing at Altamont Pass, California, one of the largest wind farms in the United States.</figcaption>
-      </figure>
-
-      <figure style="margin: 0;">
-        <div class="iw-media">
-          <img src="../assets/img/gallery-01-wingframe.webp" alt="Balsa rib-and-spar wing frame with two servos installed, lying across a workbench beside hand tools" width="900" height="1200" loading="lazy" decoding="async">
-        </div>
-        <figcaption class="iw-caption">Wooden frame of test wing. These test wings would be fastened to a rod using 3D printed couplers.</figcaption>
-      </figure>
-
-      <figure style="margin: 0;">
-        <div class="iw-media">
-          <img src="../assets/img/gallery-01-conceptcad.webp" alt="CAD concept showing the oscillator arm mounted on a block" width="1200" height="737" loading="lazy" decoding="async">
-        </div>
-        <figcaption class="iw-caption">Early CAD concept of the wing's arm on a shaft carried by bearing blocks.</figcaption>
-      </figure>
-
-      <figure style="margin: 0;">
-        <div class="iw-media">
-          <img src="../assets/img/gallery-01-coupler.webp" alt="3D printed wing coupler resting on a digital kitchen scale" width="900" height="1200" loading="lazy" decoding="async">
-        </div>
-        <figcaption class="iw-caption">Wing coupler 3D printed.</figcaption>
-      </figure>
-
-      <figure style="grid-column: 1 / -1; margin: 0;">
-        <div class="iw-media iw-media-wide">
-          <img src="../assets/img/gallery-01-windtunnel.webp" alt="Instrumented wind tunnel test section with a test wing mounted between the contraction cone and diffuser, a laptop logging beside it" width="1700" height="1059" loading="lazy" decoding="async">
-        </div>
-        <figcaption class="iw-caption">Photo from the University of Brighton wind tunnel, where Dr. Idil Fenercioglu's group tests a reproduction of the team's wing.</figcaption>
-      </figure>
-
+        <a class="mastnav__link" href="../about.html">About</a>
+        <a class="mastnav__link" href="../contact.html">Contact</a>
+        <a class="mastnav__link" href="../assets/resume.pdf">Resume <span class="pdf">PDF</span></a>
+      </nav>
     </div>
+  </div>
+</header>
 
-    <a href="#top" class="iw-back-to-top"><span aria-hidden="true">&uarr;</span> Back to top</a>
+<main id="main">
 
-  </main>
-</div>
+  <section class="story" aria-labelledby="gallery-h">
+    <div class="wrap">
+      <p><a class="textlink" href="project-01.html"><span aria-hidden="true">&larr;</span> Back to Oscillating-Wing Power Generator: Mechanism</a></p>
+      <header class="opener">
+        <h1 id="gallery-h" class="story__h">Photos: Oscillating-Wing Generator</h1>
+        <p class="cap">01 / 05 &middot; AeroHydro Research and Technology Associates</p>
+      </header>
 
-<script src="../assets/js/site.js"></script>
+      <div class="rows">
+        <div class="row">
+          <figure class="fig" style="--r: 1.293">
+          <a class="fig__zoom" href="../assets/img/gallery-01-sketch.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-sketch-800.avif 800w, ../assets/img/gallery-01-sketch-1200.avif 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 52vw, 750px"><source type="image/webp" srcset="../assets/img/gallery-01-sketch-800.webp 800w, ../assets/img/gallery-01-sketch-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 52vw, 750px"><img src="../assets/img/gallery-01-sketch.jpg" alt="Hand-drawn sketch of a wing travel limiter, showing a rod and stopper above a table and a platelet resting on a wooden block" width="1200" height="928" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">Dr. Platzer&rsquo;s sketch of a wing travel limiter, the stop that limits how far the wing swings.</figcaption>
+        </figure>
+          <figure class="fig" style="--r: 0.996">
+          <a class="fig__zoom" href="../assets/img/gallery-01-cura.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-cura-550.avif 550w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 40vw, 578px"><source type="image/webp" srcset="../assets/img/gallery-01-cura-550.webp 550w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 40vw, 578px"><img src="../assets/img/gallery-01-cura.jpg" alt="Parts laid out flat for 3D printing in the UltiMaker Cura slicer: a large housing with a two-toothed ring inside it, and three smaller parts below" width="550" height="552" fetchpriority="high" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">Parts I modeled, laid out for 3D printing in the UltiMaker Cura slicer (software that turns a 3D model into printer instructions).</figcaption>
+        </figure>
+        </div>
+        <div class="row">
+          <figure class="fig" style="--r: 0.559">
+          <a class="fig__zoom" href="../assets/img/gallery-01-pendulum.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-pendulum-671.avif 671w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 25vw, 361px"><source type="image/webp" srcset="../assets/img/gallery-01-pendulum-671.webp 671w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 25vw, 361px"><img src="../assets/img/gallery-01-pendulum.jpg" alt="Pendulum-configuration oscillator rig set up outdoors on pavement, with a researcher steadying the frame" width="671" height="1200" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">The oscillator set up for a field test at Altamont Pass, California, one of the largest wind farms in the United States.</figcaption>
+        </figure>
+          <figure class="fig" style="--r: 0.750">
+          <a class="fig__zoom" href="../assets/img/gallery-01-wingframe.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-wingframe-800.avif 800w, ../assets/img/gallery-01-wingframe-900.avif 900w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 34vw, 484px"><source type="image/webp" srcset="../assets/img/gallery-01-wingframe-800.webp 800w, ../assets/img/gallery-01-wingframe-900.webp 900w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 34vw, 484px"><img src="../assets/img/gallery-01-wingframe.jpg" alt="Balsa rib-and-spar wing frame with two servos installed, lying across a workbench beside hand tools" width="900" height="1200" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">Wooden frame of a test wing, before it was covered.</figcaption>
+        </figure>
+          <figure class="fig" style="--r: 0.750">
+          <a class="fig__zoom" href="../assets/img/gallery-01-coupler.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-coupler-800.avif 800w, ../assets/img/gallery-01-coupler-900.avif 900w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 34vw, 484px"><source type="image/webp" srcset="../assets/img/gallery-01-coupler-800.webp 800w, ../assets/img/gallery-01-coupler-900.webp 900w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 34vw, 484px"><img src="../assets/img/gallery-01-coupler.jpg" alt="3D printed wing coupler resting on a digital kitchen scale" width="900" height="1200" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">A 3D-printed wing coupler, one of the printed parts I modeled in Fusion 360.</figcaption>
+        </figure>
+        </div>
+        <div class="row">
+          <figure class="fig" style="--r: 1.628">
+          <a class="fig__zoom" href="../assets/img/gallery-01-conceptcad.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-conceptcad-800.avif 800w, ../assets/img/gallery-01-conceptcad-1200.avif 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 52vw, 746px"><source type="image/webp" srcset="../assets/img/gallery-01-conceptcad-800.webp 800w, ../assets/img/gallery-01-conceptcad-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 52vw, 746px"><img src="../assets/img/gallery-01-conceptcad.jpg" alt="CAD concept showing the oscillator arm mounted on a block" width="1200" height="737" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">Early CAD concept of the wing&rsquo;s arm on a shaft carried by bearing blocks.</figcaption>
+        </figure>
+          <figure class="fig" style="--r: 1.271">
+          <a class="fig__zoom" href="../assets/img/gallery-01-tunnelcad.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-tunnelcad-800.avif 800w, ../assets/img/gallery-01-tunnelcad-890.avif 890w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 40vw, 582px"><source type="image/webp" srcset="../assets/img/gallery-01-tunnelcad-800.webp 800w, ../assets/img/gallery-01-tunnelcad-890.webp 890w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 40vw, 582px"><img src="../assets/img/gallery-01-tunnelcad.jpg" width="890" height="700" loading="lazy" decoding="async" alt="CAD model of a wooden wind tunnel with a windowed test chamber. A wing, joined by a rod to a smaller control wing, has swung out through the top"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">My CAD check of the outdoor rig in the wind tunnel: the wing swings out through the top of the test chamber. The tunnel model is my concept design; the one we built differs a little.</figcaption>
+        </figure>
+        </div>
+        <div class="row">
+          <figure class="fig" style="--r: 1.162">
+          <a class="fig__zoom" href="../assets/img/gallery-01-pitot.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-pitot-654.avif 654w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 39vw, 558px"><source type="image/webp" srcset="../assets/img/gallery-01-pitot-654.webp 654w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 39vw, 558px"><img src="../assets/img/gallery-01-pitot.jpg" width="654" height="563" loading="lazy" decoding="async" alt="A steel pitot tube held in one hand, joined by two clear hoses to a U-shaped manometer held in the other"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">The pitot tube and U-tube manometer we bought to measure wind speed in our tunnel.</figcaption>
+        </figure>
+          <figure class="fig" style="--r: 1.605">
+          <a class="fig__zoom" href="../assets/img/gallery-01-windtunnel.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-01-windtunnel-800.avif 800w, ../assets/img/gallery-01-windtunnel-1600.avif 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 53vw, 770px"><source type="image/webp" srcset="../assets/img/gallery-01-windtunnel-800.webp 800w, ../assets/img/gallery-01-windtunnel-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 53vw, 770px"><img src="../assets/img/gallery-01-windtunnel.jpg" alt="Instrumented wind tunnel test section with a test wing mounted between the contraction cone and diffuser, a laptop logging beside it" width="1700" height="1059" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">Photo from the University of Brighton wind tunnel, where Dr. Idil Fenercioglu&rsquo;s group tests a reproduction of the team&rsquo;s wing, built to dimensions we supplied. Photo: Marc Hinton, used with permission.</figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <p class="more"><a class="textlink" href="project-02.html">Next: 02 Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware <span aria-hidden="true">&rarr;</span></a></p>
+      <p class="more"><a class="textlink" href="#top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / COLOPHON ============ -->
+  <section class="colophon" id="contact" aria-labelledby="contact-h">
+    <div class="wrap colophon__grid">
+      <div class="colophon__main">
+        <h2 id="contact-h" class="colophon__h">I&rsquo;m looking for a Summer 2027 internship in mechanical design, manufacturing or test.</h2>
+        <p class="colophon__mail"><a href="mailto:ianwan082@gmail.com">ianwan082@gmail.com</a></p>
+        <p class="colophon__links">
+          <a href="https://www.linkedin.com/in/wan-ian">LinkedIn: in/wan-ian</a>
+          <a href="../assets/resume.pdf">Resume (PDF)</a>
+          <a href="../contact.html">Contact page</a>
+          <a href="../about.html">About me</a>
+        </p>
+      </div>
+      <aside class="contributor" aria-label="About the author">
+        <img src="../img/headshot-208.jpg" width="104" height="104" loading="lazy" decoding="async" alt="Ian Wan, head and shoulders, in a checked collared shirt against a plain light background">
+        <dl class="creds">
+          <div><dt>Status</dt><dd>US Citizen</dd></div>
+        </dl>
+      </aside>
+      <p class="colophon__foot"><span>Ian Wan · Mechanical Design &amp; Test Engineering</span><span class="colophon__note">Photographs and drawings from my projects; wind tunnel photograph by Marc Hinton.</span></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="../site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

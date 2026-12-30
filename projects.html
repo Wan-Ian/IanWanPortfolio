@@ -3,139 +3,199 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Projects — Ian Wan</title>
+<title>Projects | Ian Wan</title>
 <meta name="description" content="Five engineering projects by Ian Wan: an oscillating-wing power generator mechanism and its control firmware, a Formula SAE steering wheel project, a compliant mechanisms study, and a Conrad Challenge team project.">
 <link rel="canonical" href="https://wan-ian.github.io/IanWanPortfolio/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Projects | Ian Wan">
+<meta property="og:description" content="Five engineering projects by Ian Wan: an oscillating-wing power generator mechanism and its control firmware, a Formula SAE steering wheel project, a compliant mechanisms study, and a Conrad Challenge team project.">
+<meta property="og:url" content="https://wan-ian.github.io/IanWanPortfolio/projects.html">
+<meta property="og:image" content="https://wan-ian.github.io/IanWanPortfolio/assets/img/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ian Wan, Mechanical Design and Test Engineering, beside a black-and-white portrait of him in a welding jacket and safety glasses">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="assets/css/style.css">
-<noscript><style>#site-loader{display:none}</style></noscript>
+<meta name="theme-color" content="#333333">
+<link rel="preload" href="assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<a class="iw-skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<div id="site-loader" aria-hidden="true">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-    <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
-    <path d="M19.4 13.5c.06-.49.1-.99.1-1.5s-.04-1.01-.1-1.5l1.9-1.48a.76.76 0 0 0 .18-.96l-1.8-3.12a.76.76 0 0 0-.92-.33l-2.24.9a7.4 7.4 0 0 0-1.3-.75l-.34-2.38A.75.75 0 0 0 14.1 2h-3.6a.75.75 0 0 0-.74.65l-.34 2.38c-.47.2-.9.45-1.3.75l-2.24-.9a.76.76 0 0 0-.92.33L2.86 8.33a.76.76 0 0 0 .18.96L4.94 10.77c-.06.49-.1.99-.1 1.5s.04 1.01.1 1.5l-1.9 1.48a.76.76 0 0 0-.18.96l1.8 3.12c.19.33.59.47.92.33l2.24-.9c.4.3.83.55 1.3.75l.34 2.38c.06.36.37.65.74.65h3.6c.37 0 .68-.29.74-.65l.34-2.38c.47-.2.9-.45 1.3-.75l2.24.9c.33.14.73 0 .92-.33l1.8-3.12a.76.76 0 0 0-.18-.96L19.4 13.5Z"></path>
-  </svg>
-</div>
-
-<div id="top">
-  <header>
-    <nav class="iw-nav" aria-label="Main">
-      <a class="iw-logo" href="index.html">IAN WAN</a>
-      <div class="iw-nav-links">
-        <div class="iw-nav-item">
-          <button class="iw-nav-link" data-projects-trigger aria-expanded="false" aria-controls="projects-menu" aria-current="page">Projects</button>
-          <div class="iw-dropdown" id="projects-menu" data-projects-dropdown>
-            <a class="iw-dropdown-all" href="projects.html">All projects</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="projects/project-01.html">Oscillating-Wing Power Generator: Mechanism</a>
-            <a class="iw-dropdown-gallery" href="projects/gallery-01.html">Photos: Oscillating-Wing Generator</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="projects/project-02.html">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="projects/project-03.html">Formula SAE Steering Wheel</a>
-            <a class="iw-dropdown-gallery" href="projects/gallery-03.html">Photos: Formula SAE Steering Wheel</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="projects/project-04.html">Applications of Compliant Mechanisms Study</a>
-            <a class="iw-dropdown-gallery" href="projects/gallery-04.html">Photos: Compliant Mechanisms Study</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="projects/project-05.html">Team Pulsaris: Conrad Challenge</a>
+<header class="masthead" id="top">
+  <div class="wrap masthead__in">
+    <div class="folioline">
+      <p class="folioline__tag"><a class="folioline__home" href="index.html">Ian Wan</a> <span class="folioline__more"><span aria-hidden="true">&middot;</span> Portfolio <span aria-hidden="true">&middot;</span> Open to Summer 2027 internships</span></p>
+      <nav class="mastnav" aria-label="Main">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="projects-panel">Projects<svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown" id="projects-panel" data-projects-dropdown>
+            <a class="dropdown__all" href="projects.html" aria-current="page">All projects</a>
+            <a class="dropdown__proj" href="projects/project-01.html"><span class="num">01</span>Oscillating-Wing Power Generator: Mechanism</a>
+            <a class="dropdown__gal" href="projects/gallery-01.html">Photos: Oscillating-Wing Generator</a>
+            <a class="dropdown__proj" href="projects/project-02.html"><span class="num">02</span>Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
+            <a class="dropdown__proj" href="projects/project-03.html"><span class="num">03</span>Formula SAE Steering Wheel</a>
+            <a class="dropdown__gal" href="projects/gallery-03.html">Photos: Formula SAE Steering Wheel</a>
+            <a class="dropdown__proj" href="projects/project-04.html"><span class="num">04</span>Applications of Compliant Mechanisms Study</a>
+            <a class="dropdown__gal" href="projects/gallery-04.html">Photos: Compliant Mechanisms Study</a>
+            <a class="dropdown__proj" href="projects/project-05.html"><span class="num">05</span>Redesigning a Landing-Gear Down-Lock as One Part</a>
           </div>
         </div>
-        <a class="iw-nav-link" href="about.html">About</a>
-        <a class="iw-nav-link" href="contact.html">Contact</a>
-        <a class="iw-nav-link" href="assets/resume.pdf" download>Resume</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main" class="iw-page" style="padding-top: 40px; padding-bottom: 32px;">
-
-    <div style="margin-bottom: 56px;">
-      <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);">Selected Work</p>
-      <h1 class="serif iw-h1" style="--h1max: 44px; margin: 14px 0 24px 0; font-weight: 600; color: var(--ink); max-width: 900px;">Five <em>projects</em>, one habit: build it, then test it.</h1>
-      <a href="assets/resume.pdf" download class="iw-btn iw-btn-outline">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg>
-        Download Resume
-      </a>
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="coursework-panel"><span>Coursework<span class="folioline__more"> Projects</span></span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="coursework-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="projects/coursework-01.html">Reverse-Engineering a Children&rsquo;s Telescope</a>
+            <a class="dropdown__proj" href="projects/coursework-02.html">Diesel or Electric Trucks for a Lithium Mine</a>
+          </div>
+        </div>
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="organizations-panel"><span>Org<span class="mastnav__rest">anization</span>s</span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="organizations-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="projects/organization-01.html">Formula SAE Team Member, 2025-26</a>
+          </div>
+        </div>
+        <a class="mastnav__link" href="about.html">About</a>
+        <a class="mastnav__link" href="contact.html">Contact</a>
+        <a class="mastnav__link" href="assets/resume.pdf">Resume <span class="pdf">PDF</span></a>
+      </nav>
     </div>
+  </div>
+</header>
 
-    <article id="project-01" style="padding: 40px 0; border-top: 1px solid var(--border); display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
-      <p class="serif" style="flex: 0 0 72px; font-size: 28px; color: var(--accent); margin: 0;" aria-hidden="true">01</p>
-      <div style="flex: 1 1 480px;">
-        <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);">AeroHydro Research and Technology Associates</p>
-        <h2 class="serif" style="font-weight: 600; font-size: 28px; margin: 8px 0 0 0;"><a class="iw-project-title" href="projects/project-01.html" style="color: var(--ink);">Oscillating-Wing Power Generator: Mechanism</a></h2>
-        <p style="margin: 12px 0 18px 0; font-size: 16px; line-height: 1.7; max-width: 700px;">Developing a wind power generator that harvests energy by oscillating wings rather than spinning rotor blades, a bird-friendly, lower noise alternative to wind turbines. I own the mount, the printed hardware, and the travel limiter.</p>
-        <ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px 0; padding: 0; list-style: none;">
-          <li class="iw-tag">Mechanism Design</li><li class="iw-tag">Creo Parametric</li><li class="iw-tag">Fusion 360</li><li class="iw-tag">3D Printing</li><li class="iw-tag">Design for Fabrication</li><li class="iw-tag">Field Testing</li><li class="iw-tag">Trade Studies</li>
-        </ul>
-        <a href="projects/project-01.html" style="font-size: 14px; font-weight: 600; color: var(--accent);">View Project <span aria-hidden="true">&rarr;</span></a>
+<main id="main">
+
+  <!-- ============ SELECTED WORK ============ -->
+  <section class="story" aria-labelledby="projects-h">
+    <div class="wrap">
+      <header class="opener">
+        <h1 id="projects-h" class="story__h">Five projects, one habit: design it, then test it.</h1>
+      </header>
+      <p class="more"><a class="btn" href="assets/resume.pdf" download>Download Resume<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M4 19h16"></path></svg></a></p>
+    </div>
+  </section>
+
+  <!-- ============ THE PROJECTS ============ -->
+  <section aria-label="Projects">
+    <div class="wrap">
+    <ol class="worklist">
+      <li class="work" id="project-01">
+        <span class="num" aria-hidden="true">01</span>
+        <div class="work__text">
+          <h2 id="project-01-h" class="cl__line"><a href="projects/project-01.html">Oscillating-Wing Power Generator: Mechanism</a></h2>
+          <p class="cl__proj">AeroHydro Research and Technology Associates &middot; Jun 2024 to present</p>
+          <p class="body">Developing a wind power generator that harvests energy by oscillating wings rather than spinning rotor blades, a bird-friendly, lower noise alternative to wind turbines. I designed the mount, the printed hardware, and the travel limiter. My co-researcher at the University of Washington now leads the project, and I am still part of it.</p>
+          <ol class="tags" aria-label="Skills"><li>Mechanism Design</li><li>Creo Parametric</li><li>Fusion 360</li><li>3D Printing</li><li>Design for Fabrication</li><li>Field Testing</li><li>Trade Studies</li></ol>
+          <p class="more"><a class="textlink" href="projects/project-01.html">View Project<span class="sr">: Oscillating-Wing Power Generator: Mechanism</span> <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="fig work__fig"><picture><source type="image/avif" srcset="img/mount-800.avif 800w, img/mount-1200.avif 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><source type="image/webp" srcset="img/mount-800.webp 800w, img/mount-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><img src="img/mount-1200.jpg" srcset="img/mount-800.jpg 800w, img/mount-1200.jpg 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px" width="1200" height="900" loading="lazy" decoding="async" alt="Side view of a prototype of the oscillating-wing mechanism in a parking garage, with a wing on a horizontal shaft facing a large fan housing"></picture></figure>
+      </li>
+      <li class="work" id="project-02">
+        <span class="num" aria-hidden="true">02</span>
+        <div class="work__text">
+          <h2 id="project-02-h" class="cl__line"><a href="projects/project-02.html">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a></h2>
+          <p class="cl__proj">AeroHydro Research and Technology Associates &middot; Jun 2024 to present</p>
+          <p class="body">The embedded feedback controller that starts and sustains the oscillation without operator input, built on hardware one person can debug at a remote site with no wall power. In one field campaign it cut the estimated lowest wind speed the machine has kept moving in by about 25%, from roughly 3.6 to 2.7 m/s.</p>
+          <ol class="tags" aria-label="Skills"><li>Control Architecture Selection</li><li>Embedded C++</li><li>Arduino</li><li>Quadrature Encoding</li><li>Real-Time Loop Design</li><li>Telemetry</li><li>Field Debugging</li></ol>
+          <p class="more"><a class="textlink" href="projects/project-02.html">View Project<span class="sr">: Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</span> <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="fig work__fig"><picture><source type="image/avif" srcset="img/bench-480.avif 480w, img/bench-732.avif 732w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><source type="image/webp" srcset="img/bench-480.webp 480w, img/bench-732.webp 732w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><img src="img/bench-732.jpg" srcset="img/bench-480.jpg 480w, img/bench-732.jpg 732w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px" width="732" height="976" loading="lazy" decoding="async" alt="Bench test setup with two servos, a breadboard, an Arduino and a battery pack wired together on a patterned cloth"></picture></figure>
+      </li>
+      <li class="work" id="project-03">
+        <span class="num" aria-hidden="true">03</span>
+        <div class="work__text">
+          <h2 id="project-03-h" class="cl__line"><a href="projects/project-03.html">Formula SAE Steering Wheel</a></h2>
+          <p class="cl__proj">Illini Electric Motorsports, Formula SAE Electric <span class="gloss">(a university competition where student teams build an electric race car)</span> &middot; Aug 2025 to present</p>
+          <p class="body">Steering wheel project lead for the 2026-27 car, directing two new members. The season before, as a <a href="projects/organization-01.html">regular team member</a>, I drew machinist-ready part drawings for the competition&rsquo;s cost event and designed a steering test jig. The picture is a computer render: the 2026-27 wheel is not built yet, and a new member modeled the grips.</p>
+          <ol class="tags" aria-label="Skills"><li>GD&amp;T (ASME Y14.5)</li><li>Creo Parametric</li><li>Bridgeport Manual Mill</li><li>Design for Manufacturing</li><li>Test Jig Design</li><li>Design for Waterjet Cutting</li></ol>
+          <p class="more"><a class="textlink" href="projects/project-03.html">View Project<span class="sr">: Formula SAE Steering Wheel</span> <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="fig work__fig"><picture><source type="image/avif" srcset="assets/img/project-03-cover-800.avif 800w, assets/img/project-03-cover-1346.avif 1346w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><source type="image/webp" srcset="assets/img/project-03-cover-800.webp 800w, assets/img/project-03-cover-1346.webp 1346w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><img src="assets/img/project-03-cover.jpg" width="1346" height="1010" loading="lazy" decoding="async" alt="Computer render of the 2026-27 steering wheel from the front left: a carbon fiber baseplate between two black grips, a clear window at the top, four round white buttons beside each grip, and three brass-colored bolt heads in the middle"></picture></figure>
+      </li>
+      <li class="work" id="project-04">
+        <span class="num" aria-hidden="true">04</span>
+        <div class="work__text">
+          <h2 id="project-04-h" class="cl__line"><a href="projects/project-04.html">Applications of Compliant Mechanisms Study</a></h2>
+          <p class="cl__proj">Alameda County (ACSEF) and California State (CSEF) Science Fairs &middot; Feb to Mar 2024</p>
+          <p class="body">A controlled rigid-against-compliant study that found where compliant mechanisms work, and where they fail. In a matched 20 N simulation, the two-hole compliant puncher, simulated in a different material, had more than five times the rigid one&rsquo;s minimum factor of safety.</p>
+          <ol class="tags" aria-label="Skills"><li>Compliant Mechanisms</li><li>Fusion 360</li><li>Finite Element Analysis <span class="gloss">(a computer simulation of how a part bends and stresses under load)</span></li><li>Statistical Analysis</li><li>Hypothesis Testing</li><li>3D Printing</li></ol>
+          <p class="more"><a class="textlink" href="projects/project-04.html">View Project<span class="sr">: Applications of Compliant Mechanisms Study</span> <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="fig work__fig"><picture><source type="image/avif" srcset="img/board-640.avif 640w, img/board-1100.avif 1100w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><source type="image/webp" srcset="img/board-640.webp 640w, img/board-1100.webp 1100w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><img src="img/board-1100.jpg" srcset="img/board-640.jpg 640w, img/board-1100.jpg 1100w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px" width="1100" height="825" loading="lazy" decoding="async" alt="Science fair tri-fold display board showing simulation results, methods and discussion panels for the compliant mechanisms study"></picture></figure>
+      </li>
+      <li class="work" id="project-05">
+        <span class="num" aria-hidden="true">05</span>
+        <div class="work__text">
+          <h2 id="project-05-h" class="cl__line"><a href="projects/project-05.html">Redesigning a Landing-Gear Down-Lock as One Part</a></h2>
+          <p class="cl__proj">Conrad Challenge, Innovation and Entrepreneurship Competition &middot; Sept 2022 to Mar 2024</p>
+          <p class="body">As Research and Development lead of a student aerospace team, I led the redesign of an Apollo Lunar Module landing-gear down-lock, an eight-component latch, as one 3D-printable compliant part (one that moves by bending instead of using joints).</p>
+          <ol class="tags" aria-label="Skills"><li>Compliant Mechanisms</li><li>Fusion 360</li><li>Finite Element Analysis <span class="gloss">(a computer simulation of how a part bends and stresses under load)</span></li><li>Design for Additive Manufacturing</li><li>Rapid Prototyping</li><li>Cross-Functional Collaboration</li></ol>
+          <p class="more"><a class="textlink" href="projects/project-05.html">View Project<span class="sr">: Redesigning a Landing-Gear Down-Lock as One Part</span> <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="fig fig--white work__fig"><picture><source type="image/avif" srcset="assets/img/gallery-04-apollo-schematic-800.avif 800w, assets/img/gallery-04-apollo-schematic-1600.avif 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><source type="image/webp" srcset="assets/img/gallery-04-apollo-schematic-800.webp 800w, assets/img/gallery-04-apollo-schematic-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><img src="assets/img/gallery-04-apollo-schematic.jpg" width="1700" height="1067" loading="lazy" decoding="async" alt="Schematic of the landing-gear down-lock from NASA references, annotated by hand in purple, blue and yellow, showing the stowed and the down-and-locked positions"></picture></figure>
+      </li>
+    </ol>
+    </div>
+  </section>
+
+  <!-- ============ COURSEWORK PROJECTS ============ -->
+  <section class="coursework" id="coursework" aria-labelledby="coursework-h">
+    <div class="wrap">
+    <h2 id="coursework-h" class="story__h">Coursework Projects</h2>
+    <ol class="worklist">
+      <li class="work" id="coursework-01">
+        <div class="work__text">
+          <h3 class="cl__line"><a href="projects/coursework-01.html">Reverse-Engineering a Children&rsquo;s Telescope</a></h3>
+          <p class="cl__proj">Engineering Graphics &amp; Design (SE 101) &middot; Feb to May 2026</p>
+          <p class="body">A team of four took a telescope apart and rebuilt it as a digital model. I modeled 8 of the 32 custom parts, including the joint that carries the telescope, and handled the 3D print of that joint to check it against the original.</p>
+          <ol class="tags" aria-label="Skills"><li>Fusion 360</li><li>Reverse Engineering</li><li>2D Drawings</li><li>Tolerancing</li><li>3D Printing</li></ol>
+          <p class="more"><a class="textlink" href="projects/coursework-01.html">View Project<span class="sr">: Reverse-Engineering a Children&rsquo;s Telescope</span> <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="fig work__fig"><picture><source type="image/avif" srcset="assets/img/coursework-01-telescope-800.avif 800w, assets/img/coursework-01-telescope-1600.avif 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><source type="image/webp" srcset="assets/img/coursework-01-telescope-800.webp 800w, assets/img/coursework-01-telescope-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1023px) 40vw, 360px"><img src="assets/img/coursework-01-telescope.jpg" width="1600" height="1200" loading="lazy" decoding="async" alt="Computer render of a small blue and black tabletop telescope on a three-legged stand"></picture></figure>
+      </li>
+      <li class="work" id="coursework-02">
+        <div class="work__text">
+          <h3 class="cl__line"><a href="projects/coursework-02.html">Diesel or Electric Trucks for a Lithium Mine</a></h3>
+          <p class="cl__proj">Business Side of Engineering (SE 261) &middot; Feb to May 2026</p>
+          <p class="body">With two teammates, I compared diesel and battery-electric trucks for a planned mine in Quebec. In our model, the electric 100-ton haul truck would cost about 17% less a year and the electric wheel dozer about 24% less, while the electric articulated truck would cost about 41% more.</p>
+          <ol class="tags" aria-label="Skills"><li>Engineering Economics</li><li>Cash Flow Analysis</li><li>Cost Estimation</li><li>Excel</li></ol>
+          <p class="more"><a class="textlink" href="projects/coursework-02.html">View Project<span class="sr">: Diesel or Electric Trucks for a Lithium Mine</span> <span aria-hidden="true">&rarr;</span></a></p>
+        </div>
+        <figure class="fig fig--white work__fig"><img src="assets/img/coursework-02-cost.svg" width="800" height="600" loading="lazy" decoding="async" alt="Bar chart of modeled cost per vehicle per year: electric is cheaper for the wheel dozer and the 100-ton haul truck, diesel is cheaper for the 40-ton articulated truck"></figure>
+      </li>
+    </ol>
+      <p class="more"><a class="textlink" href="#top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / COLOPHON ============ -->
+  <section class="colophon" id="contact" aria-labelledby="contact-h">
+    <div class="wrap colophon__grid">
+      <div class="colophon__main">
+        <h2 id="contact-h" class="colophon__h">I&rsquo;m looking for a Summer 2027 internship in mechanical design, manufacturing or test.</h2>
+        <p class="colophon__mail"><a href="mailto:ianwan082@gmail.com">ianwan082@gmail.com</a></p>
+        <p class="colophon__links">
+          <a href="https://www.linkedin.com/in/wan-ian">LinkedIn: in/wan-ian</a>
+          <a href="assets/resume.pdf">Resume (PDF)</a>
+          <a href="contact.html">Contact page</a>
+          <a href="about.html">About me</a>
+        </p>
       </div>
-    </article>
+      <aside class="contributor" aria-label="About the author">
+        <img src="img/headshot-208.jpg" width="104" height="104" loading="lazy" decoding="async" alt="Ian Wan, head and shoulders, in a checked collared shirt against a plain light background">
+        <dl class="creds">
+          <div><dt>Status</dt><dd>US Citizen</dd></div>
+        </dl>
+      </aside>
+      <p class="colophon__foot"><span>Ian Wan · Mechanical Design &amp; Test Engineering</span><span class="colophon__note">Photographs and drawings from my projects.</span></p>
+    </div>
+  </section>
 
-    <article id="project-02" style="padding: 40px 0; border-top: 1px solid var(--border); display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
-      <p class="serif" style="flex: 0 0 72px; font-size: 28px; color: var(--accent); margin: 0;" aria-hidden="true">02</p>
-      <div style="flex: 1 1 480px;">
-        <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);">AeroHydro Research and Technology Associates</p>
-        <h2 class="serif" style="font-weight: 600; font-size: 28px; margin: 8px 0 0 0;"><a class="iw-project-title" href="projects/project-02.html" style="color: var(--ink);">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a></h2>
-        <p style="margin: 12px 0 18px 0; font-size: 16px; line-height: 1.7; max-width: 700px;">The embedded feedback controller that starts and sustains the oscillation without operator input, built on hardware one person can debug at a remote site with no wall power. It cut the wind speed the machine needs to keep moving by about 25%.</p>
-        <ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px 0; padding: 0; list-style: none;">
-          <li class="iw-tag">Control Architecture Selection</li><li class="iw-tag">Embedded C++</li><li class="iw-tag">Arduino</li><li class="iw-tag">Quadrature Encoding</li><li class="iw-tag">Real-Time Loop Design</li><li class="iw-tag">Telemetry</li><li class="iw-tag">Field Debugging</li>
-        </ul>
-        <a href="projects/project-02.html" style="font-size: 14px; font-weight: 600; color: var(--accent);">View Project <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </article>
+</main>
 
-    <article id="project-03" style="padding: 40px 0; border-top: 1px solid var(--border); display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
-      <p class="serif" style="flex: 0 0 72px; font-size: 28px; color: var(--accent); margin: 0;" aria-hidden="true">03</p>
-      <div style="flex: 1 1 480px;">
-        <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);">Illini Electric Motorsports, Formula SAE (a university competition where student teams build a race car) Electric</p>
-        <h2 class="serif" style="font-weight: 600; font-size: 28px; margin: 8px 0 0 0;"><a class="iw-project-title" href="projects/project-03.html" style="color: var(--ink);">Formula SAE Steering Wheel</a></h2>
-        <p style="margin: 12px 0 18px 0; font-size: 16px; line-height: 1.7; max-width: 700px;">Steering wheel project lead for the 2026-27 car, directing two new members. The season before, as a team member, I drew machinist-ready part drawings for the competition's cost review and designed a steering test jig.</p>
-        <ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px 0; padding: 0; list-style: none;">
-          <li class="iw-tag">GD&amp;T (ASME Y14.5)</li><li class="iw-tag">Creo Parametric</li><li class="iw-tag">Bridgeport Manual Mill</li><li class="iw-tag">Design for Manufacturing</li><li class="iw-tag">Test Jig Design</li><li class="iw-tag">Design for Waterjet Cutting</li>
-        </ul>
-        <a href="projects/project-03.html" style="font-size: 14px; font-weight: 600; color: var(--accent);">View Project <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </article>
-
-    <article id="project-04" style="padding: 40px 0; border-top: 1px solid var(--border); display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
-      <p class="serif" style="flex: 0 0 72px; font-size: 28px; color: var(--accent); margin: 0;" aria-hidden="true">04</p>
-      <div style="flex: 1 1 480px;">
-        <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);">Alameda County (ACSEF) and California State (CSEF) Science Fairs</p>
-        <h2 class="serif" style="font-weight: 600; font-size: 28px; margin: 8px 0 0 0;"><a class="iw-project-title" href="projects/project-04.html" style="color: var(--ink);">Applications of Compliant Mechanisms Study</a></h2>
-        <p style="margin: 12px 0 18px 0; font-size: 16px; line-height: 1.7; max-width: 700px;">A controlled rigid-against-compliant study that found where compliant mechanisms work, and where they fail. On a matched comparison, the compliant hole puncher had 5.3 times the rigid one's minimum factor of safety.</p>
-        <ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px 0; padding: 0; list-style: none;">
-          <li class="iw-tag">Compliant Mechanisms</li><li class="iw-tag">Fusion 360</li><li class="iw-tag">Finite Element Analysis (a computer simulation of how a part bends and stresses under load)</li><li class="iw-tag">Statistical Analysis</li><li class="iw-tag">Hypothesis Testing</li><li class="iw-tag">3D Printing</li>
-        </ul>
-        <a href="projects/project-04.html" style="font-size: 14px; font-weight: 600; color: var(--accent);">View Project <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </article>
-
-    <article id="project-05" style="padding: 40px 0; border-top: 1px solid var(--border); display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap;">
-      <p class="serif" style="flex: 0 0 72px; font-size: 28px; color: var(--accent); margin: 0;" aria-hidden="true">05</p>
-      <div style="flex: 1 1 480px;">
-        <p style="margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted);">Conrad Challenge, Innovation and Entrepreneurship Competition</p>
-        <h2 class="serif" style="font-weight: 600; font-size: 28px; margin: 8px 0 0 0;"><a class="iw-project-title" href="projects/project-05.html" style="color: var(--ink);">Team Pulsaris: Conrad Challenge</a></h2>
-        <p style="margin: 12px 0 18px 0; font-size: 16px; line-height: 1.7; max-width: 700px;">As Research and Development lead of a student aerospace team, I redesigned an Apollo Lunar Module landing-gear down-lock, an eight-component latch, as one 3D-printable compliant part.</p>
-        <ul style="display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px 0; padding: 0; list-style: none;">
-          <li class="iw-tag">Compliant Mechanisms</li><li class="iw-tag">Fusion 360</li><li class="iw-tag">Finite Element Analysis (a computer simulation of how a part bends and stresses under load)</li><li class="iw-tag">Design for Additive Manufacturing</li><li class="iw-tag">Rapid Prototyping</li><li class="iw-tag">Cross-Functional Collaboration</li>
-        </ul>
-        <a href="projects/project-05.html" style="font-size: 14px; font-weight: 600; color: var(--accent);">View Project <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </article>
-
-    <a href="#top" class="iw-back-to-top"><span aria-hidden="true">&uarr;</span> Back to top</a>
-
-  </main>
-</div>
-
-<script src="assets/js/site.js"></script>
+<script src="site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

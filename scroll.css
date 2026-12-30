@@ -1,0 +1,306 @@
+/* The front page's and the steering wheel page's own scroll choreography. scrollcraft.css and scrollcraft.js are the engine and stay unedited.
+   Every act publishes --sc-p, 0 to 1. Without script, or with reduced motion, each section reads as an ordinary page. */
+:root {
+  --sc-canvas: var(--paper); --sc-surface: var(--plate); --sc-ink: var(--ink); --sc-ink-soft: var(--graphite);
+  --sc-accent: var(--cobalt); --sc-accent-ink: var(--paper);
+  --sc-font-display: var(--serif); --sc-font-text: var(--serif); --sc-r-sm: 0;
+}
+html:not(.js) :is([data-sc-in], [data-sc-stagger] > *, [data-sc-cue]) { opacity: 1; transform: none; }
+
+/* The scrolling line under the menu: the same text twice, moved by one copy, so the loop has no seam */
+.ticker { position: relative; z-index: 3; /* above the name, whose tall letter box covers Pause */ display: flex; align-items: center; gap: var(--s-4); min-height: 44px; font: 600 var(--t-meta)/var(--lh-ui) var(--sans); color: var(--night-2); }
+.ticker__view { flex: 1; min-width: 0; overflow: hidden; }
+.ticker__run { display: flex; width: max-content; min-width: 200%; animation: ticker 24s linear infinite; }
+.ticker:has(:checked) .ticker__run { animation-play-state: paused; }
+.ticker__set { flex: 1 0 auto; display: flex; justify-content: space-around; text-transform: uppercase; letter-spacing: var(--tr-caps); }
+.ticker__set span { padding: 0 var(--s-5); border-right: 1px solid var(--night-3); }
+.ticker__pause { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; cursor: pointer; }
+.ticker__pause input { width: 18px; height: 18px; margin: 0; accent-color: var(--cobalt); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce), print {
+  .ticker__run { width: auto; min-width: 0; animation: none; } /* the line stands still and wraps, so all of it can be read */
+  .ticker__set { flex: 1; flex-wrap: wrap; justify-content: flex-start; gap: var(--s-1) var(--s-6); padding: var(--s-3) 0; }
+  .ticker__set span { padding: 0; border: 0; }
+  .ticker__set[aria-hidden], .ticker__pause { display: none; }
+}
+
+/* Cover: he comes forward from the foot of the plate */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .cover { --go: max(0, var(--sc-p, .47) - .47); }
+  .cover__plate { transform: scale(calc(1 + var(--go) * .34)); transform-origin: 70% 100%; }
+  /* Timeline: the ink reaches today as the band crosses the screen */
+  .band .tl__track::before { transform: scaleX(clamp(0, (var(--sc-p, 1) - .12) * 2.4, 1)); transform-origin: 0 50%; }
+}
+
+/* 02: gains to tune, 4 to 1 to 0, beside the revision table it comes from */
+.gains { margin-top: var(--s-5); }
+.gains__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; width: 100%; }
+.gains__num { grid-column: 1 / 7; }
+.gains__stack { display: grid; font: 400 clamp(9rem, 27vw, 25rem)/.8 var(--serif); font-variation-settings: "opsz" 72; font-variant-numeric: lining-nums; letter-spacing: var(--tr-flag); color: var(--cobalt); }
+.gains__stack span { grid-area: 1 / 1; }
+.gains__stack span:not(:last-child) { opacity: 0; }
+.gains__lab { margin-top: var(--s-5); font: 600 var(--t-h4)/var(--lh-head) var(--sans); letter-spacing: var(--tr-head); }
+.gains__side { grid-column: 8 / 13; }
+.gains__side .ledger { width: 100%; }
+@media screen and (max-width: 640px) and (min-height: 640px), screen and (min-width: 641px) and (max-width: 1023px) and (min-height: 720px), screen and (min-width: 1024px) and (min-height: 560px) {
+  .sc-act--pinned > .gains__stage { display: grid; align-items: center; }
+  .gains.sc-act--pinned { margin-bottom: min(0px, var(--half, 253px) - 50svh); } /* the next box moves up into the empty foot of the window. --half: half the content's height, plus the gap to keep */
+  .gains.sc-act--pinned + .wrap { position: relative; z-index: 2; } /* above that empty foot, so its text can be selected */
+  .sc-act--pinned .gains__stack {
+    --b: clamp(0, (var(--sc-p) - .28) * 14, 1);
+    --c: clamp(0, (var(--sc-p) - .62) * 14, 1);
+  }
+  .sc-act--pinned .gains__stack span { transform: translate3d(0, calc((1 - var(--on)) * .12em), 0); opacity: var(--on); }
+  .sc-act--pinned .gains__stack span:nth-child(1) { --on: calc(1 - var(--b)); }
+  .sc-act--pinned .gains__stack span:nth-child(2) { --on: calc(var(--b) - var(--c)); }
+  .sc-act--pinned .gains__stack span:nth-child(3) { --on: var(--c); }
+}
+@media (max-width: 1023px) { .gains { --half: 374px; } } /* stacked, so taller */
+@media (max-width: 640px) { .gains { --half: 345px; } }
+
+/* 03: the drawing, whole, then one stop per idea in the GD&T notes, in the notes' order, then whole again. */
+.loupe { margin-top: var(--s-5); }
+.loupe__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; width: 100%; }
+.loupe__view { grid-column: 1 / 10; margin: 0; background: var(--sheet); border: 1px solid var(--rule); overflow: hidden; }
+.loupe__cam { transform-origin: 0 0; }
+.loupe__cam img { width: 100%; height: auto; }
+.loupe__copy { grid-column: 10 / 13; border-top: 3px solid var(--ink); padding-top: var(--s-3); }
+.loupe__copy p { font-size: var(--t-small); line-height: var(--lh-text); color: var(--graphite); }
+.loupe__copy p + p { margin-top: var(--s-3); }
+.loupe__copy b { display: block; font: 700 var(--t-meta)/var(--lh-text) var(--sans); color: var(--ink); }
+@media screen and (max-width: 640px) and (min-height: 640px), screen and (min-width: 641px) and (max-width: 1023px) and (min-height: 720px), screen and (min-width: 1024px) and (min-height: 560px) {
+  .sc-act--pinned > .loupe__stage { display: grid; align-items: center; }
+  .sc-act--pinned .loupe__view { width: min(100%, (100svh - 128px) * 1700 / 1314); aspect-ratio: 1700 / 1314; } /* the whole drawing fits under the menu */
+  .sc-act--pinned .loupe__cam {
+    --s1: clamp(0, (var(--sc-p) - 0.093) * 28, 1); /* to: material */
+    --s2: clamp(0, (var(--sc-p) - 0.204) * 28, 1); /* to: datum A */
+    --s3: clamp(0, (var(--sc-p) - 0.315) * 28, 1); /* to: parallel faces */
+    --s4: clamp(0, (var(--sc-p) - 0.426) * 28, 1); /* to: holes */
+    --s5: clamp(0, (var(--sc-p) - 0.538) * 28, 1); /* to: datum B */
+    --s6: clamp(0, (var(--sc-p) - 0.649) * 28, 1); /* to: outlines */
+    --s7: clamp(0, (var(--sc-p) - 0.760) * 28, 1); /* to: notes */
+    --s8: clamp(0, (var(--sc-p) - 0.871) * 28, 1); /* to: whole */
+    transform: translate(calc(var(--s2) * -140% + var(--s3) * 30.8% + var(--s4) * 109.2% + var(--s5) * -2.9% + var(--s6) * -70% + var(--s7) * 72.9%), calc(var(--s1) * -140% + var(--s2) * 72.2% + var(--s3) * -32.9% + var(--s4) * 33.5% + var(--s5) * 37.3% + var(--s6) * -20.6% + var(--s7) * 50.5%))
+               scale(calc(1 + var(--s1) * 1.4 + var(--s3) * -0.2 + var(--s5) * -0.7 + var(--s6) * 0.7 + var(--s7) * -0.45 + var(--s8) * -0.75));
+  }
+  .sc-act--pinned .loupe__copy { display: grid; opacity: calc(1 - clamp(0, (var(--sc-p) - 0.871) * 28, 1)); } /* the last stop, the whole drawing, has no caption */
+  .sc-act--pinned .loupe__copy p { grid-area: 1 / 1; margin: 0; }
+}
+
+/* 04, the peak: the scroll squeezes the puncher, the page itself is punched, and the hole opens on the result */
+.punch { margin-top: var(--s-6); }
+.punch__sheet { background: var(--paper); padding: var(--s-6) 0; }
+.punch__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; width: 100%; }
+.punch__copy { grid-column: 1 / 6; }
+.punch__line { font-size: var(--t-h3); line-height: var(--lh-head); letter-spacing: var(--tr-display); font-variation-settings: "opsz" 72; text-wrap: balance; }
+.punch__line + .punch__line { margin-top: var(--s-5); }
+.punch__film { grid-column: 7 / 13; margin: 0; }
+.punch__frame { position: relative; aspect-ratio: 1; overflow: hidden; }
+.sc-has-clip .punch__frame .sc-stage__poster { opacity: 1; } /* the still stays behind the clip, so a clip that fails to play leaves a picture, not a gap */
+.punch__frame img { width: 100%; height: 100%; object-fit: cover; }
+.punch__under { background: var(--night); color: var(--night-text); padding: var(--s-8) 0; }
+.punch__big { font: 400 clamp(4.5rem, 17vw, 16rem)/.86 var(--serif); font-variation-settings: "opsz" 72; font-variant-numeric: lining-nums; letter-spacing: var(--tr-flag); white-space: nowrap; }
+.punch__say { margin-top: var(--s-5); max-width: 30em; font-size: var(--t-lede); line-height: var(--lh-text); color: var(--night-2); }
+.punch__say b { color: var(--night-text); }
+.punch__chad, .punch__lip { display: none; }
+@media screen and (max-width: 640px) and (min-height: 640px), screen and (min-width: 641px) and (max-width: 1023px) and (min-height: 720px), screen and (min-width: 1024px) and (min-height: 560px) {
+  .sc-act--pinned > .punch__stage {
+    --hx: 27vw; --hy: 78svh;
+    --pop: clamp(0, (var(--sc-p) - .19) * 90, 1);
+    --fall: clamp(0, (var(--sc-p) - .2) * 7, 1);
+    --open: clamp(0, (var(--sc-p) - .6) * 4.6, 1);
+    --r: calc(var(--pop) * 3.835mm + var(--open) * var(--open) * var(--open) * 130vmax); /* 7.67 mm across, the measured average */
+  }
+  .sc-act--pinned .punch__under, .sc-act--pinned .punch__sheet { position: absolute; inset: 0; display: grid; align-items: center; padding: 0; }
+  .sc-act--pinned .punch__sheet {
+    z-index: 1;
+    -webkit-mask-image: radial-gradient(circle at var(--hx) var(--hy), transparent var(--r), #000 calc(var(--r) + .6px));
+            mask-image: radial-gradient(circle at var(--hx) var(--hy), transparent var(--r), #000 calc(var(--r) + .6px));
+  }
+  .sc-act--pinned .punch__copy { display: grid; }
+  .sc-act--pinned .punch__line { grid-area: 1 / 1; margin: 0; }
+  .sc-act--pinned .punch__film { max-width: min(76svh, 100svh - 200px); justify-self: end; width: 100%; }
+  /* the punched-out dot, and the shaded lip that makes the hole read as cut paper */
+  .sc-act--pinned .punch__chad, .sc-act--pinned .punch__lip { display: block; position: absolute; z-index: 2; left: calc(var(--hx) - 3.835mm); top: calc(var(--hy) - 3.835mm); width: 7.67mm; height: 7.67mm; border-radius: 50%; pointer-events: none; }
+  .sc-act--pinned .punch__lip { box-shadow: inset 0 2px 3px rgba(0, 0, 0, .55); opacity: calc(var(--pop) * (1 - var(--open) * 12)); }
+  .sc-act--pinned .punch__chad { background: var(--paper); box-shadow: 0 2px 5px rgba(0, 0, 0, .3); opacity: calc(var(--pop) * (1 - var(--fall) * var(--fall))); transform: translate3d(calc(var(--fall) * 26px), calc(var(--fall) * var(--fall) * 24svh), 0) rotate(calc(var(--fall) * 200deg)) scaleY(calc(1 - var(--fall) * .7)); }
+}
+.punch + .wrap { margin-top: var(--s-section); }
+
+@media (max-width: 1023px) {
+  .gains__num, .gains__side, .loupe__view, .loupe__copy, .punch__copy, .punch__film { grid-column: 1 / -1; }
+  .gains__side, .loupe__copy { margin-top: var(--s-6); }
+  .gains__stack { font-size: clamp(8rem, 26svh, 16rem); }
+  .loupe__copy { min-height: 9rem; }
+  .punch__film { order: -1; margin-bottom: var(--s-5); }
+}
+@media screen and (max-width: 640px) and (min-height: 640px), screen and (min-width: 641px) and (max-width: 1023px) and (min-height: 720px) {
+  .sc-act--pinned > .gains__stage { box-sizing: border-box; padding-top: 48px; } /* centred below the menu, not behind it */
+  .sc-act--pinned .gains__stack { font-size: clamp(5rem, min(26svh, 100svh - 560px), 16rem); } /* the digit clears the menu */
+  .sc-act--pinned .loupe__view { width: min(100%, (100svh - 336px) * 1700 / 1314); } /* leaves room for the words under it */
+  .sc-act--pinned .punch__film { max-width: min(100%, 52svh, 100svh - 330px); justify-self: center; }
+  .sc-act--pinned > .punch__stage { --hx: 50vw; --hy: 90svh; }
+  .sc-act--pinned .punch__grid { align-self: start; padding-top: 60px; }
+}
+@media screen and (max-width: 389px) and (min-height: 640px) { .sc-act--pinned .punch__film { max-width: min(100%, 52svh, 100svh - 424px); } } /* the caption and the line under the clip take more rows here */
+/* Printed, or too short to pin, such as a phone on its side or a page zoomed to 200%: ordinary sections, with every caption showing. The engine sets height and the captions' fade inline. */
+@media (max-width: 640px) and (max-height: 639px), (min-width: 641px) and (max-width: 1023px) and (max-height: 719px), (min-width: 1024px) and (max-height: 559px), print {
+  :is(.gains, .loupe, .punch).sc-act--pinned { height: auto !important; }
+  :is(.gains, .loupe, .punch).sc-act--pinned > [data-sc-stage] { position: static; height: auto; overflow: visible; }
+  :is(.loupe, .punch) [data-sc-cue] { opacity: 1 !important; transform: none !important; pointer-events: auto !important; }
+}
+@media print { .gains { margin-top: var(--s-7); } } /* the digit is taller than its line */
+
+/* Outcomes on project-03: the wheel comes apart as you scroll, and each result fades to the next.
+   Plain layout first; the pinned one only when the scroll engine runs. */
+.apart { background: #01050B; color: var(--night-text); }
+/* the dark field's own edge divides the sections, as on project-02 */
+.band:has(+ .apart) .wrap::after { display: none; }
+.band:has(+ .apart) .band__in { padding-bottom: var(--s-8); }
+.apart__h { margin: 0; padding: var(--s-7) var(--gutter) var(--s-4); font: 450 var(--t-h4)/var(--lh-head) var(--serif); letter-spacing: var(--tr-head); }
+.apart__fig { margin: 0; }
+.apart__fig video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.apart__fig figcaption { padding: var(--s-2) var(--gutter) var(--s-4); font-size: var(--t-caps); line-height: 1.4; color: var(--night-2); text-wrap: balance; }
+.apart .fig__n { color: var(--night-text); }
+.apart__sheet { margin: 0; padding: clamp(44px, 8.7vh, 100px) var(--gutter); list-style: none; }
+.apart__sheet li { margin: 0; padding: 0; }
+.apart__sheet li p { margin: 0; color: var(--night-2); max-width: 34rem; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+.apart__sheet li p.apart__key { color: inherit; max-width: none; margin-bottom: var(--s-3); font: 400 var(--t-lede)/1.15 var(--serif); }
+.apart__key b { display: inline-block; margin-right: .2em; font-weight: 400; font-size: clamp(1.75rem, 3.4vw, 2.75rem); line-height: 1.1; font-variant-numeric: lining-nums; white-space: nowrap; }
+.apart__nb { white-space: nowrap; }
+.apart__lead { margin: 0; max-width: 34em; font: 400 clamp(1.25rem, 2.3vw, 1.875rem)/1.25 var(--serif); text-wrap: balance; }
+.apart__sheet--two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--s-8); }
+@media (min-width: 901px) {
+  .apart__sheet:not(.apart__sheet--two) li { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-8); align-items: center; }
+  .apart__sheet:not(.apart__sheet--two) li p.apart__key { margin-bottom: 0; }
+}
+
+@media (max-width: 900px) and (max-height: 639px), (min-width: 901px) and (max-height: 559px), print {
+  .apart.sc-act--pinned { height: auto !important; } /* too short to pin: the engine sets the height inline */
+  .apart.sc-act--pinned > .apart__stage { position: static; height: auto; overflow: visible; }
+}
+@media screen and (max-width: 900px) and (min-height: 640px), screen and (min-width: 901px) and (min-height: 560px) {
+  .apart.sc-act--pinned > .apart__stage { box-sizing: border-box; display: flex; flex-direction: column; padding: 53px 0 0; overflow: hidden; background: #01050B; }
+  .sc-act--pinned .apart__h { position: absolute; top: 65px; left: 0; z-index: 1; padding-block: 0; }
+  .sc-act--pinned .apart__fig { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  .sc-act--pinned .apart__view { flex: 1 1 0; min-height: 0; position: relative; overflow: hidden; }
+  .sc-act--pinned .apart__view video { position: absolute; left: 50%; top: 50%; width: 100%; max-width: none; height: 108%; aspect-ratio: auto; transform: translate(-50%, -50%); }
+  .sc-act--pinned .apart__sheets { flex: none; display: grid; }
+  .sc-act--pinned .apart__sheet { grid-area: 1 / 1; display: grid; align-content: center; opacity: 0; transition: opacity 200ms linear; }
+  .sc-act--pinned .apart__sheet.is-on { opacity: 1; transition: opacity 350ms linear 200ms; } /* only once the one before is gone, so two texts never mix */
+}
+@media screen and (min-width: 901px) and (min-height: 560px) { /* side by side: the wheel in the left two thirds, its results in the right one */
+  .sc-act--pinned .apart__view video { left: 0; width: 74vw; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%); -webkit-mask-image: linear-gradient(transparent, #000 7%, #000 92%, transparent); mask-image: linear-gradient(transparent, #000 7%, #000 92%, transparent); } /* the film's edges fade into the ground */
+  .sc-act--pinned .apart__fig figcaption { max-width: 60vw; padding-bottom: var(--s-5); }
+  .sc-act--pinned .apart__sheets { position: absolute; top: 53px; bottom: 0; right: var(--gutter); width: 28vw; align-items: center; }
+  .sc-act--pinned .apart__sheet { padding: 0; gap: var(--s-7); }
+  .sc-act--pinned .apart__sheet--two, .sc-act--pinned .apart__sheet:not(.apart__sheet--two) li { grid-template-columns: minmax(0, 1fr); }
+  .sc-act--pinned .apart__sheet li p.apart__key { margin-bottom: var(--s-3); }
+  .sc-act--pinned .apart__key b { display: block; margin-bottom: .12em; font-size: clamp(2rem, min(5.2vw, 8.5vh), 6rem); line-height: 1; }
+}
+@media screen and (min-width: 901px) and (max-width: 1199px) and (min-height: 560px) { /* a wider column, so the longest results still fit */
+  .sc-act--pinned .apart__view video { width: 70vw; }
+  .sc-act--pinned .apart__sheets { width: 32vw; }
+}
+@media screen and (min-width: 901px) and (min-height: 560px) and (max-height: 719px) { /* short laptop windows: the same, tighter */
+  .sc-act--pinned .apart__sheet { gap: var(--s-4); }
+  .sc-act--pinned .apart__sheet li p { font-size: clamp(.9375rem, 1.5vw, 1rem); line-height: 1.38; }
+  .sc-act--pinned .apart__sheet li p.apart__key { margin-bottom: var(--s-1); font-size: 1.0625rem; line-height: 1.15; }
+}
+@media screen and (min-width: 641px) and (max-width: 900px) and (min-height: 640px), screen and (min-width: 901px) and (max-width: 1023px) and (min-height: 560px) { /* the menu takes two rows here */
+  .apart.sc-act--pinned > .apart__stage { padding-top: 80px; }
+  .sc-act--pinned .apart__h { top: 92px; }
+  .sc-act--pinned .apart__sheets { top: 80px; }
+}
+@media (max-width: 900px) {
+  .apart__sheet { padding-block: clamp(24px, 3.8vh, 44px); }
+  .apart__sheet--two { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .apart__sheet li p { max-width: none; font-size: var(--t-small); line-height: 1.38; }
+  .apart__sheet li p.apart__key { margin-bottom: var(--s-1); }
+}
+@media screen and (max-width: 900px) and (min-height: 640px) { .sc-act--pinned .apart__view video { width: calc(var(--z, 1.5) * 100%); } }
+@media screen and (max-width: 640px) and (min-height: 800px) { .sc-act--pinned .apart__view { margin-top: 44px; } } /* the heading clears the grip. Shorter phones have no room: the wheel would shrink */
+
+/* Challenges on project-03: a slanted seam divides the window. At each change the words slide down along it and the picture slides up.
+   Plain layout first; the pinned one only when the scroll engine runs in a window tall enough for it. */
+.cut { background: var(--paper); }
+.cut__h { margin: 0; padding: var(--s-7) var(--gutter) var(--s-4); font: 450 var(--t-h4)/var(--lh-head) var(--serif); letter-spacing: var(--tr-head); }
+.cut__list { margin: 0; padding: 0; list-style: none; }
+.cut__list li { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cut__words { padding: var(--s-7) var(--gutter); display: flex; flex-direction: column; justify-content: center; background: var(--cobalt); color: var(--paper); }
+.cut__list li:nth-child(2) .cut__words { background: var(--night); }
+.cut__list li:nth-child(3) .cut__words { background: var(--ink); }
+.cut__words p { margin: 0; max-width: 34em; font-size: clamp(1.0625rem, 1.5vw, 1.5rem); line-height: 1.45; text-wrap: pretty; }
+.cut__words b { display: block; margin-bottom: .55em; font: 400 clamp(1.625rem, min(3.4vw, 6.8vh), 4.25rem)/1.1 var(--serif); letter-spacing: var(--tr-head); text-wrap: balance; }
+.cut__again { display: none; }
+.cut__pic { margin: 0; display: flex; flex-direction: column; background: var(--ink); }
+.cut__pic--whole, .cut__pic--hand { background: #E4E5E9; } /* the render's own background */
+.cut__pic picture { display: contents; }
+.cut__pic img { display: block; width: 100%; height: auto; flex: 1 1 auto; min-height: 0; max-height: 34rem; object-fit: cover; }
+.cut__pic--whole img { object-fit: contain; }
+.cut__pic--hand img { object-position: 100% 100%; } /* the hand is at the right of the picture */
+.cut__pic figcaption { padding: var(--s-3) var(--gutter); background: var(--paper); font-size: var(--t-caps); line-height: 1.45; color: var(--graphite); }
+@media (max-width: 900px) {
+  .cut__list li { grid-template-columns: minmax(0, 1fr); }
+  .cut__words { padding-block: var(--s-6); }
+}
+
+@media (max-width: 900px) and (max-height: 639px), (min-width: 901px) and (max-height: 559px), print {
+  .cut.sc-act--pinned { height: auto !important; } /* too short to pin: the engine sets the height inline */
+  .cut.sc-act--pinned > .cut__stage { position: static; height: auto; overflow: visible; }
+}
+@media screen and (max-width: 900px) and (min-height: 640px), screen and (min-width: 901px) and (min-height: 560px) {
+  .cut.sc-act--pinned > .cut__stage { container-type: size; overflow: hidden; background: var(--ink); }
+  .sc-act--pinned .cut__h { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); } /* read aloud; .cut__again shows it on every panel */
+  .sc-act--pinned .cut__again { display: block; font: 450 var(--t-h4)/var(--lh-head) var(--serif); letter-spacing: var(--tr-head); }
+  .sc-act--pinned .cut__list {
+    --a: clamp(0, (var(--sc-p, 0) - .238) * 6.5, 1); --b: clamp(0, (var(--sc-p, 0) - .631) * 6.5, 1);
+    --n: calc(var(--a) * var(--a) * (3 - 2 * var(--a)) + var(--b) * var(--b) * (3 - 2 * var(--b)));
+  }
+  .sc-act--pinned .cut__list li { display: block; --d: calc(var(--i) - var(--n)); }
+  .sc-act--pinned :is(.cut__words, .cut__pic) { position: absolute; box-sizing: border-box; }
+  .sc-act--pinned .cut__words { z-index: calc(10 + var(--i)); }
+  .sc-act--pinned .cut__pic { z-index: calc(1 + var(--i)); }
+  .sc-act--pinned .cut__pic img { flex: 1 1 0; max-height: none; }
+  .sc-act--pinned .cut__pic--hand img { align-self: flex-start; width: auto; max-width: 100%; margin-top: auto; aspect-ratio: 3 / 2; } /* fills the height; a narrow window crops the left side, never the fingers */
+}
+/* Side by side. The seam runs from 57% of the width at the top to 45% at the bottom, and both halves travel along it.
+   Each half is larger than the window (20% at the side, 14% above and below), so no edge shows while it moves. */
+@media screen and (min-width: 901px) and (min-height: 560px) {
+  .sc-act--pinned .cut__words {
+    left: -20cqw; top: -14cqh; width: 79cqw; height: 128cqh; padding: calc(14cqh + 65px) 0 14cqh calc(20cqw + var(--gutter));
+    clip-path: polygon(0 0, 78.7cqw 0, 64.74cqw 116cqh, 0 128cqh);
+    transform: translate3d(calc(var(--d) * 13.7cqw), calc(var(--d) * -114cqh), 0);
+  }
+  .sc-act--pinned .cut__again { position: absolute; top: calc(14cqh + 65px); }
+  .sc-act--pinned .cut__words p { max-width: calc(45cqw - var(--gutter)); }
+  .sc-act--pinned .cut__pic {
+    left: 43.3cqw; top: -14cqh; width: 76.7cqw; height: 128cqh; padding: 0 20cqw 0 0;
+    clip-path: polygon(calc(13.96cqw - 2px) 12cqh, 76.7cqw 0, 76.7cqw 128cqh, 0 128cqh);
+    transform: translate3d(calc(var(--d) * -13.7cqw), calc(var(--d) * 114cqh), 0);
+  }
+  .sc-act--pinned :is(.cut__pic--whole, .cut__pic--hand) { padding-top: calc(14cqh + 53px); }
+  .sc-act--pinned .cut__pic--whole img { box-sizing: border-box; padding-left: 9cqw; }
+  .sc-act--pinned .cut__pic--hand img { max-height: 56.7cqw; } /* no narrower than a square: the gray fills what is left above */
+  .sc-act--pinned .cut__pic figcaption { margin-right: -20cqw; padding: var(--s-3) calc(20cqw + var(--gutter)) calc(14cqh + var(--s-3)) 5cqw; }
+}
+/* One above the other. The seam runs from 60% of the height at the left to 54% at the right, and the halves travel sideways along it. */
+@media screen and (max-width: 900px) and (min-height: 640px) {
+  .sc-act--pinned .cut__words {
+    left: -16cqw; top: -20cqh; width: 132cqw; height: 81cqh; justify-content: flex-start; padding: calc(20cqh + 65px) calc(16cqw + var(--gutter)) 0;
+    clip-path: polygon(16cqw 0, 132cqw 0, 132cqw 73.04cqh, 0 80.96cqh);
+    transform: translate3d(calc(var(--d) * 116cqw), calc(var(--d) * -6.96cqh), 0);
+  }
+  .sc-act--pinned .cut__words p { margin-top: var(--s-4); font-size: clamp(1rem, 2.2cqh, 1.375rem); line-height: 1.4; }
+  .sc-act--pinned .cut__words b { font-size: clamp(1.375rem, 3.3cqh, 2.5rem); }
+  .sc-act--pinned .cut__pic {
+    left: -16cqw; top: 53.04cqh; width: 132cqw; height: 67cqh; padding: 0 16cqw;
+    clip-path: polygon(0 calc(7.92cqh - 2px), 132cqw -2px, 116cqw 67cqh, 0 67cqh);
+    transform: translate3d(calc(var(--d) * -116cqw), calc(var(--d) * 6.96cqh), 0);
+  }
+  .sc-act--pinned :is(.cut__pic--whole, .cut__pic--hand) { padding-top: 6cqh; }
+  .sc-act--pinned .cut__pic--hand img { max-height: 100cqw; }
+  .sc-act--pinned .cut__pic figcaption { margin-inline: -16cqw; padding: var(--s-2) calc(16cqw + var(--gutter)) calc(20.04cqh + var(--s-2)); }
+  .sc-act--pinned .cut__pic:not(.cut__pic--whole, .cut__pic--hand) img { width: 132cqw; max-width: none; margin-left: -16cqw; }
+}
+.cut + .band .band__in { border-top: 0; } /* the caption strip already ends the section */

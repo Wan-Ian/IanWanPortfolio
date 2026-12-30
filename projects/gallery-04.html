@@ -3,110 +3,162 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Photos — Applications of Compliant Mechanisms Study — Ian Wan</title>
-<meta name="description" content="Photo gallery for the compliant mechanisms study: annotated landing-gear down-lock schematics, printed TPU and PLA test articles, a negative-stiffness honeycomb, and the FEA behind the comparison.">
+<title>Photos: Compliant Mechanisms Study | Ian Wan</title>
+<meta name="description" content="Photo gallery for the compliant mechanisms study: annotated Apollo down-lock schematics, printed TPU and PLA test articles, a negative-stiffness honeycomb, and the FEA behind the comparison.">
 <link rel="canonical" href="https://wan-ian.github.io/IanWanPortfolio/projects/gallery-04.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Photos: Compliant Mechanisms Study | Ian Wan">
+<meta property="og:description" content="Photo gallery for the compliant mechanisms study: annotated Apollo down-lock schematics, printed TPU and PLA test articles, a negative-stiffness honeycomb, and the FEA behind the comparison.">
+<meta property="og:url" content="https://wan-ian.github.io/IanWanPortfolio/projects/gallery-04.html">
+<meta property="og:image" content="https://wan-ian.github.io/IanWanPortfolio/assets/img/link-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ian Wan, Mechanical Design and Test Engineering, beside a black-and-white portrait of him in a welding jacket and safety glasses">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Public+Sans:wght@400;500;600&amp;display=swap">
-<link rel="stylesheet" href="../assets/css/style.css">
-<noscript><style>#site-loader{display:none}</style></noscript>
+<meta name="theme-color" content="#333333">
+<link rel="preload" href="../assets/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 
-<a class="iw-skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<div id="site-loader" aria-hidden="true">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false">
-    <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path>
-    <path d="M19.4 13.5c.06-.49.1-.99.1-1.5s-.04-1.01-.1-1.5l1.9-1.48a.76.76 0 0 0 .18-.96l-1.8-3.12a.76.76 0 0 0-.92-.33l-2.24.9a7.4 7.4 0 0 0-1.3-.75l-.34-2.38A.75.75 0 0 0 14.1 2h-3.6a.75.75 0 0 0-.74.65l-.34 2.38c-.47.2-.9.45-1.3.75l-2.24-.9a.76.76 0 0 0-.92.33L2.86 8.33a.76.76 0 0 0 .18.96L4.94 10.77c-.06.49-.1.99-.1 1.5s.04 1.01.1 1.5l-1.9 1.48a.76.76 0 0 0-.18.96l1.8 3.12c.19.33.59.47.92.33l2.24-.9c.4.3.83.55 1.3.75l.34 2.38c.06.36.37.65.74.65h3.6c.37 0 .68-.29.74-.65l.34-2.38c.47-.2.9-.45 1.3-.75l2.24.9c.33.14.73 0 .92-.33l1.8-3.12a.76.76 0 0 0-.18-.96L19.4 13.5Z"></path>
-  </svg>
-</div>
-
-<div id="top">
-  <header>
-    <nav class="iw-nav" aria-label="Main">
-      <a class="iw-logo" href="../index.html">IAN WAN</a>
-      <div class="iw-nav-links">
-        <div class="iw-nav-item">
-          <button class="iw-nav-link" data-projects-trigger aria-expanded="false" aria-controls="projects-menu" aria-current="page">Projects</button>
-          <div class="iw-dropdown" id="projects-menu" data-projects-dropdown>
-            <a class="iw-dropdown-all" href="../projects.html">All projects</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-01.html">Oscillating-Wing Power Generator: Mechanism</a>
-            <a class="iw-dropdown-gallery" href="gallery-01.html">Photos: Oscillating-Wing Generator</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-02.html">Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-03.html">Formula SAE Steering Wheel</a>
-            <a class="iw-dropdown-gallery" href="gallery-03.html">Photos: Formula SAE Steering Wheel</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-04.html">Applications of Compliant Mechanisms Study</a>
-            <a class="iw-dropdown-gallery" href="gallery-04.html">Photos: Compliant Mechanisms Study</a>
-            <div class="iw-dropdown-divider"></div>
-            <a class="iw-dropdown-project" href="project-05.html">Team Pulsaris: Conrad Challenge</a>
+<header class="masthead" id="top">
+  <div class="wrap masthead__in">
+    <div class="folioline">
+      <p class="folioline__tag"><a class="folioline__home" href="../index.html">Ian Wan</a> <span class="folioline__more"><span aria-hidden="true">&middot;</span> Portfolio <span aria-hidden="true">&middot;</span> Open to Summer 2027 internships</span></p>
+      <nav class="mastnav" aria-label="Main">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="projects-panel">Projects<svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown" id="projects-panel" data-projects-dropdown>
+            <a class="dropdown__all" href="../projects.html">All projects</a>
+            <a class="dropdown__proj" href="project-01.html"><span class="num">01</span>Oscillating-Wing Power Generator: Mechanism</a>
+            <a class="dropdown__gal" href="gallery-01.html">Photos: Oscillating-Wing Generator</a>
+            <a class="dropdown__proj" href="project-02.html"><span class="num">02</span>Oscillating-Wing Power Generator: Closed-Loop Control &amp; Firmware</a>
+            <a class="dropdown__proj" href="project-03.html"><span class="num">03</span>Formula SAE Steering Wheel</a>
+            <a class="dropdown__gal" href="gallery-03.html">Photos: Formula SAE Steering Wheel</a>
+            <a class="dropdown__proj" href="project-04.html"><span class="num">04</span>Applications of Compliant Mechanisms Study</a>
+            <a class="dropdown__gal" href="gallery-04.html" aria-current="page">Photos: Compliant Mechanisms Study</a>
+            <a class="dropdown__proj" href="project-05.html"><span class="num">05</span>Redesigning a Landing-Gear Down-Lock as One Part</a>
           </div>
         </div>
-        <a class="iw-nav-link" href="../about.html">About</a>
-        <a class="iw-nav-link" href="../contact.html">Contact</a>
-            <a class="iw-nav-link" href="../assets/resume.pdf" download>Resume</a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="main" class="iw-page" style="padding-top: 24px; padding-bottom: 60px;">
-
-    <a href="project-04.html" style="font-size: 14px; font-weight: 600; color: var(--muted);"><span aria-hidden="true">&larr;</span> Back to Applications of Compliant Mechanisms Study</a>
-
-    <p style="margin: 24px 0 0 0; font-size: 14px; font-weight: 600; letter-spacing: 0.05em; color: var(--muted);">04 / 05 &middot; Alameda County (ACSEF) and California State (CSEF) Science Fairs</p>
-    <h1 class="serif iw-h1" style="--h1max: 44px; margin: 14px 0 44px 0; font-weight: 600; color: var(--ink);">Photos</h1>
-
-    <div class="iw-grid-gallery">
-
-      <figure style="grid-column: 1 / -1; margin: 0;">
-        <div class="iw-media iw-media-wide">
-          <img src="../assets/img/gallery-04-apollo-schematic.webp" alt="NASA schematic of the landing-gear down-lock annotated by hand in purple and blue, beside a redrawn linkage diagram in stowed and locked positions" width="1700" height="1067" loading="lazy" decoding="async">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="coursework-panel"><span>Coursework<span class="folioline__more"> Projects</span></span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="coursework-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="coursework-01.html">Reverse-Engineering a Children&rsquo;s Telescope</a>
+            <a class="dropdown__proj" href="coursework-02.html">Diesel or Electric Trucks for a Lithium Mine</a>
+          </div>
         </div>
-        <figcaption class="iw-caption">Annotations done on schematics of the landing-gear down-lock mechanism in the early stages of design.</figcaption>
-      </figure>
-
-      <figure style="margin: 0;">
-        <div class="iw-media">
-          <img src="../assets/img/gallery-04-punchers.webp" alt="A blue PLA hole puncher body beside two translucent white TPU compliant puncher arms on a wooden table" width="900" height="1200" loading="lazy" decoding="async">
+        <div class="mastnav__item">
+          <button class="mastnav__link" type="button" data-projects-trigger aria-expanded="false" aria-controls="organizations-panel"><span>Org<span class="mastnav__rest">anization</span>s</span><svg class="caret" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+          <div class="dropdown dropdown--plain" id="organizations-panel" data-projects-dropdown>
+            <a class="dropdown__proj" href="organization-01.html">Formula SAE Team Member, 2025-26</a>
+          </div>
         </div>
-        <figcaption class="iw-caption">Compliant puncher arms printed in TPU beside a PLA puncher body.</figcaption>
-      </figure>
-
-      <figure style="margin: 0;">
-        <div class="iw-media">
-          <img src="../assets/img/gallery-04-honeycomb.webp" alt="A blue PLA negative-stiffness honeycomb block with stacked curved cell walls" width="900" height="1200" loading="lazy" decoding="async">
-        </div>
-        <figcaption class="iw-caption">Negative stiffness honeycomb printed out of PLA.</figcaption>
-      </figure>
-
-
-      <figure style="margin: 0;">
-        <div class="iw-media">
-          <img src="../assets/img/gallery-04-fea-displacement.webp" alt="Displacement plot of the two-hole compliant puncher in a rainbow scale, reading a maximum of 10.001 millimetres" width="800" height="744" loading="lazy" decoding="async">
-        </div>
-        <figcaption class="iw-caption">Displacement result for the two-hole compliant puncher at the matched 20 N load, reading 10.001 mm of maximum travel.</figcaption>
-      </figure>
-
-      <figure style="margin: 0;">
-        <div class="iw-media">
-          <img src="../assets/img/gallery-04-fusion-sketch.webp" alt="Fusion 360 workspace with four viewports showing the down-lock linkage traced as sketch geometry over reference images" width="1200" height="798" loading="lazy" decoding="async">
-        </div>
-        <figcaption class="iw-caption">We reproduced the landing-gear down-lock mechanism from NASA's 1969 Lunar Module Structures Handout.</figcaption>
-      </figure>
-
+        <a class="mastnav__link" href="../about.html">About</a>
+        <a class="mastnav__link" href="../contact.html">Contact</a>
+        <a class="mastnav__link" href="../assets/resume.pdf">Resume <span class="pdf">PDF</span></a>
+      </nav>
     </div>
+  </div>
+</header>
 
-    <a href="#top" class="iw-back-to-top"><span aria-hidden="true">&uarr;</span> Back to top</a>
+<main id="main">
 
-  </main>
-</div>
+  <section class="story" aria-labelledby="gallery-h">
+    <div class="wrap">
+      <p><a class="textlink" href="project-04.html"><span aria-hidden="true">&larr;</span> Back to Applications of Compliant Mechanisms Study</a></p>
+      <header class="opener">
+        <h1 id="gallery-h" class="story__h">Photos: Compliant Mechanisms Study</h1>
+        <p class="cap">04 / 05 &middot; Alameda County (ACSEF) and California State (CSEF) Science Fairs</p>
+      </header>
 
-<script src="../assets/js/site.js"></script>
+      <div class="rows">
+        <div class="row">
+          <figure class="fig" style="--r: 1.593">
+          <a class="fig__zoom" href="../assets/img/gallery-04-apollo-schematic.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-04-apollo-schematic-800.avif 800w, ../assets/img/gallery-04-apollo-schematic-1600.avif 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 92vw, 1328px"><source type="image/webp" srcset="../assets/img/gallery-04-apollo-schematic-800.webp 800w, ../assets/img/gallery-04-apollo-schematic-1600.webp 1600w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 92vw, 1328px"><img src="../assets/img/gallery-04-apollo-schematic.jpg" alt="Schematic of the landing-gear down-lock from NASA references, annotated by hand in purple, blue and yellow, showing the stowed and the down-and-locked positions" width="1700" height="1067" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">Annotations on schematics of the landing-gear down-lock, from the early stages of design. The same part is the subject of <a href="project-05.html">Project 05</a>.</figcaption>
+        </figure>
+        </div>
+        <div class="row">
+          <figure class="fig" style="--r: 0.750">
+          <a class="fig__zoom" href="../assets/img/gallery-04-punchers.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-04-punchers-800.avif 800w, ../assets/img/gallery-04-punchers-900.avif 900w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><source type="image/webp" srcset="../assets/img/gallery-04-punchers-800.webp 800w, ../assets/img/gallery-04-punchers-900.webp 900w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><img src="../assets/img/gallery-04-punchers.jpg" alt="A blue 3D-printed hole puncher part beside two translucent white ones on a wooden table" width="900" height="1200" fetchpriority="high" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">Compliant hole punchers, printed in TPU, a flexible plastic, and PLA, a rigid one.</figcaption>
+        </figure>
+          <figure class="fig" style="--r: 0.750">
+          <a class="fig__zoom" href="../assets/img/gallery-04-honeycomb.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-04-honeycomb-800.avif 800w, ../assets/img/gallery-04-honeycomb-900.avif 900w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><source type="image/webp" srcset="../assets/img/gallery-04-honeycomb-800.webp 800w, ../assets/img/gallery-04-honeycomb-900.webp 900w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><img src="../assets/img/gallery-04-honeycomb.jpg" alt="A blue PLA negative-stiffness honeycomb block with stacked curved cell walls" width="900" height="1200" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">The negative-stiffness honeycomb, a block of curved cells meant to crush and absorb energy, printed in PLA.</figcaption>
+        </figure>
+        </div>
+        <div class="row">
+          <figure class="fig" style="--r: 1.396">
+          <a class="fig__zoom" href="../assets/img/gallery-04-honeycomb-standard-travel.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-04-honeycomb-standard-travel-800.avif 800w, ../assets/img/gallery-04-honeycomb-standard-travel-1240.avif 1240w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><source type="image/webp" srcset="../assets/img/gallery-04-honeycomb-standard-travel-800.webp 800w, ../assets/img/gallery-04-honeycomb-standard-travel-1240.webp 1240w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><img src="../assets/img/gallery-04-honeycomb-standard-travel.jpg" alt="Displacement plot of a round block of straight hexagonal cells, blue at the base and red on top" width="1240" height="888" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">The positive-stiffness honeycomb at 25 kN moves up to 0.02 mm. The picture exaggerates the change in shape.</figcaption>
+        </figure>
+          <figure class="fig" style="--r: 1.396">
+          <a class="fig__zoom" href="../assets/img/gallery-04-honeycomb-ours-travel.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-04-honeycomb-ours-travel-800.avif 800w, ../assets/img/gallery-04-honeycomb-ours-travel-1240.avif 1240w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><source type="image/webp" srcset="../assets/img/gallery-04-honeycomb-ours-travel-800.webp 800w, ../assets/img/gallery-04-honeycomb-ours-travel-1240.webp 1240w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><img src="../assets/img/gallery-04-honeycomb-ours-travel.jpg" alt="Displacement plot of a hollow six-sided block with curved cell walls, mostly blue, with red in the middle of each side of the top plate" width="1240" height="888" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">Ours at 25 kN moves up to 0.256 mm, about 13 times as far. Each picture has its own color scale. For the curved cells in every picture of our honeycomb on this page, our research plan lists a CAD source: <a href="https://doi.org/10.6084/m9.figshare.13175924.v1">Negative Stiffness Honeycomb Structures</a> by Courtney Morris (Figshare, 2020), licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Our 2024 journal records modeling our own honeycombs in Fusion 360. If any cells came from that file, our honeycombs are a modified version of it.</figcaption>
+        </figure>
+        </div>
+        <div class="row">
+          <figure class="fig" style="--r: 1.396">
+          <a class="fig__zoom" href="../assets/img/project-04-honeycomb-standard-safety.jpg"><picture><source type="image/avif" srcset="../assets/img/project-04-honeycomb-standard-safety-800.avif 800w, ../assets/img/project-04-honeycomb-standard-safety-1240.avif 1240w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><source type="image/webp" srcset="../assets/img/project-04-honeycomb-standard-safety-800.webp 800w, ../assets/img/project-04-honeycomb-standard-safety-1240.webp 1240w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><img src="../assets/img/project-04-honeycomb-standard-safety.jpg" alt="Factor-of-safety plot of a round block of straight hexagonal cells, blue all over" width="1240" height="888" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">The positive-stiffness (standard) honeycomb in simulation at 25 kN. Blue means a factor of safety of 6 or more. The lowest is 3.60.</figcaption>
+        </figure>
+          <figure class="fig" style="--r: 1.396">
+          <a class="fig__zoom" href="../assets/img/project-04-honeycomb-ours-safety.jpg"><picture><source type="image/avif" srcset="../assets/img/project-04-honeycomb-ours-safety-800.avif 800w, ../assets/img/project-04-honeycomb-ours-safety-1240.avif 1240w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><source type="image/webp" srcset="../assets/img/project-04-honeycomb-ours-safety-800.webp 800w, ../assets/img/project-04-honeycomb-ours-safety-1240.webp 1240w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 46vw, 664px"><img src="../assets/img/project-04-honeycomb-ours-safety.jpg" alt="Factor-of-safety plot of a hollow six-sided block with curved cell walls: mostly blue and green, with a yellow top plate and red spots at its inner corners" width="1240" height="888" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">Our negative-stiffness honeycomb at the same load and color scale. Red is below 1, where the metal is predicted to yield. The lowest is 0.302.</figcaption>
+        </figure>
+        </div>
+        <div class="row">
+          <figure class="fig" style="--r: 0.785">
+          <a class="fig__zoom" href="../assets/img/gallery-04-honeycomb-10kn-travel.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-04-honeycomb-10kn-travel-800.avif 800w, ../assets/img/gallery-04-honeycomb-10kn-travel-1200.avif 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 21vw, 310px"><source type="image/webp" srcset="../assets/img/gallery-04-honeycomb-10kn-travel-800.webp 800w, ../assets/img/gallery-04-honeycomb-10kn-travel-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 21vw, 310px"><img src="../assets/img/gallery-04-honeycomb-10kn-travel.jpg" alt="Our honeycomb from above, pale blue with dark blue in the middle of each side of the top plate" width="1200" height="1528" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">At 10 kN, the top plate moves up to 0.103 mm. Darker blue moved further. Drawn from the saved simulation results.</figcaption>
+        </figure>
+          <figure class="fig" style="--r: 1.075">
+          <a class="fig__zoom" href="../assets/img/gallery-04-fea-displacement.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-04-fea-displacement-800.avif 800w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 29vw, 424px"><source type="image/webp" srcset="../assets/img/gallery-04-fea-displacement-800.webp 800w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 29vw, 424px"><img src="../assets/img/gallery-04-fea-displacement.jpg" alt="Displacement plot of the two-hole compliant puncher in a rainbow scale, reading a maximum of 10.001 millimetres" width="800" height="744" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">Displacement result for the two-hole compliant puncher at the matched 20 N load, reading 10.001 mm of maximum travel.</figcaption>
+        </figure>
+          <figure class="fig" style="--r: 1.504">
+          <a class="fig__zoom" href="../assets/img/gallery-04-fusion-sketch.jpg"><picture><source type="image/avif" srcset="../assets/img/gallery-04-fusion-sketch-800.avif 800w, ../assets/img/gallery-04-fusion-sketch-1200.avif 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 41vw, 594px"><source type="image/webp" srcset="../assets/img/gallery-04-fusion-sketch-800.webp 800w, ../assets/img/gallery-04-fusion-sketch-1200.webp 1200w" sizes="(max-width: 640px) 92vw, (max-width: 1440px) 41vw, 594px"><img src="../assets/img/gallery-04-fusion-sketch.jpg" alt="Fusion 360 workspace with four viewports showing the down-lock linkage traced as sketch geometry over reference images" width="1200" height="798" loading="lazy" decoding="async"></picture><span class="sr"> (open full size)</span></a>
+          <figcaption class="cap">We traced the landing-gear down-lock mechanism from NASA reference drawings.</figcaption>
+        </figure>
+        </div>
+      </div>
+
+      <p class="more"><a class="textlink" href="project-05.html">Next: 05 Redesigning a Landing-Gear Down-Lock as One Part <span aria-hidden="true">&rarr;</span></a></p>
+      <p class="more"><a class="textlink" href="#top"><span aria-hidden="true">&uarr;</span> Back to top</a></p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / COLOPHON ============ -->
+  <section class="colophon" id="contact" aria-labelledby="contact-h">
+    <div class="wrap colophon__grid">
+      <div class="colophon__main">
+        <h2 id="contact-h" class="colophon__h">I&rsquo;m looking for a Summer 2027 internship in mechanical design, manufacturing or test.</h2>
+        <p class="colophon__mail"><a href="mailto:ianwan082@gmail.com">ianwan082@gmail.com</a></p>
+        <p class="colophon__links">
+          <a href="https://www.linkedin.com/in/wan-ian">LinkedIn: in/wan-ian</a>
+          <a href="../assets/resume.pdf">Resume (PDF)</a>
+          <a href="../contact.html">Contact page</a>
+          <a href="../about.html">About me</a>
+        </p>
+      </div>
+      <aside class="contributor" aria-label="About the author">
+        <img src="../img/headshot-208.jpg" width="104" height="104" loading="lazy" decoding="async" alt="Ian Wan, head and shoulders, in a checked collared shirt against a plain light background">
+        <dl class="creds">
+          <div><dt>Status</dt><dd>US Citizen</dd></div>
+        </dl>
+      </aside>
+      <p class="colophon__foot"><span>Ian Wan · Mechanical Design &amp; Test Engineering</span><span class="colophon__note">Photographs and drawings from my projects.</span></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="../site.js" defer onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>
